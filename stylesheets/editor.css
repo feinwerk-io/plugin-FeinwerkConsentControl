@@ -1,0 +1,1308 @@
+/*!
+ * Matomo - free/libre analytics platform
+ *
+ * @link    https://matomo.org
+ * @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
+ */
+
+/* The list of banners and the editor. Side panels hang below <body>, so the colours are set on both.
+   No min() or max(): they would break the page if this file ever goes through Matomo's LESS compiler. */
+.fwcc-admin,
+.fwcc-sidepanel {
+    --fwcc-text: var(--theme-color-text, #212121);
+    --fwcc-muted: var(--theme-color-text-lighter, #5f6b76);
+    --fwcc-border: var(--theme-color-border, #ccc);
+    --fwcc-surface: var(--theme-color-background-contrast, #fff);
+    --fwcc-soft: var(--theme-color-background-tinyContrast, #f2f2f2);
+    --fwcc-link: var(--theme-color-link, #1976d2);
+    --fwcc-focus: var(--theme-color-focus-ring, #0969da);
+    --fwcc-accent: var(--fwcc-ui-accent, #006c72);
+    --fwcc-warn: #8a5a00;
+    --fwcc-warn-soft: #fff5dc;
+    --fwcc-error: #b3261e;
+    --fwcc-error-soft: #fdecea;
+    --fwcc-ok: #2e7d32;
+    --fwcc-ok-soft: #e8f5e9;
+}
+
+.fwcc-admin {
+    --fwcc-accent: #006c72;
+}
+
+@supports (color: color-mix(in srgb, #000 50%, #fff)) {
+    .fwcc-admin {
+        --fwcc-accent: color-mix(in srgb, var(--theme-color-brand, #43a047) 60%, #000);
+    }
+}
+
+[data-theme-mode="dark"] .fwcc-admin,
+[data-theme-mode="dark"] .fwcc-sidepanel {
+    --fwcc-focus: #8fc0f5;
+    --fwcc-warn: #f0c04a;
+    --fwcc-warn-soft: #3a3120;
+    --fwcc-error: #f28b82;
+    --fwcc-error-soft: #3f2625;
+    --fwcc-ok: #81c784;
+    --fwcc-ok-soft: #21352a;
+}
+
+[data-theme-mode="dark"] .fwcc-admin {
+    --fwcc-accent: var(--theme-color-brand, #00d7e3);
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-theme-mode="auto"] .fwcc-admin,
+    [data-theme-mode="auto"] .fwcc-sidepanel {
+        --fwcc-focus: #8fc0f5;
+        --fwcc-warn: #f0c04a;
+        --fwcc-warn-soft: #3a3120;
+        --fwcc-error: #f28b82;
+        --fwcc-error-soft: #3f2625;
+        --fwcc-ok: #81c784;
+        --fwcc-ok-soft: #21352a;
+    }
+
+    [data-theme-mode="auto"] .fwcc-admin {
+        --fwcc-accent: var(--theme-color-brand, #00d7e3);
+    }
+}
+
+.fwcc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.fwcc-muted {
+    color: var(--fwcc-muted);
+    font-size: 13px;
+}
+
+/* Text that acts: no frame, no background, whatever Materialize gives to buttons */
+.fwcc-link,
+.fwcc-link:focus {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fwcc-link);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fwcc-link:hover {
+    text-decoration: underline;
+}
+
+/* on the background of a note the link colour is hard to read: the colour of the text, with a line */
+.fwcc-note .fwcc-link,
+.fwcc-issues.has-stops .fwcc-issues__toggle {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.fwcc-link:focus-visible,
+.fwcc-icon:focus-visible,
+.fwcc-chip:focus-visible,
+.fwcc-tabs button:focus-visible,
+.fwcc-issues__line:focus-visible,
+.fwcc-list__main:focus-visible,
+.fwcc-fold > summary:focus-visible,
+.fwcc-copy__code:focus-visible {
+    outline: 2px solid var(--fwcc-focus);
+    outline-offset: 2px;
+}
+
+.fwcc-icon,
+.fwcc-icon:focus {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--fwcc-muted);
+    font-size: 15px;
+    line-height: 32px;
+    cursor: pointer;
+}
+
+.fwcc-icon:hover {
+    background: var(--fwcc-soft);
+    color: var(--fwcc-text);
+}
+
+.fwcc-add::before {
+    content: "+\00a0";
+}
+
+.fwcc-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 10px;
+    color: var(--fwcc-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.fwcc-badge.is-live {
+    border-color: transparent;
+    background: var(--fwcc-ok-soft);
+    color: var(--fwcc-ok);
+}
+
+.fwcc-badge.is-warn {
+    border-color: transparent;
+    background: var(--fwcc-warn-soft);
+    color: var(--fwcc-warn);
+}
+
+.fwcc-badge.is-error {
+    border-color: transparent;
+    background: var(--fwcc-error-soft);
+    color: var(--fwcc-error);
+}
+
+button.fwcc-badge {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button.fwcc-badge:hover {
+    text-decoration: underline;
+}
+
+button.fwcc-badge:focus-visible,
+.fwcc-check input[type="checkbox"]:focus-visible + span {
+    outline: 2px solid var(--fwcc-focus);
+    outline-offset: 2px;
+}
+
+.fwcc-cards.entityTable tbody tr td {
+    vertical-align: middle !important;
+}
+
+.fwcc-banners .fwcc-badge {
+    margin: 2px 6px 2px 0;
+}
+
+.fwcc-note,
+#content .fwcc-admin p.fwcc-note {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    background: var(--fwcc-soft);
+    color: var(--fwcc-text);
+    line-height: 1.5;
+}
+
+.fwcc-note.is-warn,
+#content .fwcc-admin p.fwcc-note.is-warn {
+    background: var(--fwcc-warn-soft);
+}
+
+.fwcc-note.is-error,
+#content .fwcc-admin p.fwcc-note.is-error {
+    background: var(--fwcc-error-soft);
+    color: var(--fwcc-error);
+}
+
+.fwcc-note.is-ok,
+#content .fwcc-admin p.fwcc-note.is-ok {
+    background: var(--fwcc-ok-soft);
+}
+
+.fwcc-duty,
+#content .fwcc-admin p.fwcc-duty {
+    max-width: 75ch;
+    margin: 24px 0 0;
+    color: var(--fwcc-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.fwcc-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.fwcc-scroll {
+    position: relative;
+    overflow-x: auto;
+    margin-bottom: 16px;
+}
+
+/* ---- list ---- */
+.fwcc-site {
+    margin: 0 0 20px;
+}
+
+.fwcc-start {
+    max-width: 70ch;
+    padding: 8px 0 0;
+}
+
+.fwcc-start h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.fwcc-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.fwcc-actions > * + * {
+    margin-left: 16px;
+}
+
+/* ---- editor ---- */
+.fwcc-editor .card-content {
+    padding-top: 16px;
+}
+
+.fwcc-editor__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.fwcc-back {
+    flex: 1 0 100%;
+}
+
+.fwcc-back::before {
+    content: "\2190\00a0";
+}
+
+.fwcc-editor__title {
+    display: flex;
+    flex: 1 1 320px;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.fwcc-editor__title input[type="text"].fwcc-input {
+    flex: 0 1 360px;
+    min-width: 0;
+    border-color: transparent;
+    background: transparent;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* as wide as the name, where the browser can do that, so the status stands next to it */
+@supports (field-sizing: content) {
+    .fwcc-editor__title input[type="text"].fwcc-input {
+        flex: 0 1 auto;
+        field-sizing: content;
+        width: auto;
+        margin-left: -11px;
+    }
+}
+
+.fwcc-editor__title input[type="text"].fwcc-input:hover,
+.fwcc-editor__title input[type="text"].fwcc-input:focus {
+    border-color: var(--fwcc-border);
+    background: var(--fwcc-surface);
+}
+
+.fwcc-tabs {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    margin: 0 0 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--fwcc-border);
+}
+
+.fwcc-tabs button,
+.fwcc-tabs button:focus {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--fwcc-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: 0;
+}
+
+.fwcc-tabs button:hover {
+    background: var(--fwcc-soft);
+}
+
+.fwcc-tabs button[aria-selected="true"] {
+    border-bottom-color: var(--fwcc-accent);
+    font-weight: 600;
+}
+
+.fwcc-tabs button:focus-visible {
+    outline: 2px solid var(--fwcc-focus);
+    outline-offset: -4px;
+}
+
+.fwcc-editor__body.has-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.fwcc-editor__main {
+    min-width: 0;
+}
+
+.fwcc-editor__body:not(.has-preview) .fwcc-tab {
+    max-width: 900px;
+}
+
+.fwcc-editor__preview {
+    position: sticky;
+    top: 16px;
+    min-width: 0;
+}
+
+.fwcc-previewbar,
+.fwcc-preview__close.btn {
+    display: none;
+}
+
+/* no room beside the form: a button opens the preview above it */
+@media (max-width: 1100px) {
+    .fwcc-editor__body.has-preview {
+        display: block;
+    }
+
+    /* a bar of its own at the lower edge of the window, so the button never lies on a field; what gets the focus stays above it */
+    html:has(.fwcc-previewbar) {
+        scroll-padding-bottom: 72px;
+    }
+
+    .fwcc-previewbar {
+        display: block;
+        position: sticky;
+        z-index: 10;
+        bottom: 0;
+        margin-top: 16px;
+        padding: 8px 0;
+        border-top: 1px solid var(--fwcc-border);
+        background: var(--fwcc-surface);
+        text-align: right;
+    }
+
+    .fwcc-editor__preview {
+        position: fixed;
+        z-index: 10000;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 640px;
+        padding: 16px;
+        overflow: auto;
+        background: var(--fwcc-surface);
+        box-shadow: 0 0 24px rgba(0, 0, 0, .35);
+        visibility: hidden;
+    }
+
+    .fwcc-editor__preview.is-open {
+        visibility: visible;
+    }
+
+    .fwcc-preview__close.btn {
+        display: inline-block;
+        order: 1;
+        margin-left: auto;
+    }
+}
+
+.fwcc-tab > section,
+.fwcc-tab > .fwcc-textgroup {
+    margin: 0 0 12px;
+}
+
+#content .fwcc-tab h3,
+.fwcc-sidepanel h3 {
+    margin: 0 0 12px;
+    color: var(--fwcc-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.fwcc-sidepanel h3 {
+    margin-top: 20px;
+}
+
+.fwcc-sidepanel .fwcc-sidepanel__title {
+    padding: 0;
+}
+
+.fwcc-sidepanel__body,
+.fwcc-sidepanel__body p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.fwcc-sidepanel__body > p {
+    margin-bottom: 10px;
+}
+
+.fwcc-sidepanel__body p.fwcc-row__help,
+.fwcc-sidepanel__body p.fwcc-row__problem {
+    font-size: 13px;
+}
+
+#content .fwcc-tab h4,
+.fwcc-sidepanel h4 {
+    margin: 20px 0 8px;
+    color: var(--fwcc-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fwcc-tab ol,
+.fwcc-bullets {
+    margin: 0 0 16px;
+    padding-left: 20px;
+}
+
+.fwcc-tab ol li {
+    margin-bottom: 6px;
+    list-style: decimal;
+}
+
+.fwcc-bullets.fwcc-bullets {
+    padding-left: 20px;
+}
+
+.fwcc-tab > p + .fwcc-group {
+    margin-top: 20px;
+}
+
+.fwcc-bullets.fwcc-bullets li {
+    margin-bottom: 6px;
+    line-height: 1.45;
+    list-style: disc;
+}
+
+/* the bullet stands at the first line of a longer hint */
+.fwcc-bullets li .fwcc-link {
+    vertical-align: top;
+}
+
+/* ---- the rule for everybody and the exceptions ---- */
+.fwcc-place:focus-visible {
+    outline: 2px solid var(--fwcc-focus);
+    outline-offset: 6px;
+}
+
+.fwcc-tab > .fwcc-region {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+}
+
+#content .fwcc-region p {
+    max-width: 75ch;
+}
+
+#content .fwcc-region p.fwcc-muted {
+    color: var(--fwcc-muted);
+    font-size: 13px;
+}
+
+.fwcc-region h3 .fwcc-badge {
+    margin-left: 8px;
+    vertical-align: 1px;
+}
+
+.fwcc-region > :last-child {
+    margin-bottom: 0;
+}
+
+.fwcc-needs.fwcc-needs {
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.fwcc-needs.fwcc-needs li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.fwcc-needs .fwcc-badge {
+    flex: 0 0 auto;
+    min-width: 80px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* ---- what is still open ---- */
+.fwcc-issues {
+    margin: 0 0 20px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: var(--fwcc-surface);
+}
+
+.fwcc-issues.has-stops {
+    border-color: transparent;
+    background: var(--fwcc-warn-soft);
+}
+
+.fwcc-issues .fwcc-issues__line,
+.fwcc-issues .fwcc-issues__line:focus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 9px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--fwcc-text);
+    font: inherit;
+    text-align: left;
+}
+
+button.fwcc-issues__line {
+    cursor: pointer;
+}
+
+.fwcc-issues .icon-warning {
+    color: var(--fwcc-warn);
+}
+
+.fwcc-issues .icon-ok {
+    color: var(--fwcc-ok);
+}
+
+.fwcc-issues__toggle {
+    margin-left: auto;
+    color: var(--fwcc-link);
+}
+
+.fwcc-issues ul {
+    margin: 0;
+    padding: 6px 14px 10px 36px;
+}
+
+.fwcc-issues.fwcc-issues li {
+    margin-bottom: 6px;
+    line-height: 1.45;
+    list-style: disc;
+}
+
+.fwcc-issues li.is-stop,
+.fwcc-issues li.is-error {
+    color: var(--fwcc-error);
+}
+
+.fwcc-issues li .fwcc-link {
+    display: inline;
+    height: auto;
+    line-height: inherit;
+    vertical-align: top;
+    white-space: normal;
+}
+
+/* ---- services ---- */
+.fwcc-lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+}
+
+#content .fwcc-lead p {
+    flex: 1 1 260px;
+    margin: 0;
+}
+
+.fwcc-lead .btn {
+    flex: 0 0 auto;
+}
+
+.fwcc-tab > .fwcc-group {
+    margin-bottom: 24px;
+}
+
+.fwcc-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-bottom: 8px;
+}
+
+#content .fwcc-tab .fwcc-group__head h3 {
+    margin: 0;
+}
+
+.fwcc-group__head .fwcc-link {
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.fwcc-list {
+    margin: 0 0 10px;
+    padding: 0;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+}
+
+.fwcc-list > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding-right: 8px;
+    list-style: none;
+}
+
+.fwcc-list > li + li {
+    border-top: 1px solid var(--fwcc-border);
+}
+
+.fwcc-list .fwcc-list__main,
+.fwcc-list .fwcc-list__main:focus {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--fwcc-text);
+    font: inherit;
+    text-align: left;
+}
+
+button.fwcc-list__main {
+    cursor: pointer;
+}
+
+.fwcc-list button.fwcc-list__main:hover:not(:disabled) {
+    background: var(--fwcc-soft);
+}
+
+.fwcc-list button.fwcc-list__main:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.fwcc-list__name {
+    display: block;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.fwcc-list__more {
+    display: block;
+    overflow: hidden;
+    color: var(--fwcc-muted);
+    font-size: 13px;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fwcc-list--pick {
+    margin-top: 12px;
+}
+
+.fwcc-empty,
+#content .fwcc-admin p.fwcc-empty {
+    margin: 0 0 10px;
+    color: var(--fwcc-muted);
+}
+
+.btn.fwcc-small {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 13px;
+    line-height: 28px;
+}
+
+/* ---- fields ---- */
+.fwcc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0 20px;
+}
+
+.fwcc-row {
+    max-width: 640px;
+    margin: 0 0 16px;
+}
+
+.fwcc-row--wide {
+    grid-column: 1 / -1;
+}
+
+.fwcc-row .fwcc-row__label {
+    display: block;
+    margin: 0 0 4px;
+    color: var(--fwcc-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.fwcc-row__help,
+#content .fwcc-admin p.fwcc-row__help {
+    margin: 4px 0 0;
+    color: var(--fwcc-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.fwcc-row__problem,
+#content .fwcc-admin p.fwcc-row__problem {
+    margin: 4px 0 0;
+    color: var(--fwcc-warn);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.fwcc-row__problem.is-stop,
+.fwcc-row__problem.is-error,
+#content .fwcc-admin p.fwcc-row__problem.is-stop,
+#content .fwcc-admin p.fwcc-row__problem.is-error {
+    color: var(--fwcc-error);
+}
+
+input.fwcc-input.browser-default,
+select.fwcc-input.browser-default,
+textarea.fwcc-input.browser-default {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: var(--fwcc-surface);
+    color: var(--fwcc-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: none;
+}
+
+textarea.fwcc-input.browser-default {
+    height: auto;
+    min-height: 36px;
+    resize: vertical;
+}
+
+textarea.fwcc-input--code.browser-default {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+}
+
+input.fwcc-input.browser-default:focus,
+select.fwcc-input.browser-default:focus,
+textarea.fwcc-input.browser-default:focus {
+    border-color: var(--fwcc-focus);
+    outline: 1px solid var(--fwcc-focus);
+    box-shadow: none;
+}
+
+input.fwcc-input.browser-default:read-only,
+textarea.fwcc-input.browser-default:read-only {
+    background: var(--fwcc-soft);
+    color: var(--fwcc-muted);
+}
+
+input[type="number"].fwcc-input.browser-default {
+    max-width: 140px;
+}
+
+.has-problem input.fwcc-input.browser-default,
+.has-problem textarea.fwcc-input.browser-default,
+.has-problem select.fwcc-input.browser-default {
+    border-color: var(--fwcc-warn);
+}
+
+.fwcc-check {
+    margin: 0 0 14px;
+}
+
+.fwcc-check label {
+    color: var(--fwcc-text);
+    font-size: 14px;
+}
+
+/* long labels wrap: Materialize gives the text one fixed line and draws its box to the left of it */
+.fwcc-check label > input[type="checkbox"] + span {
+    font-size: 14px;
+    display: inline-block;
+    height: auto;
+    min-height: 20px;
+    padding-left: 30px;
+    line-height: 20px;
+}
+
+.fwcc-check .fwcc-row__help {
+    padding-left: 30px;
+}
+
+.fwcc-row .fwcc-check {
+    margin-bottom: 6px;
+}
+
+.fwcc-languages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0 0 20px;
+}
+
+.fwcc-languages select.fwcc-input.browser-default {
+    width: auto;
+}
+
+.fwcc-rich__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.fwcc-chip,
+.fwcc-chip:focus {
+    min-width: 28px;
+    height: 26px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--fwcc-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.fwcc-chip:hover {
+    background: var(--fwcc-soft);
+}
+
+.fwcc-colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0 24px;
+}
+
+.fwcc-colors fieldset {
+    min-width: 0;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+}
+
+.fwcc-colors legend {
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--fwcc-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fwcc-colors .fwcc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+    margin-bottom: 8px;
+}
+
+.fwcc-colors .fwcc-row .fwcc-row__label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.fwcc-colors .fwcc-row__problem {
+    grid-column: 1 / -1;
+}
+
+.fwcc-color {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fwcc-color input[type="color"] {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: var(--fwcc-surface);
+    cursor: pointer;
+}
+
+.fwcc-color input.fwcc-input.browser-default {
+    width: 92px;
+}
+
+/* a fold: Matomo hides the triangle of a summary, so it is drawn here */
+.fwcc-fold {
+    margin: 0 0 20px;
+    border-top: 1px solid var(--fwcc-border);
+}
+
+.fwcc-small + .fwcc-fold {
+    margin-top: 20px;
+}
+
+.fwcc-fold > summary {
+    display: block;
+    padding: 12px 0;
+    color: var(--fwcc-text);
+    font-size: 15px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+/* the frame is for the keyboard */
+.fwcc-fold > summary:focus:not(:focus-visible) {
+    outline: 0;
+}
+
+.fwcc-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+.fwcc-fold > summary::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 10px 2px 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.fwcc-fold[open] > summary {
+    margin-bottom: 8px;
+}
+
+.fwcc-fold[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.fwcc-row.fwcc-storagerow {
+    max-width: none;
+}
+
+.fwcc-storagerow .fwcc-row__help {
+    max-width: 640px;
+}
+
+.fwcc-storage.entityTable th,
+.fwcc-storage.entityTable tbody tr td {
+    padding: 6px 4px;
+    vertical-align: middle;
+}
+
+/* Matomo indents the first cell with !important */
+.fwcc-storage.entityTable tr th:first-child,
+.fwcc-storage.entityTable tbody tr td:first-child {
+    padding-left: 8px !important;
+}
+
+/* the name of an entry is what tells it from the others */
+.fwcc-storage.entityTable tr th:nth-child(3) {
+    width: 40%;
+}
+
+.fwcc-storage input.fwcc-input.browser-default {
+    min-width: 76px;
+}
+
+.fwcc-storage td:nth-child(4) input.fwcc-input.browser-default {
+    min-width: 112px;
+}
+
+.fwcc-storage select.fwcc-input.browser-default {
+    min-width: 116px;
+}
+
+.fwcc-search {
+    display: flex;
+    gap: 8px;
+    max-width: 640px;
+    margin-bottom: 16px;
+}
+
+.fwcc-search .btn {
+    flex: 0 0 auto;
+}
+
+.fwcc-left {
+    margin-right: auto;
+}
+
+.fwcc-sidepanel__footer p.fwcc-discard {
+    flex: 1 1 220px;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* ---- code to copy ---- */
+.fwcc-copy {
+    position: relative;
+    margin: 0 0 20px;
+}
+
+pre.fwcc-copy__code {
+    box-sizing: border-box;
+    max-height: 320px;
+    margin: 0 0 8px;
+    padding: 12px 14px;
+    overflow: auto;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: var(--fwcc-soft);
+    color: var(--fwcc-text);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+pre.fwcc-copy__code code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    white-space: inherit;
+}
+
+/* ---- preview ---- */
+.fwcc-preview__tools {
+    --fwcc-segmented-height: 28px;
+    --fwcc-segmented-font: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.fwcc-preview__stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.fwcc-preview__stage.is-phone {
+    max-width: 375px;
+    margin: 0 auto;
+}
+
+iframe.fwcc-preview__frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+.fwcc-sidepanel__footer .fwcc-confirm {
+    flex: 1 1 100%;
+    margin: 0 0 4px;
+}
+
+.fwcc-cards__label {
+    display: none;
+}
+
+/* a row of a list becomes a small card: name, status, what can be done */
+@media (max-width: 800px) {
+    .fwcc-cards__label {
+        display: inline;
+    }
+
+    .fwcc-cards.entityTable,
+    .fwcc-cards tbody,
+    .fwcc-cards tr {
+        display: block;
+    }
+
+    .fwcc-cards thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .fwcc-cards tr {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--fwcc-border);
+    }
+
+    .fwcc-cards.entityTable td {
+        display: inline-block;
+        vertical-align: middle !important;
+        padding: 2px 12px 2px 0;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: left;
+    }
+
+    /* Matomo indents the first cell with !important */
+    .fwcc-cards.entityTable tbody tr td:first-child {
+        padding-left: 0 !important;
+    }
+
+    .fwcc-cards.entityTable td.fwcc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .fwcc-actions .fwcc-icon {
+        margin-left: auto;
+    }
+
+    /* an entry on the device: two fields side by side, each with its name */
+    .fwcc-storage.entityTable,
+    .fwcc-storage tbody {
+        display: block;
+    }
+
+    .fwcc-storage thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .fwcc-storage tbody tr {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px 44px 12px 0;
+        border-bottom: 1px solid var(--fwcc-border);
+    }
+
+    .fwcc-storage.entityTable tbody tr td,
+    .fwcc-storage.entityTable tbody tr td:first-child {
+        display: block;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .fwcc-storage tbody td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--fwcc-muted);
+        font-size: 12px;
+        line-height: 1.4;
+        text-align: left;
+    }
+
+    .fwcc-storage td:last-child {
+        position: absolute;
+        top: 28px;
+        right: 0;
+    }
+
+    .fwcc-storage input.fwcc-input.browser-default,
+    .fwcc-storage select.fwcc-input.browser-default {
+        min-width: 0;
+    }
+}
+
+/* the options below each other instead of cut off */
+@media (max-width: 600px) {
+    .fwcc-tab .fwcc-segmented,
+    .fwcc-sidepanel .fwcc-segmented {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fwcc-tab .fwcc-segmented .fwcc-segmented__option,
+    .fwcc-sidepanel .fwcc-segmented .fwcc-segmented__option {
+        height: auto;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-top: 1px solid var(--fwcc-border);
+        border-left: 0;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .fwcc-tab .fwcc-segmented .fwcc-segmented__option:first-child,
+    .fwcc-sidepanel .fwcc-segmented .fwcc-segmented__option:first-child {
+        border-top: 0;
+    }
+
+    .fwcc-editor__head .fwcc-buttons {
+        width: 100%;
+    }
+
+    .fwcc-editor__head .fwcc-buttons .btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* Matomo's dialog has a footer and buttons of one line; on a phone both can need a second one */
+.modal:has(.fwcc-confirm) .modal-footer {
+    height: auto;
+    min-height: 56px;
+}
+
+.modal:has(.fwcc-confirm) .modal-footer .modal-action {
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    line-height: 20px;
+}

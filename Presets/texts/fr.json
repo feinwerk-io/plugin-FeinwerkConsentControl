@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "texts": {
+        "title": "Vos choix de confidentialité",
+        "intro": "Nous, {operator}, utilisons des services qui enregistrent ou lisent des informations sur votre appareil et traitent des données telles que votre adresse IP. Les services nécessaires sont toujours actifs. Les autres ne démarrent que si vous y consentez, pour : <b>{purposes}</b>. <a href=\"#fw-consent\">Voir les responsables et les finalités ({providers})</a>\n\nVous pouvez accepter ou refuser librement. Si vous refusez, seuls les services nécessaires sont utilisés. Vous pouvez retirer votre consentement à tout moment via « Gérer mes cookies ».",
+        "accept": "Tout accepter",
+        "reject": "Tout refuser",
+        "settings": "Personnaliser mes choix",
+        "save": "Enregistrer mes choix",
+        "close": "Fermer",
+        "closeReject": "Fermer et refuser",
+        "settingsTitle": "Gérer mes cookies",
+        "settingsIntro": "Choisissez ici par finalité ou par service. Votre choix est valable {days} jours. Vous pouvez le modifier ou le retirer ici à tout moment.",
+        "required": "Toujours actif",
+        "servicesLabel": "Services",
+        "provider": "Fournisseur",
+        "purpose": "Finalité",
+        "retention": "Durée de conservation",
+        "recipients": "Destinataires",
+        "country": "Pays",
+        "transfer": "Base du transfert",
+        "storage": "Sur votre appareil",
+        "privacyPolicy": "Politique de confidentialité du fournisseur",
+        "privacyLabel": "Politique de confidentialité",
+        "privacyUrl": "",
+        "imprintLabel": "Mentions légales",
+        "imprintUrl": "",
+        "reopen": "Gérer mes cookies",
+        "gpcNote": "Votre navigateur signale que vous ne souhaitez pas le partage de vos données (Global Privacy Control). Nous le traitons comme un refus tant que vous ne choisissez pas autre chose ici.",
+        "proofId": "Identifiant de votre consentement",
+        "placeholderTitle": "{service} n'est pas encore chargé",
+        "placeholderText": "Le chargement transmet des données, dont votre adresse IP, à {provider}. « Toujours charger » enregistre votre consentement pour ce service.",
+        "once": "Charger une fois",
+        "always": "Toujours charger",
+        "session": "session",
+        "persistent": "jusqu'à suppression",
+        "transferNote": "Certains fournisseurs traitent aussi des données hors de l'Espace économique européen, où la protection peut être moindre. La liste des services indique lesquels.",
+        "profilesNote": "Certains fournisseurs combinent des données de plusieurs sites web pour créer des profils.",
+        "closeNote": "Fermer le bandeau avec la croix (X) vaut refus.",
+        "exemptTitle": "Mesure d'audience anonyme",
+        "exemptIntro": "Pour établir des statistiques anonymes de ce site, Matomo mesure votre visite sans votre consentement et dépose des cookies à cette fin. Vous pouvez vous y opposer dans les <a href=\"#fw-consent\">réglages</a>.",
+        "exemptNote": "Pour établir des statistiques anonymes de ce site, Matomo mesure votre visite sans votre consentement et dépose des cookies à cette fin. Les données ne servent qu'à nous et ne sont pas recoupées avec d'autres données.",
+        "gpcDone": "Signal de refus pris en compte"
+    },
+    "categories": {
+        "necessary": {
+            "title": "Nécessaire",
+            "description": "Indispensable au fonctionnement du site, par exemple pour le panier, la connexion ou la mémorisation de votre choix dans ce bandeau."
+        },
+        "statistics": {
+            "title": "Statistiques",
+            "description": "Nous aide à comprendre comment le site est utilisé afin de l'améliorer."
+        },
+        "marketing": {
+            "title": "Marketing",
+            "description": "Mesure l'efficacité de la publicité et vous montre des publicités adaptées à vos centres d'intérêt, aussi sur d'autres sites."
+        },
+        "media": {
+            "title": "Médias externes",
+            "description": "Affiche des contenus d'autres fournisseurs, par exemple des vidéos et des cartes."
+        }
+    }
+}

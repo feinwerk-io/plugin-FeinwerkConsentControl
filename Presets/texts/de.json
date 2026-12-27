@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "texts": {
+        "title": "Ihre Wahl zum Datenschutz",
+        "intro": "Wir, {operator}, nutzen Dienste, die Informationen auf Ihrem Gerät speichern oder auslesen und dabei Daten wie Ihre IP-Adresse verarbeiten. Notwendige Dienste laufen immer. Alle anderen starten erst, wenn Sie einwilligen, für: <b>{purposes}</b>. <a href=\"#fw-consent\">Anbieter und Zwecke ansehen ({providers})</a>\n\nIhre Einwilligung ist freiwillig. Sie gilt für das Speichern und Auslesen auf Ihrem Gerät (§ 25 Abs. 1 TDDDG) und für die Verarbeitung Ihrer Daten (Art. 6 Abs. 1 Buchst. a DS-GVO). Sie können sie jederzeit über „Cookie-Einstellungen“ für die Zukunft widerrufen.",
+        "accept": "Alle akzeptieren",
+        "reject": "Alle ablehnen",
+        "settings": "Auswahl anpassen",
+        "save": "Auswahl speichern",
+        "close": "Schließen",
+        "closeReject": "Schließen und ablehnen",
+        "settingsTitle": "Cookie-Einstellungen",
+        "settingsIntro": "Hier wählen Sie einzelne Zwecke oder Dienste. Ihre Wahl gilt {days} Tage. Sie können sie hier jederzeit ändern oder widerrufen.",
+        "required": "Immer aktiv",
+        "servicesLabel": "Dienste",
+        "provider": "Anbieter",
+        "purpose": "Zweck",
+        "retention": "Speicherdauer",
+        "recipients": "Empfänger",
+        "country": "Länder",
+        "transfer": "Grundlage der Übermittlung",
+        "storage": "Auf Ihrem Gerät",
+        "privacyPolicy": "Datenschutzhinweise des Anbieters",
+        "privacyLabel": "Datenschutz",
+        "privacyUrl": "",
+        "imprintLabel": "Impressum",
+        "imprintUrl": "",
+        "reopen": "Cookie-Einstellungen",
+        "gpcNote": "Ihr Browser meldet, dass Sie keine Weitergabe Ihrer Daten wünschen (Global Privacy Control). Wir behandeln das als Ablehnung, solange Sie hier nichts anderes wählen.",
+        "proofId": "Kennung Ihrer Einwilligung",
+        "placeholderTitle": "{service} ist noch nicht geladen",
+        "placeholderText": "Beim Laden werden Daten, darunter Ihre IP-Adresse, an {provider} übertragen. „Immer laden“ speichert Ihre Einwilligung für diesen Dienst.",
+        "once": "Einmal laden",
+        "always": "Immer laden",
+        "session": "Sitzung",
+        "persistent": "bis zum Löschen",
+        "transferNote": "Einige Anbieter verarbeiten Daten auch außerhalb des Europäischen Wirtschaftsraums, wo ein geringerer Schutz bestehen kann. Welche das sind, steht bei den Diensten.",
+        "profilesNote": "Einige Anbieter führen Daten über mehrere Websites hinweg zu Profilen zusammen.",
+        "closeNote": "Wenn Sie das Banner mit dem X schließen, gilt das als Ablehnung.",
+        "exemptTitle": "Anonyme Besuchszählung",
+        "exemptIntro": "Für anonyme Statistiken dieser Website zählt Matomo Ihren Besuch auch ohne Einwilligung und speichert dafür Cookies. In den <a href=\"#fw-consent\">Einstellungen</a> können Sie das abschalten.",
+        "exemptNote": "Für anonyme Statistiken dieser Website zählt Matomo Ihren Besuch auch ohne Ihre Einwilligung, dafür speichert es Cookies. Die Daten dienen nur uns und werden nicht mit anderen Daten verknüpft.",
+        "gpcDone": "Ihr Opt-out-Signal wird beachtet"
+    },
+    "categories": {
+        "necessary": {
+            "title": "Notwendig",
+            "description": "Für den Betrieb der Website nötig, zum Beispiel für den Warenkorb, die Anmeldung oder das Speichern Ihrer Wahl in diesem Banner."
+        },
+        "statistics": {
+            "title": "Statistik",
+            "description": "Hilft uns zu verstehen, wie die Website genutzt wird, damit wir sie verbessern können."
+        },
+        "marketing": {
+            "title": "Marketing",
+            "description": "Misst den Erfolg von Werbung und zeigt Ihnen Werbung, die zu Ihren Interessen passt, auch auf anderen Websites."
+        },
+        "media": {
+            "title": "Externe Medien",
+            "description": "Zeigt Inhalte anderer Anbieter, zum Beispiel Videos und Karten."
+        }
+    }
+}

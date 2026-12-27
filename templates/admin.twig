@@ -1,0 +1,10 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'FeinwerkConsentControl_MenuTitle'|translate }}{% endset %}
+
+{% block content %}
+    <div class="fwcc-mount"
+         vue-entry="FeinwerkConsentControl.AdminPage"
+         lang="{{ language|e('html_attr') }}"
+         config="{{ props|json_encode|e('html_attr') }}"></div>
+{% endblock %}

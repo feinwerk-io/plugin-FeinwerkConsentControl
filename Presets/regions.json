@@ -1,0 +1,41 @@
+{
+  "us-gpc": {
+    "unknown": ["US"],
+    "checked": "2026-12-25",
+    "places": [
+      {"code": "US-CA", "from": "", "law": "California Consumer Privacy Act (CCPA)", "source": "https://oag.ca.gov/privacy/ccpa/gpc"},
+      {"code": "US-CO", "from": "2024-07-01", "law": "Colorado Privacy Act", "source": "https://coag.gov/opt-out/"},
+      {"code": "US-CT", "from": "2025-01-01", "law": "Connecticut Data Privacy Act", "source": "https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act"},
+      {"code": "US-DE", "from": "2026-01-01", "law": "Delaware Personal Data Privacy Act", "source": "https://delcode.delaware.gov/title6/c012d/index.html"},
+      {"code": "US-LA", "from": "2027-01-01", "law": "Louisiana Data Privacy Act (Act 502 of 2026)", "source": "https://legis.la.gov/Legis/ViewDocument.aspx?d=1480202"},
+      {"code": "US-MD", "from": "2025-10-01", "law": "Maryland Online Data Privacy Act", "source": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4707"},
+      {"code": "US-MN", "from": "2025-07-31", "law": "Minnesota Consumer Data Privacy Act", "source": "https://www.revisor.mn.gov/statutes/cite/325M/full"},
+      {"code": "US-MT", "from": "2025-01-01", "law": "Montana Consumer Data Privacy Act", "source": "https://mca.legmt.gov/bills/mca/title_0300/chapter_0140/part_0280/section_0090/0300-0140-0280-0090.html"},
+      {"code": "US-NE", "from": "2025-01-01", "law": "Nebraska Data Privacy Act", "source": "https://nebraskalegislature.gov/laws/statutes.php?statute=87-1111"},
+      {"code": "US-NH", "from": "2025-01-01", "law": "New Hampshire RSA 507-H", "source": "https://gc.nh.gov/rsa/html/LII/507-H/507-H-mrg.htm"},
+      {"code": "US-NJ", "from": "2025-07-15", "law": "New Jersey Data Privacy Act", "source": "https://dca.njoag.gov/enforcement-unit/new-jersey-data-privacy-law-faqs/"},
+      {"code": "US-OR", "from": "2026-01-01", "law": "Oregon Consumer Privacy Act", "source": "https://www.doj.state.or.us/consumer-protection/for-businesses/privacy-law-faqs-for-businesses/"},
+      {"code": "US-TX", "from": "2025-01-01", "law": "Texas Data Privacy and Security Act", "source": "https://tcss.legis.texas.gov/resources/BC/htm/BC.541.htm"},
+      {"code": "US-VT", "from": "2028-01-01", "law": "Vermont Data Privacy and Online Surveillance Act (Act 145 of 2026)", "source": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"}
+    ]
+  },
+  "fr-cnil": {
+    "unknown": [],
+    "checked": "2026-12-25",
+    "places": [
+      {"code": "FR", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "BL", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "GF", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "GP", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "MF", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "MQ", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "NC", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "PF", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "PM", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "RE", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "TF", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "WF", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"},
+      {"code": "YT", "from": "", "law": "Loi Informatique et Libertés, article 82", "source": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"}
+    ]
+  }
+}

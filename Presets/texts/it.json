@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "texts": {
+        "title": "Le sue scelte sulla privacy",
+        "intro": "Noi, {operator}, utilizziamo servizi che salvano o leggono informazioni sul suo dispositivo e trattano dati come il suo indirizzo IP. I servizi necessari sono sempre attivi. Gli altri si avviano solo con il suo consenso, per: <b>{purposes}</b>. <a href=\"#fw-consent\">Vedi fornitori e finalità ({providers})</a>\n\nIl consenso è facoltativo. Può revocarlo in qualsiasi momento da «Riveda le sue scelte sui cookie».",
+        "accept": "Accetta tutti",
+        "reject": "Rifiuta tutti",
+        "settings": "Personalizza",
+        "save": "Salva le scelte",
+        "close": "Chiudi",
+        "closeReject": "Chiudi e rifiuta",
+        "settingsTitle": "Impostazioni dei cookie",
+        "settingsIntro": "Qui può scegliere per finalità o per servizio. La scelta vale {days} giorni. Può modificarla o revocarla qui in qualsiasi momento.",
+        "required": "Sempre attivo",
+        "servicesLabel": "Servizi",
+        "provider": "Fornitore",
+        "purpose": "Finalità",
+        "retention": "Periodo di conservazione",
+        "recipients": "Destinatari",
+        "country": "Paesi",
+        "transfer": "Base del trasferimento",
+        "storage": "Sul suo dispositivo",
+        "privacyPolicy": "Informativa sulla privacy del fornitore",
+        "privacyLabel": "Informativa sulla privacy",
+        "privacyUrl": "",
+        "imprintLabel": "Note legali",
+        "imprintUrl": "",
+        "reopen": "Riveda le sue scelte sui cookie",
+        "gpcNote": "Il suo browser segnala che non desidera la condivisione dei suoi dati (Global Privacy Control). Lo trattiamo come un rifiuto finché non sceglie diversamente qui.",
+        "proofId": "Identificativo del suo consenso",
+        "placeholderTitle": "{service} non è ancora caricato",
+        "placeholderText": "Il caricamento trasmette dati, compreso il suo indirizzo IP, a {provider}. «Carica sempre» salva il suo consenso per questo servizio.",
+        "once": "Carica una volta",
+        "always": "Carica sempre",
+        "session": "sessione",
+        "persistent": "fino all'eliminazione",
+        "transferNote": "Alcuni fornitori trattano dati anche al di fuori dello Spazio economico europeo, dove la protezione può essere inferiore. L'elenco dei servizi indica quali.",
+        "profilesNote": "Alcuni fornitori combinano dati di più siti web per creare profili.",
+        "closeNote": "Chiudendo il banner con la X in alto a destra restano attive le impostazioni predefinite e la navigazione continua in assenza di cookie o altri strumenti di tracciamento diversi da quelli tecnici.",
+        "exemptTitle": "Conteggio anonimo delle visite",
+        "exemptIntro": "Per le statistiche anonime di questo sito, Matomo conta la Sua visita senza il Suo consenso e a tal fine memorizza cookie. Può disattivarlo nelle <a href=\"#fw-consent\">impostazioni</a>.",
+        "exemptNote": "Per le statistiche anonime di questo sito, Matomo conta la Sua visita senza il Suo consenso e a tal fine memorizza cookie. I dati servono solo a noi e non vengono combinati con altri dati.",
+        "gpcDone": "Segnale di rifiuto rispettato"
+    },
+    "categories": {
+        "necessary": {
+            "title": "Necessari",
+            "description": "Indispensabili per il funzionamento del sito, ad esempio per il carrello, l'accesso o per salvare la sua scelta in questo banner."
+        },
+        "statistics": {
+            "title": "Statistiche",
+            "description": "Ci aiutano a capire come viene utilizzato il sito per poterlo migliorare."
+        },
+        "marketing": {
+            "title": "Marketing",
+            "description": "Misura il successo della pubblicità e le mostra pubblicità in linea con i suoi interessi, anche su altri siti web."
+        },
+        "media": {
+            "title": "Contenuti esterni",
+            "description": "Mostra contenuti di altri fornitori, ad esempio video e mappe."
+        }
+    }
+}

@@ -1,0 +1,56 @@
+# Changelog
+
+## 5.0.4
+
+- Consent Control has its own section in Matomo's administration menu: **Administration → Consent Control → Banners**. Before, it was an entry among the
+  settings of your websites.
+- Page for the Feinwerk Connector: when the download brings no file, the installation stops with a message, and the page shows how to install the connector
+  by hand.
+- Banners can also be published in Matomo for WordPress.
+
+## 5.0.3
+
+- Page for the Feinwerk Connector: when an installation stops while Matomo copies the files, for example because the disk is full, the page removes what
+  was copied or offers the installation again. Before, it offered to activate half a connector, which could stop all of Matomo. After two quick clicks,
+  the second one waits for the first.
+- The steps by hand on that page link to the list of plugins and say which address your server has to reach.
+
+## 5.0.2
+
+- Record of consents: with a queue in front of the tracker, Matomo now hears of it when the database has undone a whole batch of requests. Before,
+  consents and other tracking requests of the batch could get lost, above all with the adapter mysqli and with newer versions of MariaDB.
+- Page for the Feinwerk Connector: when the installation fails, it says why, offers another try and shows the steps by hand. Screen readers read the
+  message out, and the console command has a copy button.
+- Editor: next to the link "Try again" the message no longer asks for the same a second time.
+
+## 5.0.1
+
+- Editor: when the connection to Matomo breaks, a message now says so and you can save again. Before, the buttons stayed locked until you reloaded the
+  page, and changes that were not saved yet got lost.
+- When Matomo did what you clicked and only its answer got lost, the next click finds that out: no false message that somebody else has saved, and no
+  second banner of the same name.
+
+## 5.0.0
+
+First version: a consent banner that you set up in Matomo and that runs on your own server.
+
+- Banner editor with live preview for desktop and phone, light and dark, with drafts, versions and publishing. Each published version can be downloaded
+  as a text file with the texts it shows to visitors, in all languages.
+- Services with purpose, provider, storage period and storage list, with 17 templates. Each template brings its category along, so visitors are only
+  asked about what your website uses.
+- Scripts, videos and maps stay blocked until your visitor agrees. When consent is withdrawn, the service stops, and its cookies and local storage
+  entries are deleted as far as your website can reach them.
+- Matomo measures without cookies until the consent, or not at all. Without cookies also means that Matomo does not read the screen size, plugins and
+  details of the browser before the consent.
+- Matomo Tag Manager: banner tag, triggers for given and withdrawn consent, and a variable with the current state.
+- Google Consent Mode v2. Microsoft Advertising (UET) and Microsoft Clarity hear from the banner on every page what the visitor has decided.
+- "Legal regions": a basic rule for all visitors, and exceptions for certain places. In the US states whose laws require it, the browser signal Global
+  Privacy Control counts as a refusal, and a short notice confirms it. In France, Matomo can measure the audience without consent within the limits of
+  the CNIL, together with hybrid tracking where your Matomo offers it. The preview shows each case.
+- Works on websites built as an app, for example with React, Vue or Angular.
+- Record of consents without IP addresses, with search, export and deletion period.
+- The editor and the list of banners tell you when the code of a live banner is probably missing on your website, or when a page still has older
+  code, as long as consents are recorded.
+- Available in English, German, French, Spanish and Italian.
+
+If you have used a beta version: please copy the code for your website once more. From this version on, Matomo can tell when a page has older code.

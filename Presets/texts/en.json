@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "texts": {
+        "title": "Your privacy choices",
+        "intro": "We, {operator}, use services that store information on your device or read it, and that process data such as your IP address. Necessary services always run. All others start only if you consent, for: <b>{purposes}</b>. <a href=\"#fw-consent\">See providers and purposes ({providers})</a>\n\nYour consent is voluntary. It covers storing and reading information on your device and the processing of your data. You can withdraw it at any time for the future through \"Cookie settings\".",
+        "accept": "Accept all",
+        "reject": "Reject all",
+        "settings": "Customise",
+        "save": "Save choices",
+        "close": "Close",
+        "closeReject": "Close and reject",
+        "settingsTitle": "Cookie settings",
+        "settingsIntro": "Choose single purposes or services here. Your choice is valid for {days} days. You can change or withdraw it here at any time.",
+        "required": "Always active",
+        "servicesLabel": "Services",
+        "provider": "Provider",
+        "purpose": "Purpose",
+        "retention": "Storage period",
+        "recipients": "Recipients",
+        "country": "Countries",
+        "transfer": "Basis for the transfer",
+        "storage": "On your device",
+        "privacyPolicy": "Provider's privacy policy",
+        "privacyLabel": "Privacy policy",
+        "privacyUrl": "",
+        "imprintLabel": "Legal notice",
+        "imprintUrl": "",
+        "reopen": "Cookie settings",
+        "gpcNote": "Your browser signals that you do not want your data to be shared (Global Privacy Control). We treat this as a refusal unless you choose otherwise here.",
+        "proofId": "ID of your consent",
+        "placeholderTitle": "{service} is not loaded yet",
+        "placeholderText": "Loading it sends data, including your IP address, to {provider}. \"Always load\" saves your consent for this service.",
+        "once": "Load once",
+        "always": "Always load",
+        "session": "session",
+        "persistent": "until deleted",
+        "transferNote": "Some providers also process data outside the European Economic Area, where protection may be lower. The list of services shows which ones.",
+        "profilesNote": "Some providers combine data from several websites into profiles.",
+        "closeNote": "Closing the banner with the X counts as a refusal.",
+        "exemptTitle": "Anonymous visitor count",
+        "exemptIntro": "For anonymous statistics of this website, Matomo counts your visit without your consent and stores cookies to do so. You can switch this off in the <a href=\"#fw-consent\">settings</a>.",
+        "exemptNote": "For anonymous statistics of this website, Matomo counts your visit without your consent and stores cookies to do so. The data serves only us and is not combined with other data.",
+        "gpcDone": "Opt-out request honored"
+    },
+    "categories": {
+        "necessary": {
+            "title": "Necessary",
+            "description": "Needed to run the website, for example for the basket, signing in or saving your choice in this banner."
+        },
+        "statistics": {
+            "title": "Statistics",
+            "description": "Helps us understand how the website is used so that we can improve it."
+        },
+        "marketing": {
+            "title": "Marketing",
+            "description": "Measures the success of advertising and shows you advertising that matches your interests, also on other websites."
+        },
+        "media": {
+            "title": "External media",
+            "description": "Shows content of other providers, for example videos and maps."
+        }
+    }
+}

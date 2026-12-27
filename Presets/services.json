@@ -1,0 +1,2321 @@
+[
+  {
+    "id": "matomo",
+    "version": 1,
+    "category": "statistics",
+    "provider": "",
+    "address": "",
+    "countries": [],
+    "privacyUrl": "",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_pk_id.*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_pk_ses.*",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_pk_ref.*",
+        "domain": "",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_pk_cvar.*",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_pk_hsr.*",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "MatomoAbTesting",
+        "domain": "",
+        "path": "",
+        "duration": "persistent"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Matomo",
+        "purpose": "Zählt Besuche und Seitenaufrufe und wertet aus, wie die Website genutzt wird. Die Daten bleiben in unserer eigenen Installation von Matomo.",
+        "retention": "",
+        "recipients": "",
+        "transfer": "",
+        "intro": ""
+      },
+      "en": {
+        "name": "Matomo",
+        "purpose": "Counts visits and page views and analyses how the website is used. The data stays in our own installation of Matomo.",
+        "retention": "",
+        "recipients": "",
+        "transfer": "",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Matomo",
+        "purpose": "Compte les visites et les pages vues et analyse l'utilisation du site. Les données restent dans notre propre installation de Matomo.",
+        "retention": "",
+        "recipients": "",
+        "transfer": "",
+        "intro": ""
+      },
+      "es": {
+        "name": "Matomo",
+        "purpose": "Cuenta las visitas y las páginas vistas y analiza cómo se utiliza el sitio web. Los datos permanecen en nuestra propia instalación de Matomo.",
+        "retention": "",
+        "recipients": "",
+        "transfer": "",
+        "intro": ""
+      },
+      "it": {
+        "name": "Matomo",
+        "purpose": "Conta le visite e le pagine visualizzate e analizza come viene utilizzato il sito. I dati restano nella nostra installazione di Matomo.",
+        "retention": "",
+        "recipients": "",
+        "transfer": "",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "google-analytics-4",
+    "version": 1,
+    "category": "statistics",
+    "provider": "Google Ireland Limited",
+    "address": "Gordon House, Barrow Street, Dublin 4, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://policies.google.com/privacy",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_ga",
+        "domain": "",
+        "path": "",
+        "duration": "2y"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_ga_*",
+        "domain": "",
+        "path": "",
+        "duration": "2y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gid",
+        "domain": "",
+        "path": "",
+        "duration": "24h"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_gat*",
+        "domain": "",
+        "path": "",
+        "duration": "1min"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_gac_*",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPID",
+        "domain": "",
+        "path": "",
+        "duration": "2y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPLC",
+        "domain": "",
+        "path": "",
+        "duration": "20h"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "DSID",
+        "domain": "doubleclick.net",
+        "path": "",
+        "duration": "2w"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "test_cookie",
+        "domain": "doubleclick.net",
+        "path": "",
+        "duration": "15min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "IDE",
+        "domain": "doubleclick.net",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_dc_gtm_*",
+        "domain": "",
+        "path": "",
+        "duration": "1min"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Google Analytics",
+        "purpose": "Wertet aus, wie Besucher die Website nutzen und woher sie kommen.",
+        "retention": "Cookies bis zu 2 Jahren. Nutzungsdaten 2 oder 14 Monate, je nach unserer Einstellung in Google Analytics.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Google LLC), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Google Analytics",
+        "purpose": "Analyses how visitors use the website and where they come from.",
+        "retention": "Cookies up to 2 years. Usage data 2 or 14 months, depending on our setting in Google Analytics.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Google LLC), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Google Analytics",
+        "purpose": "Analyse la façon dont les visiteurs utilisent le site et d'où ils viennent.",
+        "retention": "Cookies : 2 ans au maximum. Données d'utilisation : 2 ou 14 mois, selon notre réglage dans Google Analytics.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Google LLC), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Google Analytics",
+        "purpose": "Analiza cómo utilizan los visitantes el sitio web y de dónde vienen.",
+        "retention": "Cookies: hasta 2 años. Datos de uso: 2 o 14 meses, según nuestra configuración en Google Analytics.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Google LLC); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Google Analytics",
+        "purpose": "Analizza come i visitatori utilizzano il sito e da dove arrivano.",
+        "retention": "Cookie: fino a 2 anni. Dati di utilizzo: 2 o 14 mesi, a seconda della nostra impostazione in Google Analytics.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Google LLC), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "google-ads",
+    "version": 1,
+    "category": "marketing",
+    "provider": "Google Ireland Limited",
+    "address": "Gordon House, Barrow Street, Dublin 4, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://policies.google.com/privacy",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gcl_au",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gcl_aw",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gcl_gb",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gcl_gs",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_gcl_ag",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_gac_gb_*",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPAU",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPGCLAW",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPGCLGB",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPGCLGS",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "FPGSID",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "GCL_AU_P",
+        "domain": "googleadservices.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "GCL_AW_P",
+        "domain": "googleadservices.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "Conversion",
+        "domain": "www.googleadservices.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "RUL",
+        "domain": "doubleclick.net",
+        "path": "",
+        "duration": "12mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "NID",
+        "domain": "google.com",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "pm_sess",
+        "domain": "doubleclick.net",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ar_debug",
+        "domain": "googleadservices.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__gads",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__eoi",
+        "domain": "",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "_gcl_ls",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Google Ads",
+        "purpose": "Misst, ob Anzeigen bei Google zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu 13 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Google LLC), sonst Standardvertragsklauseln.",
+        "intro": "Google nutzt die Daten auch, um Werbung zu personalisieren, unter anderem anhand Ihrer IP-Adresse. <a href=\"https://business.safety.google/privacy/\">Wie Google Daten verwendet</a>"
+      },
+      "en": {
+        "name": "Google Ads",
+        "purpose": "Measures whether ads on Google lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 13 months. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Google LLC), otherwise standard contractual clauses.",
+        "intro": "Google also uses the data to personalise advertising, among other things based on your IP address. <a href=\"https://business.safety.google/privacy/\">How Google uses data</a>"
+      },
+      "fr": {
+        "name": "Google Ads",
+        "purpose": "Mesure si les annonces sur Google mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 13 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Google LLC), sinon clauses contractuelles types.",
+        "intro": "Google utilise aussi les données pour personnaliser la publicité, notamment à partir de votre adresse IP. <a href=\"https://business.safety.google/privacy/\">Comment Google utilise les données</a>"
+      },
+      "es": {
+        "name": "Google Ads",
+        "purpose": "Mide si los anuncios en Google generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 13 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Google LLC); en los demás casos, cláusulas contractuales tipo.",
+        "intro": "Google también utiliza los datos para personalizar la publicidad, entre otras cosas a partir de su dirección IP. <a href=\"https://business.safety.google/privacy/\">Cómo utiliza Google los datos</a>"
+      },
+      "it": {
+        "name": "Google Ads",
+        "purpose": "Misura se gli annunci su Google portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 13 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Google LLC), altrimenti clausole contrattuali tipo.",
+        "intro": "Google utilizza i dati anche per personalizzare la pubblicità, tra l'altro in base al suo indirizzo IP. <a href=\"https://business.safety.google/privacy/\">Come Google utilizza i dati</a>"
+      }
+    }
+  },
+  {
+    "id": "meta-pixel",
+    "version": 1,
+    "category": "marketing",
+    "provider": "Meta Platforms Ireland Limited",
+    "address": "Merrion Road, Dublin 4, D04 X2K5, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://www.facebook.com/privacy/policy/",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_fbp",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_fbc",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "fr",
+        "domain": "facebook.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "multiFbc",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "fbcEbpOrigin",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Meta Pixel",
+        "purpose": "Misst, ob Anzeigen bei Facebook und Instagram zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu 90 Tagen. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Meta Platforms, Inc.), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Meta Pixel",
+        "purpose": "Measures whether ads on Facebook and Instagram lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 90 days. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Meta Platforms, Inc.), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Meta Pixel",
+        "purpose": "Mesure si les annonces sur Facebook et Instagram mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 90 jours au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Meta Platforms, Inc.), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Meta Pixel",
+        "purpose": "Mide si los anuncios en Facebook e Instagram generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 90 días. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Meta Platforms, Inc.); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Meta Pixel",
+        "purpose": "Misura se gli annunci su Facebook e Instagram portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 90 giorni. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Meta Platforms, Inc.), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "linkedin-insight-tag",
+    "version": 1,
+    "category": "marketing",
+    "provider": "LinkedIn Ireland Unlimited Company",
+    "address": "Wilton Place, Dublin 2, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://www.linkedin.com/legal/privacy-policy",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "li_fat_id",
+        "domain": "",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "li_giant",
+        "domain": "",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "oribi_cookie_test",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "oribili_user_guid",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ln_or",
+        "domain": "",
+        "path": "",
+        "duration": "1d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ar_debug",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "bcookie",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "bscookie",
+        "domain": "www.linkedin.com",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "JSESSIONID",
+        "domain": "www.linkedin.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "lang",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "lidc",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "24h"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "sdsc",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "li_gc",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "li_mc",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "UserMatchHistory",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "AnalyticsSyncHistory",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "lms_ads",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "lms_analytics",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "li_sugr",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_guid",
+        "domain": "linkedin.com",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "UID",
+        "domain": "scorecardresearch.com",
+        "path": "",
+        "duration": "720d"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "li_adsId",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "li_hem",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "LinkedIn Insight Tag",
+        "purpose": "Misst, ob Anzeigen bei LinkedIn zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu 720 Tagen. Daten des Insight Tags: nach 7 Tagen pseudonymisiert, nach 180 Tagen gelöscht.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: LinkedIn Corporation), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "LinkedIn Insight Tag",
+        "purpose": "Measures whether ads on LinkedIn lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 720 days. Insight Tag data: pseudonymised after 7 days, deleted after 180 days.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: LinkedIn Corporation), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "LinkedIn Insight Tag",
+        "purpose": "Mesure si les annonces sur LinkedIn mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 720 jours au maximum. Données de l'Insight Tag : pseudonymisées après 7 jours, supprimées après 180 jours.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : LinkedIn Corporation), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "LinkedIn Insight Tag",
+        "purpose": "Mide si los anuncios en LinkedIn generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 720 días. Datos del Insight Tag: seudonimizados a los 7 días, eliminados a los 180 días.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: LinkedIn Corporation); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "LinkedIn Insight Tag",
+        "purpose": "Misura se gli annunci su LinkedIn portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 720 giorni. Dati dell'Insight Tag: pseudonimizzati dopo 7 giorni, cancellati dopo 180 giorni.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: LinkedIn Corporation), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "microsoft-ads-uet",
+    "version": 1,
+    "category": "marketing",
+    "provider": "Microsoft Ireland Operations Limited",
+    "address": "One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_uetsid",
+        "domain": "",
+        "path": "",
+        "duration": "1d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_uetvid",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_uetmsclkid",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_uetclxid",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MUID",
+        "domain": "bing.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MR",
+        "domain": "bing.com",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MSPTC",
+        "domain": "bing.com",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "local",
+        "match": "wildcard",
+        "name": "_uetsid*",
+        "domain": "",
+        "path": "",
+        "duration": "1d"
+      },
+      {
+        "type": "local",
+        "match": "wildcard",
+        "name": "_uetvid*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "local",
+        "match": "wildcard",
+        "name": "_uetmsclkid*",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      },
+      {
+        "type": "local",
+        "match": "wildcard",
+        "name": "_uetclxid*",
+        "domain": "",
+        "path": "",
+        "duration": "90d"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Microsoft Advertising",
+        "purpose": "Misst, ob Anzeigen bei Microsoft Bing zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu 13 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Microsoft Corporation), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Microsoft Advertising",
+        "purpose": "Measures whether ads on Microsoft Bing lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 13 months. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Microsoft Corporation), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Microsoft Advertising",
+        "purpose": "Mesure si les annonces sur Microsoft Bing mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 13 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Microsoft Corporation), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Microsoft Advertising",
+        "purpose": "Mide si los anuncios en Microsoft Bing generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 13 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Microsoft Corporation); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Microsoft Advertising",
+        "purpose": "Misura se gli annunci su Microsoft Bing portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 13 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Microsoft Corporation), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "tiktok-pixel",
+    "version": 1,
+    "category": "marketing",
+    "provider": "TikTok Technology Limited",
+    "address": "10 Earlsfort Terrace, Dublin, D02 T380, Ireland",
+    "countries": [
+      "IE",
+      "GB",
+      "US",
+      "MY",
+      "SG"
+    ],
+    "privacyUrl": "https://www.tiktok.com/legal/page/eea/privacy-policy/en",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_ttp",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "ttcsid*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ttclid",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_ttp",
+        "domain": "tiktok.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pangle",
+        "domain": "analytics.pangle-ads.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "tt_appInfo",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "tt_adInfo",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "tt_sessionId",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "tt_pixel_session_index",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "TikTok Pixel",
+        "purpose": "Misst, ob Anzeigen bei TikTok zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu 13 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "TikTok Information Technologies UK Limited, Vereinigtes Königreich, gemeinsam verantwortlich mit TikTok Technology Limited",
+        "transfer": "Standardvertragsklauseln, bei Ländern mit Angemessenheitsbeschluss der EU dieser Beschluss.",
+        "intro": ""
+      },
+      "en": {
+        "name": "TikTok Pixel",
+        "purpose": "Measures whether ads on TikTok lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 13 months. Other data: see the provider's privacy policy.",
+        "recipients": "TikTok Information Technologies UK Limited, United Kingdom, joint controller with TikTok Technology Limited",
+        "transfer": "Standard contractual clauses, and for countries with an EU adequacy decision that decision.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "TikTok Pixel",
+        "purpose": "Mesure si les annonces sur TikTok mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 13 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "TikTok Information Technologies UK Limited, Royaume-Uni, responsable conjoint avec TikTok Technology Limited",
+        "transfer": "Clauses contractuelles types et, pour les pays bénéficiant d'une décision d'adéquation de l'UE, cette décision.",
+        "intro": ""
+      },
+      "es": {
+        "name": "TikTok Pixel",
+        "purpose": "Mide si los anuncios en TikTok generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 13 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "TikTok Information Technologies UK Limited, Reino Unido, corresponsable con TikTok Technology Limited",
+        "transfer": "Cláusulas contractuales tipo y, en los países con decisión de adecuación de la UE, dicha decisión.",
+        "intro": ""
+      },
+      "it": {
+        "name": "TikTok Pixel",
+        "purpose": "Misura se gli annunci su TikTok portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 13 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "TikTok Information Technologies UK Limited, Regno Unito, contitolare con TikTok Technology Limited",
+        "transfer": "Clausole contrattuali tipo e, per i paesi con una decisione di adeguatezza dell'UE, tale decisione.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "pinterest-tag",
+    "version": 1,
+    "category": "marketing",
+    "provider": "Pinterest Europe Ltd.",
+    "address": "Waterloo Exchange, 3rd Floor, Waterloo Road, Dublin 4, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://policy.pinterest.com/en/privacy-policy",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pin_unauth",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_epik",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_derived_epik",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_routing_id",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pin_aem",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pinterest_ct_ua",
+        "domain": "pinterest.com",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pinterest_ct_rt",
+        "domain": "pinterest.com",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pinterest_ct",
+        "domain": "pinterest.com",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_pinterest_sess",
+        "domain": "pinterest.com",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Pinterest Tag",
+        "purpose": "Misst, ob Anzeigen bei Pinterest zu Besuchen, Anfragen oder Käufen führen, und erlaubt es, Besucher dieser Website später erneut mit Werbung anzusprechen.",
+        "retention": "Cookies bis zu einem Jahr. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "Pinterest, Inc., USA, gemeinsam verantwortlich mit Pinterest Europe Ltd.",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Pinterest, Inc.), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Pinterest Tag",
+        "purpose": "Measures whether ads on Pinterest lead to visits, enquiries or purchases, and allows visitors of this website to be addressed with advertising again later.",
+        "retention": "Cookies up to 1 year. Other data: see the provider's privacy policy.",
+        "recipients": "Pinterest, Inc., United States, joint controller with Pinterest Europe Ltd.",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Pinterest, Inc.), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Pinterest Tag",
+        "purpose": "Mesure si les annonces sur Pinterest mènent à des visites, des demandes ou des achats, et permet de s'adresser à nouveau aux visiteurs de ce site par la publicité.",
+        "retention": "Cookies : 1 an au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "Pinterest, Inc., États-Unis, responsable conjoint avec Pinterest Europe Ltd.",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Pinterest, Inc.), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Pinterest Tag",
+        "purpose": "Mide si los anuncios en Pinterest generan visitas, consultas o compras, y permite volver a mostrar publicidad más tarde a los visitantes de este sitio web.",
+        "retention": "Cookies: hasta 1 año. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "Pinterest, Inc., Estados Unidos, corresponsable con Pinterest Europe Ltd.",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Pinterest, Inc.); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Pinterest Tag",
+        "purpose": "Misura se gli annunci su Pinterest portano a visite, richieste o acquisti e consente di rivolgersi di nuovo con la pubblicità ai visitatori di questo sito.",
+        "retention": "Cookie: fino a 1 anno. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "Pinterest, Inc., Stati Uniti, contitolare con Pinterest Europe Ltd.",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Pinterest, Inc.), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "hubspot",
+    "version": 1,
+    "category": "marketing",
+    "provider": "HubSpot Ireland Limited",
+    "address": "1 Sir John Rogerson's Quay, Dublin 2, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://legal.hubspot.com/privacy-policy",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__hstc",
+        "domain": "",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "hubspotutk",
+        "domain": "",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__hssc",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__hssrc",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "messagesUtk",
+        "domain": "",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "__hmpl",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "__hmpl",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "hublytics_events_53",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "hublytics_events_53",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__cf_bm",
+        "domain": "hubspot.com",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__cfruid",
+        "domain": "hubspot.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cfuvid",
+        "domain": "hubspot.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "hs_ab_test",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "hs-messages-is-open",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "hs-messages-hide-welcome-message",
+        "domain": "",
+        "path": "",
+        "duration": "1d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__cf_bm",
+        "domain": "hs-scripts.com",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "local",
+        "match": "wildcard",
+        "name": "hs.superstore.laboratory.*",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "HubSpot",
+        "purpose": "Ordnet Besuche und Formulare Kontakten zu und wertet Kampagnen aus. HubSpot nutzt die Daten auch für eigene Zwecke: um seine Produkte und seine kommerzielle Datenbank mit Geschäftskontakten zu verbessern.",
+        "retention": "Cookies bis zu 6 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: HubSpot, Inc.), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "HubSpot",
+        "purpose": "Links visits and forms to contacts and analyses campaigns. HubSpot also uses the data for its own purposes: to improve its products and its commercial dataset of business contacts.",
+        "retention": "Cookies up to 6 months. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: HubSpot, Inc.), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "HubSpot",
+        "purpose": "Associe les visites et les formulaires à des contacts et analyse les campagnes. HubSpot utilise aussi les données à ses propres fins : pour améliorer ses produits et sa base commerciale de contacts professionnels.",
+        "retention": "Cookies : 6 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : HubSpot, Inc.), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "HubSpot",
+        "purpose": "Asocia visitas y formularios a contactos y analiza campañas. HubSpot también utiliza los datos para sus propios fines: para mejorar sus productos y su base de datos comercial de contactos profesionales.",
+        "retention": "Cookies: hasta 6 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: HubSpot, Inc.); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "HubSpot",
+        "purpose": "Associa visite e moduli ai contatti e analizza le campagne. HubSpot utilizza i dati anche per finalità proprie: per migliorare i suoi prodotti e la sua banca dati commerciale di contatti professionali.",
+        "retention": "Cookie: fino a 6 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: HubSpot, Inc.), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "microsoft-clarity",
+    "version": 1,
+    "category": "statistics",
+    "provider": "Microsoft Ireland Operations Limited",
+    "address": "One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_clck",
+        "domain": "",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_clsk",
+        "domain": "",
+        "path": "",
+        "duration": "1d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "CLID",
+        "domain": "clarity.ms",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ANONCHK",
+        "domain": "clarity.ms",
+        "path": "",
+        "duration": "10min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MR",
+        "domain": "clarity.ms",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MUID",
+        "domain": "clarity.ms",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "SM",
+        "domain": "clarity.ms",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "_cltk",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MUID",
+        "domain": "bing.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "SRM_B",
+        "domain": "c.bing.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "MR",
+        "domain": "c.bing.com",
+        "path": "",
+        "duration": "7d"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Microsoft Clarity",
+        "purpose": "Zeichnet Mausbewegungen, Klicks und Scrollen auf und wertet aus, wie Seiten genutzt werden. Microsoft setzt dabei auch eine eigene Kennung, die für Werbung genutzt werden kann.",
+        "retention": "Cookies bis zu 13 Monaten. Aufzeichnungen 30 Tage, einzelne Aufzeichnungen und Heatmaps bis zu 9 Monate.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Microsoft Corporation), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Microsoft Clarity",
+        "purpose": "Records mouse movements, clicks and scrolling and analyses how pages are used. Microsoft also sets an identifier of its own that may be used for advertising.",
+        "retention": "Cookies up to 13 months. Recordings 30 days, some recordings and heatmaps up to 9 months.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Microsoft Corporation), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Microsoft Clarity",
+        "purpose": "Enregistre les mouvements de souris, les clics et le défilement et analyse l'utilisation des pages. Microsoft enregistre aussi son propre identifiant, qui peut être utilisé pour la publicité.",
+        "retention": "Cookies : 13 mois au maximum. Enregistrements : 30 jours. Certains enregistrements et cartes de chaleur : 9 mois au maximum.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Microsoft Corporation), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Microsoft Clarity",
+        "purpose": "Registra los movimientos del ratón, los clics y el desplazamiento y analiza cómo se utilizan las páginas. Microsoft también guarda un identificador propio que puede utilizarse con fines publicitarios.",
+        "retention": "Cookies: hasta 13 meses. Grabaciones: 30 días. Algunas grabaciones y los mapas de calor: hasta 9 meses.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Microsoft Corporation); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Microsoft Clarity",
+        "purpose": "Registra i movimenti del mouse, i clic e lo scorrimento e analizza come vengono utilizzate le pagine. Microsoft salva anche un proprio identificativo, che può essere utilizzato per la pubblicità.",
+        "retention": "Cookie: fino a 13 mesi. Registrazioni: 30 giorni. Alcune registrazioni e le mappe di calore: fino a 9 mesi.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Microsoft Corporation), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "hotjar",
+    "version": 1,
+    "category": "statistics",
+    "provider": "Content Square SAS",
+    "address": "7 rue de Madrid, 75008 Paris, France",
+    "countries": [
+      "FR",
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://contentsquare.com/privacy-policy/visitor-privacy-policy/",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_id",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_s",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_c",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_s_ctx",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_i",
+        "domain": "",
+        "path": "",
+        "duration": "3d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_cvars",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_ep",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cs_ex",
+        "domain": "",
+        "path": "",
+        "duration": "30d"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "_cs_cu",
+        "domain": "",
+        "path": "",
+        "duration": "persistent"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_hjHasCachedUserAttributes",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_hjUserAttributesHash",
+        "domain": "",
+        "path": "",
+        "duration": "2min"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "_hjUserAttributes",
+        "domain": "",
+        "path": "",
+        "duration": "persistent"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_hjClosedSurveyInvites",
+        "domain": "",
+        "path": "",
+        "duration": "365d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_hjDonePolls",
+        "domain": "",
+        "path": "",
+        "duration": "365d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_hjMinimizedPolls",
+        "domain": "",
+        "path": "",
+        "duration": "365d"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_hp5_event_props.*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_hp5_let.*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_hp5_meta.*",
+        "domain": "",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_cs_mk_*",
+        "domain": "",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "_cs_rl_*",
+        "domain": "",
+        "path": "",
+        "duration": "365d"
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "_cs_id",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "local",
+        "match": "exact",
+        "name": "_cs_s",
+        "domain": "",
+        "path": "",
+        "duration": ""
+      },
+      {
+        "type": "session",
+        "match": "exact",
+        "name": "_cs_s_ctx",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Hotjar (Contentsquare)",
+        "purpose": "Zeichnet Mausbewegungen, Klicks und Scrollen auf und wertet aus, wie Seiten genutzt werden.",
+        "retention": "Cookies bis zu 13 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Content Square, Inc.), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Hotjar (Contentsquare)",
+        "purpose": "Records mouse movements, clicks and scrolling and analyses how pages are used.",
+        "retention": "Cookies up to 13 months. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Content Square, Inc.), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Hotjar (Contentsquare)",
+        "purpose": "Enregistre les mouvements de souris, les clics et le défilement et analyse l'utilisation des pages.",
+        "retention": "Cookies : 13 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Content Square, Inc.), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Hotjar (Contentsquare)",
+        "purpose": "Registra los movimientos del ratón, los clics y el desplazamiento y analiza cómo se utilizan las páginas.",
+        "retention": "Cookies: hasta 13 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Content Square, Inc.); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Hotjar (Contentsquare)",
+        "purpose": "Registra i movimenti del mouse, i clic e lo scorrimento e analizza come vengono utilizzate le pagine.",
+        "retention": "Cookie: fino a 13 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Content Square, Inc.), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "youtube",
+    "version": 1,
+    "category": "media",
+    "provider": "Google Ireland Limited",
+    "address": "Gordon House, Barrow Street, Dublin 4, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://policies.google.com/privacy",
+    "profiles": true,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "YSC",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "VISITOR_INFO1_LIVE",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "180d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__Secure-YNID",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__Secure-YEC",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__Secure-YENID",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "13mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__Secure-ROLLOUT_TOKEN",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "6mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "PREF",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "8mo"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "ACLK_DATA",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "5min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "GED_PLAYLIST_ACTIVITY",
+        "domain": "",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "VISITOR_PRIVACY_METADATA",
+        "domain": "youtube.com",
+        "path": "",
+        "duration": "180d"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "YouTube",
+        "purpose": "Zeigt Videos von YouTube direkt auf dieser Website an.",
+        "retention": "Cookies bis zu 13 Monaten. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Google LLC), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "YouTube",
+        "purpose": "Shows videos from YouTube directly on this website.",
+        "retention": "Cookies up to 13 months. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Google LLC), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "YouTube",
+        "purpose": "Affiche des vidéos de YouTube directement sur ce site.",
+        "retention": "Cookies : 13 mois au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Google LLC), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "YouTube",
+        "purpose": "Muestra vídeos de YouTube directamente en este sitio web.",
+        "retention": "Cookies: hasta 13 meses. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Google LLC); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "YouTube",
+        "purpose": "Mostra video di YouTube direttamente su questo sito.",
+        "retention": "Cookie: fino a 13 mesi. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Google LLC), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "vimeo",
+    "version": 1,
+    "category": "media",
+    "provider": "Vimeo.com, Inc.",
+    "address": "330 West 34th Street, 10th Floor, New York, New York 10001, United States",
+    "countries": [
+      "US"
+    ],
+    "privacyUrl": "https://vimeo.com/legal/privacy",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "vuid",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "2y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "player",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "flags",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "*_password",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "*_webinar_registrant",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "wildcard",
+        "name": "lc_*",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "player_clearance",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "7d"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "__cf_bm",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "30min"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_cfuvid",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "session"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "cf_clearance",
+        "domain": "vimeo.com",
+        "path": "",
+        "duration": "1y"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Vimeo",
+        "purpose": "Zeigt Videos von Vimeo direkt auf dieser Website an.",
+        "retention": "Cookies bis zu 2 Jahren. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Vimeo.com, Inc.), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Vimeo",
+        "purpose": "Shows videos from Vimeo directly on this website.",
+        "retention": "Cookies up to 2 years. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Vimeo.com, Inc.), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Vimeo",
+        "purpose": "Affiche des vidéos de Vimeo directement sur ce site.",
+        "retention": "Cookies : 2 ans au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Vimeo.com, Inc.), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Vimeo",
+        "purpose": "Muestra vídeos de Vimeo directamente en este sitio web.",
+        "retention": "Cookies: hasta 2 años. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Vimeo.com, Inc.); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Vimeo",
+        "purpose": "Mostra video di Vimeo direttamente su questo sito.",
+        "retention": "Cookie: fino a 2 anni. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Vimeo.com, Inc.), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "google-maps",
+    "version": 1,
+    "category": "media",
+    "provider": "Google Ireland Limited",
+    "address": "Gordon House, Barrow Street, Dublin 4, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://policies.google.com/privacy",
+    "profiles": true,
+    "storage": [],
+    "texts": {
+      "de": {
+        "name": "Google Maps",
+        "purpose": "Zeigt Karten von Google Maps direkt auf dieser Website an.",
+        "retention": "Siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Google LLC), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Google Maps",
+        "purpose": "Shows maps from Google Maps directly on this website.",
+        "retention": "See the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Google LLC), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Google Maps",
+        "purpose": "Affiche des cartes de Google Maps directement sur ce site.",
+        "retention": "Voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Google LLC), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Google Maps",
+        "purpose": "Muestra mapas de Google Maps directamente en este sitio web.",
+        "retention": "Véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Google LLC); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Google Maps",
+        "purpose": "Mostra mappe di Google Maps direttamente su questo sito.",
+        "retention": "Vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Google LLC), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "openstreetmap",
+    "version": 1,
+    "category": "media",
+    "provider": "OpenStreetMap Foundation",
+    "address": "St John's Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom",
+    "countries": [
+      "GB",
+      "NL"
+    ],
+    "privacyUrl": "https://osmfoundation.org/wiki/Privacy_Policy",
+    "profiles": false,
+    "storage": [],
+    "texts": {
+      "de": {
+        "name": "OpenStreetMap",
+        "purpose": "Zeigt Karten von OpenStreetMap direkt auf dieser Website an.",
+        "retention": "Siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU für das Vereinigte Königreich. Kartenbilder kommen von einem weltweiten Servernetz.",
+        "intro": ""
+      },
+      "en": {
+        "name": "OpenStreetMap",
+        "purpose": "Shows maps from OpenStreetMap directly on this website.",
+        "retention": "See the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the United Kingdom. Map images come from a worldwide server network.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "OpenStreetMap",
+        "purpose": "Affiche des cartes d'OpenStreetMap directement sur ce site.",
+        "retention": "Voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE pour le Royaume-Uni. Les images des cartes proviennent d'un réseau mondial de serveurs.",
+        "intro": ""
+      },
+      "es": {
+        "name": "OpenStreetMap",
+        "purpose": "Muestra mapas de OpenStreetMap directamente en este sitio web.",
+        "retention": "Véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE para el Reino Unido. Las imágenes de los mapas proceden de una red mundial de servidores.",
+        "intro": ""
+      },
+      "it": {
+        "name": "OpenStreetMap",
+        "purpose": "Mostra mappe di OpenStreetMap direttamente su questo sito.",
+        "retention": "Vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE per il Regno Unito. Le immagini delle mappe provengono da una rete mondiale di server.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "spotify-embed",
+    "version": 1,
+    "category": "media",
+    "provider": "Spotify AB",
+    "address": "Regeringsgatan 19, 111 53 Stockholm, Sweden",
+    "countries": [
+      "SE",
+      "US"
+    ],
+    "privacyUrl": "https://www.spotify.com/legal/privacy-policy/",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "sp_t",
+        "domain": "spotify.com",
+        "path": "",
+        "duration": "1y"
+      },
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "sp_landing",
+        "domain": "spotify.com",
+        "path": "",
+        "duration": "1d"
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Spotify",
+        "purpose": "Zeigt Musik und Podcasts von Spotify direkt auf dieser Website an.",
+        "retention": "Cookies bis zu einem Jahr. Weitere Daten: siehe Datenschutzhinweise des Anbieters.",
+        "recipients": "",
+        "transfer": "Standardvertragsklauseln, bei Ländern mit Angemessenheitsbeschluss der EU dieser Beschluss.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Spotify",
+        "purpose": "Shows music and podcasts from Spotify directly on this website.",
+        "retention": "Cookies up to 1 year. Other data: see the provider's privacy policy.",
+        "recipients": "",
+        "transfer": "Standard contractual clauses, and for countries with an EU adequacy decision that decision.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Spotify",
+        "purpose": "Affiche de la musique et des podcasts de Spotify directement sur ce site.",
+        "retention": "Cookies : 1 an au maximum. Autres données : voir la politique de confidentialité du fournisseur.",
+        "recipients": "",
+        "transfer": "Clauses contractuelles types et, pour les pays bénéficiant d'une décision d'adéquation de l'UE, cette décision.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Spotify",
+        "purpose": "Muestra música y pódcasts de Spotify directamente en este sitio web.",
+        "retention": "Cookies: hasta 1 año. Otros datos: véase la política de privacidad del proveedor.",
+        "recipients": "",
+        "transfer": "Cláusulas contractuales tipo y, en los países con decisión de adecuación de la UE, dicha decisión.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Spotify",
+        "purpose": "Mostra musica e podcast di Spotify direttamente su questo sito.",
+        "retention": "Cookie: fino a 1 anno. Altri dati: vedere l'informativa sulla privacy del fornitore.",
+        "recipients": "",
+        "transfer": "Clausole contrattuali tipo e, per i paesi con una decisione di adeguatezza dell'UE, tale decisione.",
+        "intro": ""
+      }
+    }
+  },
+  {
+    "id": "google-recaptcha",
+    "version": 1,
+    "category": "media",
+    "provider": "Google Cloud EMEA Limited",
+    "address": "70 Sir John Rogerson's Quay, Dublin 2, Ireland",
+    "countries": [
+      "IE",
+      "US"
+    ],
+    "privacyUrl": "https://cloud.google.com/terms/data-processing-addendum",
+    "profiles": false,
+    "storage": [
+      {
+        "type": "cookie",
+        "match": "exact",
+        "name": "_GRECAPTCHA",
+        "domain": "www.google.com",
+        "path": "",
+        "duration": ""
+      }
+    ],
+    "texts": {
+      "de": {
+        "name": "Google reCAPTCHA",
+        "purpose": "Prüft, ob Formulare von Menschen oder von Programmen ausgefüllt werden, um Missbrauch zu verhindern.",
+        "retention": "Google verarbeitet die Daten in unserem Auftrag und löscht sie nach den Regeln des Vertrags zur Auftragsverarbeitung.",
+        "recipients": "",
+        "transfer": "Angemessenheitsbeschluss der EU zum Data Privacy Framework (laut Anbieter zertifiziert: Google LLC), sonst Standardvertragsklauseln.",
+        "intro": ""
+      },
+      "en": {
+        "name": "Google reCAPTCHA",
+        "purpose": "Checks whether forms are filled in by people or by programs, to prevent misuse.",
+        "retention": "Google processes the data on our behalf and deletes it under the rules of the data processing agreement.",
+        "recipients": "",
+        "transfer": "EU adequacy decision for the Data Privacy Framework (certified according to the provider: Google LLC), otherwise standard contractual clauses.",
+        "intro": ""
+      },
+      "fr": {
+        "name": "Google reCAPTCHA",
+        "purpose": "Vérifie si les formulaires sont remplis par des personnes ou par des programmes, afin de prévenir les abus.",
+        "retention": "Google traite les données pour notre compte et les supprime selon les règles du contrat de sous-traitance.",
+        "recipients": "",
+        "transfer": "Décision d'adéquation de l'UE relative au Data Privacy Framework (société certifiée selon le fournisseur : Google LLC), sinon clauses contractuelles types.",
+        "intro": ""
+      },
+      "es": {
+        "name": "Google reCAPTCHA",
+        "purpose": "Comprueba si los formularios los rellenan personas o programas, para evitar abusos.",
+        "retention": "Google trata los datos por cuenta nuestra y los elimina según las reglas del contrato de encargo del tratamiento.",
+        "recipients": "",
+        "transfer": "Decisión de adecuación de la UE sobre el Data Privacy Framework (empresa certificada según el proveedor: Google LLC); en los demás casos, cláusulas contractuales tipo.",
+        "intro": ""
+      },
+      "it": {
+        "name": "Google reCAPTCHA",
+        "purpose": "Verifica se i moduli sono compilati da persone o da programmi, per prevenire abusi.",
+        "retention": "Google tratta i dati per nostro conto e li cancella secondo le regole del contratto sul trattamento dei dati.",
+        "recipients": "",
+        "transfer": "Decisione di adeguatezza dell'UE relativa al Data Privacy Framework (azienda certificata secondo il fornitore: Google LLC), altrimenti clausole contrattuali tipo.",
+        "intro": ""
+      }
+    }
+  }
+]

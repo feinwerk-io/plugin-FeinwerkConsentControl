@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "texts": {
+        "title": "Sus opciones de privacidad",
+        "intro": "Nosotros, {operator}, utilizamos servicios que guardan o leen información en su dispositivo y tratan datos como su dirección IP, con cookies propias o de terceros. Los servicios necesarios están siempre activos. Los demás solo se inician si usted lo acepta, para: <b>{purposes}</b>. <a href=\"#fw-consent\">Ver proveedores y finalidades ({providers})</a>\n\nSu consentimiento es voluntario. Puede aceptarlas, rechazarlas o configurarlas, y retirar su consentimiento en cualquier momento desde «Configurar cookies».",
+        "accept": "Aceptar todas",
+        "reject": "Rechazar todas",
+        "settings": "Configurar",
+        "save": "Guardar selección",
+        "close": "Cerrar",
+        "closeReject": "Cerrar y rechazar",
+        "settingsTitle": "Configurar cookies",
+        "settingsIntro": "Elija aquí por finalidad o por servicio. Su elección es válida durante {days} días. Puede cambiarla o retirarla aquí en cualquier momento.",
+        "required": "Siempre activo",
+        "servicesLabel": "Servicios",
+        "provider": "Proveedor",
+        "purpose": "Finalidad",
+        "retention": "Plazo de conservación",
+        "recipients": "Destinatarios",
+        "country": "Países",
+        "transfer": "Base de la transferencia",
+        "storage": "En su dispositivo",
+        "privacyPolicy": "Política de privacidad del proveedor",
+        "privacyLabel": "Política de privacidad",
+        "privacyUrl": "",
+        "imprintLabel": "Aviso legal",
+        "imprintUrl": "",
+        "reopen": "Configurar cookies",
+        "gpcNote": "Su navegador indica que no desea que se compartan sus datos (Global Privacy Control). Lo tratamos como un rechazo mientras no elija otra cosa aquí.",
+        "proofId": "Identificador de su consentimiento",
+        "placeholderTitle": "{service} aún no se ha cargado",
+        "placeholderText": "Al cargarlo se transmiten datos, incluida su dirección IP, a {provider}. «Cargar siempre» guarda su consentimiento para este servicio.",
+        "once": "Cargar una vez",
+        "always": "Cargar siempre",
+        "session": "sesión",
+        "persistent": "hasta que se elimine",
+        "transferNote": "Algunos proveedores también tratan datos fuera del Espacio Económico Europeo, donde la protección puede ser menor. La lista de servicios indica cuáles.",
+        "profilesNote": "Algunos proveedores combinan datos de varios sitios web para elaborar perfiles, por ejemplo a partir de sus hábitos de navegación.",
+        "closeNote": "Cerrar el aviso con la X equivale a rechazar.",
+        "exemptTitle": "Medición anónima de audiencia",
+        "exemptIntro": "Para elaborar estadísticas anónimas de este sitio web, Matomo cuenta su visita sin su consentimiento y guarda cookies para ello. Puede desactivarlo en la <a href=\"#fw-consent\">configuración</a>.",
+        "exemptNote": "Para elaborar estadísticas anónimas de este sitio web, Matomo cuenta su visita sin su consentimiento y guarda cookies para ello. Los datos solo nos sirven a nosotros y no se combinan con otros datos.",
+        "gpcDone": "Señal de exclusión respetada"
+    },
+    "categories": {
+        "necessary": {
+            "title": "Necesarios",
+            "description": "Imprescindibles para el funcionamiento del sitio web, por ejemplo para la cesta, el inicio de sesión o para guardar su elección en este aviso."
+        },
+        "statistics": {
+            "title": "Estadísticas",
+            "description": "Nos ayudan a entender cómo se utiliza el sitio web para poder mejorarlo."
+        },
+        "marketing": {
+            "title": "Marketing",
+            "description": "Mide el éxito de la publicidad y le muestra publicidad acorde con sus intereses, también en otros sitios web."
+        },
+        "media": {
+            "title": "Medios externos",
+            "description": "Muestra contenidos de otros proveedores, por ejemplo vídeos y mapas."
+        }
+    }
+}
