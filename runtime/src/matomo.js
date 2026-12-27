@@ -1,4 +1,4 @@
-import { deleteCookie } from './clean.js';
+import { deleteCookie, parentDomains } from './clean.js';
 import { readCookies, writeCookie } from './cookies.js';
 import { lockMatomo } from './lock.js';
 
@@ -14,6 +14,9 @@ const CALLS = {
 
 // Matomo's own cookies end with ".SITE.HASH"; seconds until they expire, unless the tracker writes them again
 const LIFETIME = { id: 33955200, ref: 15768000, ses: 1800, cvar: 1800 };
+
+// Matomo 6.1 remembers in it that it may measure without the limits of the CNIL
+const MEASUREMENT = 'mtm_measurement_consent';
 
 // Matomo's cookie for "this visitor does not want it"
 const REMOVED = 'mtm_consent_removed';
@@ -38,7 +41,7 @@ function decoded(value) {
 
 // matomo: {mode, service, hybrid}. hybrid: Matomo measures visitors who have agreed without the limits of the CNIL, so it has to hear of it.
 // endpoints: the addresses of this Matomo; domain: where the choice in the banner counts, empty: on this host; mayExempt: the banner has the exception for France
-export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, mayExempt }, win) {
+export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, mayExempt }, win, again) {
   // a mode nobody knows locks everything
   const isCookieless = matomo.mode === 'cookieless';
   const [lock, allow] = isCookieless ? CALLS.cookieless : CALLS.consent;
@@ -48,6 +51,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   let isStarted = false;
   let isUnstored = false; // the visitor has objected, and the browser has not stored it
   let isHybrid = matomo.hybrid === true;
+  let isHeld = false; // an opt-out for a larger domain stands against the consent
   let hooked = false;
   const reported = []; // the trackers that tell Matomo of the consent
   const opened = []; // the trackers that measure under the exemption
@@ -123,10 +127,47 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     });
   }
 
+  // What the page has put into Matomo's queue before the first tracker is there
+  const queue = (call, at = 1) => (isWaiting() ? win._paq.filter((entry) => Array.isArray(entry) && entry[0] === call).map((entry) => String(entry[at])) : []);
+
+  // This host alone, and the domains that lie within one of these
+  function domainsWithin(wide) {
+    const names = wide.filter(Boolean).map((name) => name.toLowerCase().replace(/^\*?\./, ''));
+    return parentDomains(win.location.hostname).filter((one) => !one || names.some((name) => (one + '.').endsWith('.' + name + '.')));
+  }
+
+  // Where the choice counts or a tracker of this page keeps its cookies. An opt-out for a larger domain was made on another website there, so it is not
+  // for a consent on this one to take back.
+  function domainsHere() {
+    const wide = [domain, ...queue('setCookieDomain')];
+    trackers().forEach((tracker) => safely(() => wide.push(tracker.getCookieDomain())));
+    return domainsWithin(wide);
+  }
+
   // Matomo deletes it only under the domain and path of a tracker. While it still finds another one, setConsentGiven() never ends.
-  function isOptOutGone() {
-    safely(() => deleteCookie(REMOVED, {}, win));
+  function isOptOutGone(isHere) {
+    safely(() => deleteCookie(REMOVED, {}, win, isHere ? domainsHere() : null));
     return !optOuts().length;
+  }
+
+  // After a consent. What is left then is an opt-out of the visitor for other websites, or the mark of a refusal in a banner there: the mark only
+  // stops Matomo at once, and that banner knows the refusal itself.
+  const isOptOutLifted = () => isOptOutGone(true) || (optOuts().every((time) => time === 1) && isOptOutGone());
+
+  // Under which domains a refusal deletes this cookie; null: all. Matomo's cookies name their website: _pk_id.SITE.HASH. Where trackers have a common
+  // cookie domain, the page sees those of the other websites too. They go only where this choice counts.
+  function reach(cookie) {
+    const [, site] = /^_pk_[a-z]+\.([^.]+)\.\w+$/.exec(cookie) || [];
+    const own = [String(idSite), ...queue('setSiteId'), ...queue('addTracker', 2)];
+    trackers().forEach((tracker) => safely(() => own.push(String(tracker.getSiteId()))));
+    return !site || own.indexOf(site) >= 0 ? null : domainsWithin([domain]);
+  }
+
+  // Matomo would believe it with every request, and nothing keeps it from reading it. So this one goes for the whole domain.
+  function forgetMeasurement() {
+    if (('; ' + readCookies(win)).indexOf('; ' + MEASUREMENT + '=') >= 0) {
+      deleteCookie(MEASUREMENT, {}, win);
+    }
   }
 
   // The tracker says with every request that this visitor has agreed. Only where Matomo knows the difference, and it stays silent about whoever has opted out.
@@ -136,6 +177,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
 
   function report(tracker) {
     if (reported.indexOf(tracker) < 0 && mayReport(tracker)) {
+      forgetMeasurement();
       tracker.requireConsentForRestrictedData();
       tracker.setConsentGiven(true);
       add(reported, tracker);
@@ -218,9 +260,13 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   function exempt(tracker) {
     // The visitor can have objected meanwhile, in Matomo itself or in another tab. To allow the tracker would delete that.
     if (level === 'exempt' && opened.indexOf(tracker) < 0 && isOwn(tracker) && !hasObjected()) {
+      const isLimited = isCookieless && isHybrid && typeof tracker.requireConsentForRestrictedData === 'function';
+      if (isLimited) {
+        forgetMeasurement(); // first: the page may have switched hybrid tracking on itself, and allowing the tracker already sends a request
+      }
       open(tracker, allowIt);
       follow(tracker);
-      if (isCookieless && isHybrid && typeof tracker.requireConsentForRestrictedData === 'function') {
+      if (isLimited) {
         tracker.requireConsentForRestrictedData(); // a consent changes what Matomo measures from then on
       }
     }
@@ -232,7 +278,14 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
       return;
     }
     hooked = true;
-    const next = (tracker) => safely(() => (level === 'granted' ? report(tracker) : exempt(tracker)));
+    const next = (tracker) => safely(() => {
+      if (isHeld) {
+        // The new tracker can keep its cookies for the domain of the opt-out, then it was made for this website too. The page sets that domain after this.
+        setTimeout(() => safely(() => isHeld && again()));
+        return;
+      }
+      (level === 'granted' ? report : exempt)(tracker);
+    });
     const listen = () => {
       win.Matomo.on('TrackerSetup', next); // after the lock, which has registered itself before
       trackers().forEach(next);
@@ -251,7 +304,9 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
 
   // false: it cannot be done here, Matomo stays locked
   function give() {
-    if (!isCookieless && !isOptOutGone()) {
+    isHeld = !isCookieless && !isOptOutLifted();
+    if (isHeld) {
+      hook();
       return false;
     }
     trackers().give = allow;
@@ -273,7 +328,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     }
     remove(opened, tracker);
     if (!isCookieless) {
-      deleteCookie('mtm_consent', {}, win); // the tracker would trust it
+      deleteCookie('mtm_consent', {}, win, ['']); // the tracker does not trust it any more, see lock.js, but another copy could
     }
     tracker.forgetCookieConsentGiven();
     if (isCookieless) {
@@ -348,6 +403,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     },
 
     hasObjected,
+    reach,
 
     // What Matomo has answered: whether this visitor may be measured without consent. It counts from the next update() on.
     exempt(isOn, hybrid) {
@@ -356,14 +412,15 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     },
 
     // The visitor objects to being measured without consent, or takes that back. It is Matomo's own opt-out, so its other forms on the website show the same.
-    object(isOn) {
+    // isSaid: the visitor takes back the objection itself, wherever it was made. A consent does so only for this website.
+    object(isOn, isSaid) {
       isUnstored = isOn;
       safely(() => {
         if (isOn) {
           each((tracker) => tracker.optUserOut()); // first: a tracker complains when it finds another time than its own
           writeObjection();
           isUnstored = !optOuts().length;
-        } else if (isOptOutGone()) {
+        } else if (isSaid ? isOptOutGone() : isOptOutLifted()) {
           if (isCookieless) {
             each((tracker) => tracker.forgetUserOptOut());
           }
@@ -383,6 +440,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
         const optedOut = !isCookieless && hasOptedOut(time || 0);
         const next = isAllowed && !optedOut ? 'granted' : isExemption && !hasObjected() ? 'exempt' : '';
         const before = level;
+        isHeld = false;
         // a tracker that has lost it: the visitor had opted out in Matomo and has now chosen again
         if (next === 'granted' && (before !== next || (!isCookieless && trackers().some((tracker) => !tracker.hasConsent())))) {
           level = give() ? next : before;

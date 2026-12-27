@@ -38,6 +38,7 @@
         v-model="format"
         :label="tr('UiPrivacyFormat')"
         :options="formats"
+        class="fwcc-segmented--short"
       />
     </FormRow>
     <p
@@ -61,6 +62,10 @@
         :key="note"
         :class="i ? 'fwcc-muted' : 'fwcc-note is-warn'"
       >{{ note }}</p>
+      <p
+        v-if="format === 'text'"
+        class="fwcc-muted"
+      >{{ tr('UiPrivacyLink') }}</p>
       <CopyBlock
         class="fwcc-copy--whole"
         :class="{ 'fwcc-copy--prose': format === 'text', 'is-old': isLoading }"
@@ -77,10 +82,6 @@
           <template v-else>{{ piece }}</template>
         </template>
       </CopyBlock>
-      <p
-        v-if="format === 'text'"
-        class="fwcc-muted"
-      >{{ tr('UiPrivacyLink') }}</p>
     </template>
   </section>
 </template>
@@ -103,7 +104,7 @@ export default defineComponent({
   components: { CopyBlock, FormRow, SegmentedSwitch },
   props: {
     banner: { type: Object as PropType<Banner>, required: true },
-    /** the one the texts of the banner are shown in */
+    /** the first one of the website: the text goes there */
     language: { type: String, required: true },
   },
   data() {

@@ -27,7 +27,7 @@
       <p class="fwcc-note">{{ tr('UiEmbedNotPublished') }}</p>
       <PrivacyText
         :banner="banner"
-        :language="language"
+        :language="config.defaultLanguage"
       />
     </template>
     <template v-else>
@@ -119,7 +119,7 @@
       </section>
       <PrivacyText
         :banner="banner"
-        :language="language"
+        :language="config.defaultLanguage"
       />
       <details class="fwcc-fold">
         <summary>{{ tr('UiAppsTitle') }}</summary>

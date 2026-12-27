@@ -15,7 +15,7 @@ use Piwik\Plugins\FeinwerkConsentControl\Configuration\ConfigValidator;
 final class EmbedCode
 {
     /** Goes up when the websites need a new lock.js: then the editor asks for the code on them to be replaced. */
-    private const LOCK = 1;
+    private const LOCK = 2;
     private const LOCKS = ['cookieless' => 'requireCookieConsent', 'consent' => 'requireConsent'];
 
     /** The function that locks every Matomo tracker of a page: lockMatomo(window, 'requireConsent'). It needs nothing else. */

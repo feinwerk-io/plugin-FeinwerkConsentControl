@@ -23,10 +23,11 @@ function teller(send, isWaiting, first) {
   };
 }
 
-export function createSignals({ google, microsoft, matomo, rejectDays, idSite, endpoint, storage, regions }, win, address) {
+// again: has the choice of the visitor read and applied once more
+export function createSignals({ google, microsoft, matomo, rejectDays, idSite, endpoint, storage, regions }, win, address, again) {
   const tracking = matomo && matomo.mode !== 'off' ? createMatomo({
     matomo, rejectDays, idSite, endpoints: [address, endpoint].filter(Boolean), domain: storage && storage.type === 'cookie' ? storage.domain : '', mayExempt: (regions || []).indexOf('fr-cnil') >= 0,
-  }, win) : null;
+  }, win, again) : null;
   let lastGoogle = null;
 
   function gtag() {
@@ -98,7 +99,8 @@ export function createSignals({ google, microsoft, matomo, rejectDays, idSite, e
     // Matomo's own opt-out, and being measured without consent; see matomo.js
     optedOut: (id, time) => !!tracking && tracking.optedOut(id, time),
     hasObjected: () => !!tracking && tracking.hasObjected(),
-    object: (isOn) => tracking && tracking.object(isOn),
+    object: (isOn, isSaid) => tracking && tracking.object(isOn, isSaid),
+    reach: (cookie) => (tracking ? tracking.reach(cookie) : null),
     exempt: (isOn, hybrid) => tracking && tracking.exempt(isOn, hybrid),
 
     // before anything else on the page: everything denied

@@ -324,7 +324,7 @@ import TextsTab from './TextsTab.vue';
 import { api } from './api';
 import {
   addCategory, addLanguage, addService, categoriesOf, categoryName, clone, covers, emptyCategory,
-  emptyService, fillTexts, fitLanguages, languagesOf, moveReferences, placeOf,
+  emptyService, fillTexts, fitLanguages, languageFor, languagesOf, moveReferences, placeOf,
   removeCategory, removeLanguage, removeService, serviceName,
 } from './model';
 import {
@@ -377,7 +377,7 @@ export default defineComponent({
       name: this.initial.name,
       /** the last saved state, to tell whether something changed */
       saved: JSON.stringify([this.initial.name, this.initial.config]),
-      language: this.initial.config.defaultLanguage,
+      language: languageFor(this.initial.config, this.app.language),
       templates: [] as Service[],
       /** the categories the templates know, whether the banner has them or not */
       presets: [] as Category[],

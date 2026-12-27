@@ -119,6 +119,22 @@ answers with the name of the rule and stores nothing. This needs a location data
 one with regions. If the place is unknown or the answer takes longer than 1.5 seconds, the basic rule counts. An IP address tells the place of a
 visitor only roughly.
 
+### Several websites below one domain
+
+If shop.example.com has this banner and www.example.com another solution, each keeps its own decisions. A consent that Matomo remembers for all of
+example.com opens nothing on the website with the banner, and the banner leaves it alone. Only a remembered consent to hybrid tracking of Matomo 6.1 is
+deleted, because Matomo would believe it. If the Matomo tracker of the page itself uses the whole domain for its cookies, a withdrawal in the banner
+counts there, too.
+
+An objection made in Matomo for all of example.com counts on the website with the banner as well. A consent in the banner does not take it back, unless
+the choice in the banner or the Matomo tracker of the page also counts for the whole domain.
+
+Matomo's cookies of another website stay, the banner recognises them by the ID of the website. Only where the choice in the banner counts for the
+whole domain, a refusal deletes them, too. Other services do not name the website in their cookies. Google Analytics, for example, uses one cookie for
+the whole domain: when a visitor refuses it in the banner, it is deleted for the other websites, too.
+
+If the banner is on all of these websites and one decision should count everywhere, enter the domain in the tab "Settings".
+
 ### Websites built as an app
 
 React, Vue, Angular and other single page apps need no special integration. Put the code into the base page once, not into a component. If your server

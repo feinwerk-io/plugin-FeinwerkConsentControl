@@ -528,7 +528,7 @@ button.fwcc-badge:focus-visible,
     max-width: 75ch;
 }
 
-#content .fwcc-region p.fwcc-muted {
+#content .fwcc-admin p.fwcc-muted {
     color: var(--fwcc-muted);
     font-size: 13px;
 }
@@ -1289,13 +1289,13 @@ iframe.fwcc-preview__frame {
 
 /* the options below each other instead of cut off */
 @media (max-width: 600px) {
-    .fwcc-tab .fwcc-segmented,
+    .fwcc-tab .fwcc-segmented:not(.fwcc-segmented--short),
     .fwcc-sidepanel .fwcc-segmented {
         display: flex;
         flex-direction: column;
     }
 
-    .fwcc-tab .fwcc-segmented .fwcc-segmented__option,
+    .fwcc-tab .fwcc-segmented:not(.fwcc-segmented--short) .fwcc-segmented__option,
     .fwcc-sidepanel .fwcc-segmented .fwcc-segmented__option {
         height: auto;
         min-height: 36px;
@@ -1306,7 +1306,7 @@ iframe.fwcc-preview__frame {
         white-space: normal;
     }
 
-    .fwcc-tab .fwcc-segmented .fwcc-segmented__option:first-child,
+    .fwcc-tab .fwcc-segmented:not(.fwcc-segmented--short) .fwcc-segmented__option:first-child,
     .fwcc-sidepanel .fwcc-segmented .fwcc-segmented__option:first-child {
         border-top: 0;
     }

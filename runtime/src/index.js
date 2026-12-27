@@ -40,7 +40,10 @@ export function start(config) {
   // the address this very script came from works for the visitor; the one in the configuration may be an internal one
   const from = script && /^(https?:\/\/.*\/)js\/fwcc_[a-z0-9]+\.js(?:[?#]|$)/.exec(script.src);
   const mark = from && (/#([a-z0-9]{8})$/.exec(script.src) || [])[1]; // says which code the page has; the browser does not send it with the address
-  const signals = createSignals(preview ? {} : config || {}, win, from && from[1] + 'matomo.php');
+  const signals = createSignals(preview ? {} : config || {}, win, from && from[1] + 'matomo.php', () => {
+    sync(); // another tab may have decided meanwhile, or the choice is gone
+    engine.recheck();
+  });
   signals.prepare();
   if (!isUsable(config)) {
     return; // nothing starts, everything stays blocked
@@ -126,7 +129,7 @@ export function start(config) {
     signals: (isGranted, time) => signals.update(isGranted, since(time)),
     release: (id) => blocker.release(id),
     withhold: (id) => blocker.withhold(id),
-    clean: preview ? nothing : (off, on) => cleanStorage(off, on, win),
+    clean: preview ? nothing : (off, on) => cleanStorage(off, on, win, signals.reach),
     loadScript: preview ? nothing : (url) => loadScript(url, { win, document: doc, nonce }, SCRIPT_TIMEOUT),
     loadCode: preview ? nothing : loadCode,
     report,
@@ -155,7 +158,7 @@ export function start(config) {
     if (isExempt()) {
       const isWanted = ids.indexOf(matomo.service) >= 0 || counts;
       if (isWanted !== undefined && isWanted === signals.hasObjected()) {
-        signals.object(!isWanted);
+        signals.object(!isWanted, counts === true);
       }
     }
     const done = engine.decide(ids, trigger);

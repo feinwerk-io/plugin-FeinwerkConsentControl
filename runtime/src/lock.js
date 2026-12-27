@@ -8,15 +8,14 @@ export function lockMatomo(win, call) {
   // an earlier page and gets them back.
   var trackers = Array.isArray(win.fwConsentTrackers) ? win.fwConsentTrackers : (win.fwConsentTrackers = []);
 
-  // Matomo remembers a consent for 30 years when a former solution asked it to, and would trust that more than the banner. Which domain
-  // and path that solution had set for its cookies, nobody knows any more.
-  function forget(name) {
+  // Which path the cookie was set for, nobody knows any more. isWide: also those that count for more than this host.
+  function forget(name, isWide) {
     if (('; ' + win.document.cookie).indexOf('; ' + name + '=') < 0) {
       return;
     }
     var host = win.location.hostname.split('.');
     var domains = [''];
-    for (var i = 0; i < host.length - 1; i++) {
+    for (var i = 0; isWide && i < host.length - 1; i++) {
       domains.push(';domain=' + host.slice(i).join('.'));
     }
     var folders = win.location.pathname.split('/').slice(1, 9);
@@ -31,12 +30,42 @@ export function lockMatomo(win, call) {
     });
   }
 
+  // Matomo remembers a consent for 30 years when a former solution asked it to, and would trust that more than the banner. One for a whole
+  // domain can belong to another website there, so it stays, and ignoreFormer() keeps it from counting here.
   function forgetFormer() {
     try {
       forget('mtm_consent');
       forget('mtm_cookie_consent');
     } catch (e) {
       // the page may not use cookies, so there is none
+    }
+  }
+
+  function ignoreFormer(tracker) {
+    tracker.getRememberedConsent = tracker.getRememberedCookieConsent = function () {
+      return null;
+    };
+    // Matomo also reads the remembered consent with every request, but only while the tracker may use cookies. Its own setConsentGiven() comes
+    // through here as well, after it has noted the consent.
+    var own = tracker.setCookieConsentGiven;
+    if (call === 'requireConsent' && own && !own.isGuarded) {
+      tracker.setCookieConsentGiven = function () {
+        return tracker.hasConsent() ? own.apply(tracker, arguments) : false;
+      };
+      tracker.setCookieConsentGiven.isGuarded = true;
+    }
+    // While an opt-out stands that this tracker cannot delete, because it counts for a larger domain, Matomo would send what waits and let it wait
+    // again without end. It also stands for the visitor. So nothing happens then.
+    var give = tracker.setConsentGiven;
+    if (give && !give.isGuarded) {
+      tracker.setConsentGiven = function () {
+        var domain = tracker.getCookieDomain();
+        win.document.cookie = 'mtm_consent_removed=;max-age=0;path=' + (tracker.getCookiePath() || '/') + (domain ? ';domain=' + domain : '');
+        if (!isOptedOut()) {
+          give.apply(tracker, arguments);
+        }
+      };
+      tracker.setConsentGiven.isGuarded = true;
     }
   }
 
@@ -65,7 +94,7 @@ export function lockMatomo(win, call) {
     };
     tracker.forgetUserOptOut = function () {
       var enable = tracker.enableBrowserFeatureDetection;
-      forget('mtm_consent_removed');
+      forget('mtm_consent_removed', true);
       if (isOptedOut()) {
         return;
       }
@@ -81,6 +110,7 @@ export function lockMatomo(win, call) {
 
   function lock(tracker) {
     forgetFormer(); // again: a page can change its address without loading, and see other cookies there
+    ignoreFormer(tracker);
     if (mayGive()) {
       // The call deletes the cookies of the website it knows. Whoever has agreed keeps them.
       var site = tracker.getSiteId();

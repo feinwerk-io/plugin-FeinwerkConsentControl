@@ -85,18 +85,21 @@ final class PrivacyText
         }
         // where Matomo measures without cookies until the consent, the banner takes it back without this cookie
         $canWithdraw = $config['matomo']['mode'] === 'consent' && in_array($config['matomo']['service'], array_column(Compiler::optionalServices($config), 'id'), true);
-        $regions = $matomo['place'] === '' ? [] : Compiler::regions($config); // nothing is looked up and no exception applies where Matomo cannot tell the place
+        $regions = Compiler::regions($config);
         if ($config['matomo']['mode'] === 'consent' && $matomo['hybrid']) {
             $regions = array_diff($regions, [Rules::FR_CNIL]); // the banner does not use the exemption then
         }
-        $isExempt = $matomo['exempt'] && in_array(Rules::FR_CNIL, $regions, true);
+        // the banner asks also where Matomo cannot tell the place, but then nothing is looked up and no exception applies
+        $isPlaceKnown = $matomo['place'] !== '';
+        $region = $regions === [] ? [] : [$t[in_array(Rules::FR_CNIL, $regions, true) ? 'ask' : 'askSignal'], ...($isPlaceKnown ? [$t['place']] : [])];
+        $isExempt = $isPlaceKnown && $matomo['exempt'] && in_array(Rules::FR_CNIL, $regions, true);
         $device = [...$device, ...($canWithdraw ? [$t['removed']] : []), ...($canWithdraw && $isExempt ? [$t['notFrance']] : []), ...($isExempt ? [$t['objection']] : [])];
 
         return [
             [$t['what']],
             $device,
             $hasProof ? [$t[$hasId ? 'recordId' : 'record'], $t['without'], ...($hasId ? [$t['byId']] : []), $t['deleted'], $t['refusals']] : [$t['noRecord']],
-            [$t[$hasProof ? 'send' : 'sendOff'], ...($regions === [] ? [] : [$t['place']]), $t['logs']],
+            [$t[$hasProof ? 'send' : 'sendOff'], ...$region, $t['logs']],
             [$t[$hasId ? 'storedId' : 'stored'], $t['basis'], $t[$hasProof ? 'interest' : 'interestOff']],
             [$t['change']],
         ];

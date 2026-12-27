@@ -80,11 +80,11 @@ function parentPaths(pathname) {
   return paths;
 }
 
-// Without domain and path in the entry: under every one a script of this page could have used.
-export function deleteCookie(name, entry, win) {
+// Without domain and path in the entry: under every one a script of this page could have used. within: under those of these domains only.
+export function deleteCookie(name, entry, win, within) {
   const secure = win.location.protocol === 'https:' ? '; Secure' : '';
   const given = entry.domain || entry.path;
-  const domains = given ? [entry.domain] : parentDomains(win.location.hostname);
+  const domains = given ? [entry.domain] : within || parentDomains(win.location.hostname);
   const paths = given ? [entry.path || '/'] : parentPaths(win.location.pathname);
   domains.forEach((domain) => paths.forEach((path) => {
     const gone = name + '=; Path=' + path + (domain ? '; Domain=' + domain : '') + '; Max-Age=0' + secure;
@@ -104,8 +104,9 @@ function keysOf(storage) {
 }
 
 // entries: the lists of the services that are off; keep: the lists of the services that are on. The own choice (fwcc_...) always stays.
+// within: the domains under which a cookie may go, by its name; null: all. Another website below the same domain can have cookies there.
 // Resolves when done, never rejects.
-export function cleanStorage(entries, keep, win) {
+export function cleanStorage(entries, keep, win, within = () => null) {
   const list = (entries || []).filter(Boolean);
   const waiting = [];
   const each = (type, names, remove) => {
@@ -121,7 +122,7 @@ export function cleanStorage(entries, keep, win) {
     });
   };
 
-  attempt(() => each('cookie', () => readCookies(win).split('; ').map((c) => c.split('=')[0]), (name, entry) => deleteCookie(name, entry, win)));
+  attempt(() => each('cookie', () => readCookies(win).split('; ').map((c) => c.split('=')[0]), (name, entry) => deleteCookie(name, entry, win, within(name))));
   attempt(() => each('local', () => keysOf(win.localStorage), (name) => win.localStorage.removeItem(name)));
   attempt(() => each('session', () => keysOf(win.sessionStorage), (name) => win.sessionStorage.removeItem(name)));
   attempt(() => {

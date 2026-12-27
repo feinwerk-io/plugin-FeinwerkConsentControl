@@ -62,6 +62,14 @@ export function languagesOf(config: Config): string[] {
   return [config.defaultLanguage, ...others];
 }
 
+/** The language of the banner that suits a user best: their own, or another kind of it. */
+export function languageFor(config: Config, language: string): string {
+  const main = (code: string) => code.toLowerCase().split('-')[0];
+  const all = languagesOf(config);
+  return all.find((l) => l === language)
+    || all.find((l) => main(l) === main(language)) || config.defaultLanguage;
+}
+
 export function serviceName(service: Service, language: string): string {
   return (service.texts[language] && service.texts[language].name) || service.id;
 }

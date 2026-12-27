@@ -70,7 +70,7 @@
           :href="feedback.supportUrl"
           target="_blank"
           rel="noopener noreferrer"
-          :title="tr('SupportTitle')"
+          @click="ignoreDoubleClick"
         >{{ tr('FeedbackThanksDownLink') }}</a></template><template
           v-else
         >{{ thanks }}</template></span>
@@ -83,6 +83,7 @@
       target="_blank"
       rel="noopener noreferrer"
       :title="tr('SupportTitle')"
+      @click="ignoreDoubleClick"
     ><svg
       viewBox="0 0 24 24"
       width="14"
@@ -106,6 +107,9 @@ const THUMB_PATH = 'M3 10h4v10H3zM7 10l4-7c1.3 0 2.2 1.1 2 2.4L12.4 9H19a2 2 0 0
 
 /** a row that leaves the question less than this and cuts it shows the short one (px) */
 const ROOM = 160;
+
+/** the support link appears where the thumb was: a second click this soon is not for it (ms) */
+const DOUBLE_CLICK = 600;
 
 type Vote = 'up' | 'down';
 
@@ -147,6 +151,7 @@ export default defineComponent({
       vote: storedVote(this.topic, this.feedback.version) as '' | Vote,
       /** too little room for the text beside the word "Support": the icon alone */
       narrow: false,
+      votedAt: 0,
       resize: null as ResizeObserver | null,
     };
   },
@@ -227,9 +232,15 @@ export default defineComponent({
         thumb.dispatchEvent(new FocusEvent('focusout', left));
       });
     },
+    ignoreDoubleClick(event: MouseEvent): void {
+      if (Date.now() - this.votedAt < DOUBLE_CLICK) {
+        event.preventDefault();
+      }
+    },
     send(vote: Vote, event: MouseEvent) {
       // before the thumbs go: a closing tooltip gives the title back
       this.closeTooltips();
+      this.votedAt = Date.now();
       this.vote = vote;
       // the thumb is gone: whoever voted by keyboard goes on at the link to the support, not at the
       // top of the page. A click by keyboard counts no mouse clicks, one by a screen reader has no

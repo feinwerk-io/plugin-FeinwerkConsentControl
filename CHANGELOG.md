@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.1.1
+
+- Several websites below one domain: the banner no longer deletes a consent that Matomo remembers for the whole domain, for example for www.example.com when the banner
+  is on shop.example.com. It ignores it instead. An objection in Matomo that counts for the whole domain is no longer taken back by a consent on one website, and Matomo's
+  cookies of the other websites stay.
+- Please copy the code from the tab "Installation" to your website again. It matters if other websites use the same domain, for all others it is not urgent. While the
+  banner records consents, the editor reminds you as long as decisions arrive from pages with the older code. The banner tag of Matomo Tag Manager needs nothing.
+- Hybrid tracking of Matomo 6.1 with visitors from France: a consent to it that Matomo still remembers from an earlier solution no longer counts as one in the banner.
+- Text for your privacy policy: it now also says when the banner asks your server about special rules at the place of the visitor, for example when the browser sends
+  the signal Global Privacy Control. If you have already published the text, please compare this paragraph. The note on the link stands above the text.
+- The editor shows names and the preview in your Matomo language if the banner has it.
+- Page for the Feinwerk Connector: Matomo remembers an installation that was interrupted, for example by a time limit or a full disk. The page then says so, offers the
+  installation again and shows the steps by hand. It also says when another installation is still running, or when the folder of the connector is a link or a git checkout.
+  It no longer offers to activate incomplete files, and it works with databases that end idle connections early.
+- Feedback in the editor: a double click on the thumb down no longer opens the contact form.
+
 ## 5.1.0
 
 - Text for your privacy policy: the tab "Installation" writes a suggestion that says what your banner stores, for how long and on which legal basis. It
