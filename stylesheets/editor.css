@@ -1117,6 +1117,32 @@ pre.fwcc-copy__code code {
     white-space: inherit;
 }
 
+/* words to read and check, not code */
+.fwcc-copy--whole pre.fwcc-copy__code {
+    max-height: none;
+}
+
+.fwcc-copy.is-old pre.fwcc-copy__code {
+    opacity: .5;
+}
+
+.fwcc-copy__code mark {
+    padding: 1px 2px;
+    border-radius: 2px;
+    background: var(--fwcc-warn-soft);
+    color: var(--fwcc-warn);
+}
+
+.fwcc-note + .fwcc-privacy {
+    margin-top: 28px;
+}
+
+.fwcc-copy--prose pre.fwcc-copy__code,
+.fwcc-copy--prose pre.fwcc-copy__code code {
+    font-family: inherit;
+    font-size: 13px;
+}
+
 /* ---- preview ---- */
 .fwcc-preview__tools {
     --fwcc-segmented-height: 28px;

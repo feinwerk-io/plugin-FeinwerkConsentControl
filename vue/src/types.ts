@@ -215,6 +215,14 @@ export interface EmbedCode {
   sinceVersion: number;
 }
 
+/** a sample for the privacy policy; notes: what to know before using it */
+export interface PrivacySample {
+  language: string;
+  text: string;
+  html: string;
+  notes: string[];
+}
+
 export interface TextTemplate {
   version: number;
   texts: Record<string, string>;

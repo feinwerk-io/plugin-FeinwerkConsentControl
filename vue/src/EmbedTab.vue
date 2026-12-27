@@ -23,10 +23,13 @@
       v-else-if="!code"
       class="fwcc-note"
     >{{ tr('UiLoading') }}</p>
-    <p
-      v-else-if="!code.published"
-      class="fwcc-note"
-    >{{ tr('UiEmbedNotPublished') }}</p>
+    <template v-else-if="!code.published">
+      <p class="fwcc-note">{{ tr('UiEmbedNotPublished') }}</p>
+      <PrivacyText
+        :banner="banner"
+        :language="language"
+      />
+    </template>
     <template v-else>
       <section v-if="tagManager">
         <h3>{{ tr('UiEmbedWay') }}</h3>
@@ -114,6 +117,10 @@
           :label="tr('UiFooterTitle')"
         />
       </section>
+      <PrivacyText
+        :banner="banner"
+        :language="language"
+      />
       <details class="fwcc-fold">
         <summary>{{ tr('UiAppsTitle') }}</summary>
         <p>{{ tr('UiAppsText') }}</p>
@@ -136,6 +143,7 @@
 import { defineComponent, PropType } from 'vue';
 import CopyBlock from './CopyBlock.vue';
 import FormRow from './FormRow.vue';
+import PrivacyText from './PrivacyText.vue';
 import SegmentedSwitch, { SegmentedOption } from './SegmentedSwitch.vue';
 import { api } from './api';
 import { categoryName, serviceName } from './model';
@@ -148,7 +156,9 @@ import {
 const END = '</' + 'script>'; // eslint-disable-line no-useless-concat
 
 export default defineComponent({
-  components: { CopyBlock, FormRow, SegmentedSwitch },
+  components: {
+    CopyBlock, FormRow, PrivacyText, SegmentedSwitch,
+  },
   props: {
     banner: { type: Object as PropType<Banner>, required: true },
     config: { type: Object as PropType<Config>, required: true },

@@ -139,6 +139,14 @@ decisions_per_minute = 600
 decisions_per_day = 100000
 ```
 
+### Text for your privacy policy
+
+Your privacy policy should say that you use the banner. The tab **Installation** writes a suggestion for it from the saved settings of your banner: what it
+stores in the browser and on your server, for how long, on which legal basis, and how visitors change their choice. In German, English, French, Spanish
+and Italian, as text or HTML. It is not legal advice: check it before you publish it, adapt it to your website and fill in what stands in square
+brackets. You are responsible for your privacy policy. The text covers only the banner, not Matomo or the services you use. When you change
+periods or the record of consents later, adapt your privacy policy as well.
+
 ### Files of the banners
 
 The files of the banners are in `js/` of Matomo, their names start with `fwcc_`. After an update Matomo writes them again. To do that by
@@ -172,6 +180,7 @@ also has `filter_limit=-1`. The examples start after the address of your Matomo.
 | `getVersion` | `?module=API&method=FeinwerkConsentControl.getVersion&idSite=1&idBanner=1&version=2&format=json` |
 | `restoreVersion` | `?module=API&method=FeinwerkConsentControl.restoreVersion&idSite=1&idBanner=1&version=2&draftRevision=5&format=json` |
 | `getEmbedCode` | `?module=API&method=FeinwerkConsentControl.getEmbedCode&idSite=1&idBanner=1&format=json` |
+| `getPrivacyText` | `?module=API&method=FeinwerkConsentControl.getPrivacyText&idSite=1&idBanner=1&textLanguage=en&format=json` (a suggestion, to be checked by a person) |
 | `getServiceTemplates` | `?module=API&method=FeinwerkConsentControl.getServiceTemplates&idSite=1&languages=en,de&filter_limit=-1&format=json` |
 | `getTextTemplates` | `?module=API&method=FeinwerkConsentControl.getTextTemplates&idSite=1&languages=en,de&format=json` |
 | `getRegions` | `?module=API&method=FeinwerkConsentControl.getRegions&idSite=1&format=json` |

@@ -31,6 +31,7 @@ use Piwik\Plugins\FeinwerkConsentControl\Region\Rules;
 use Piwik\Plugins\FeinwerkConsentControl\Store\BannerStore;
 use Piwik\Plugins\FeinwerkConsentControl\Store\DecisionStore;
 use Piwik\Plugins\FeinwerkConsentControl\TagManager\Containers;
+use Piwik\Plugins\FeinwerkConsentControl\Presets\PrivacyText;
 use Piwik\Plugins\FeinwerkConsentControl\Presets\Templates;
 use Piwik\Plugins\LanguagesManager\API as Languages;
 use Piwik\Site;
@@ -418,6 +419,17 @@ class Banners
         $url = $this->fileUrl($banner);
 
         return ['published' => $banner['liveVersion'] > 0, 'inline' => EmbedCode::inline($url, self::liveAddress($banner), ConfigValidator::normalize($config)), 'script' => EmbedCode::script($url), 'fileUrl' => $url, 'publicId' => $banner['publicId'], 'sinceVersion' => $banner['codeVersion']];
+    }
+
+    /** From the draft: text and banner can go live together. $language: empty for the default one of the banner. */
+    public function privacyText(int $idSite, int $idBanner, string $language): array
+    {
+        $banner = $this->find($idSite, $idBanner);
+        $config = ConfigValidator::normalize($banner['draft']);
+        $result = PrivacyText::of($config, $banner['publicId'], $language === '' ? $config['defaultLanguage'] : $language, $this->conditions($idSite));
+        $result['notes'] = array_map(static fn(string $note): string => Piwik::translate("FeinwerkConsentControl_PrivacyNote_$note"), $result['notes']);
+
+        return $result;
     }
 
     public function find(int $idSite, int $idBanner): array

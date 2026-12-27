@@ -22,6 +22,10 @@ __Which data does the record keep?__
 
 Time, version and language of the banner, the kind of decision, the chosen services and where the visitor decided, for example in the banner or in the settings, if you like with a random ID that the visitor can name. No IP address, no browser, no page. Refusals are only counted.
 
+__What do I write in my privacy policy?__
+
+The editor writes a suggestion from the settings of your banner, in five languages, ready to copy: what is stored, for how long and on which legal basis. It is not legal advice. Please check it before you publish it and adapt it to your website. You are responsible for your privacy policy yourself.
+
 __Does it work with Google Ads?__
 
 Yes, Google Consent Mode v2 is built in. But if your website itself shows ads through AdSense, Ad Manager or AdMob, Google requires a certified platform with IAB TCF. Consent Control is not suitable for that.

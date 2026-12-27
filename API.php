@@ -280,6 +280,30 @@ class API extends \Piwik\Plugin\API
     }
 
     /**
+     * Writes a sample for the privacy policy of the website: what the banner stores in the browser and on the server, for how long and on which legal basis. It
+     * follows the settings of the draft, and for legal regions also what Matomo is set up for (see getRegions), so read it again when they change. It is a suggestion, no legal advice, and covers only the banner, not Matomo or the
+     * services in it: pass the notes on with the text, somebody has to check it and to fill in what stands in square brackets.
+     *
+     * @param int $idSite ID of the website
+     * @param int $idBanner ID of the banner
+     * @param string $textLanguage one language code of the text: "de", "en", "fr", "es" or "it", for others it is English. Empty: the default language of the banner
+     * @return array{language: string, text: string, html: string, notes: string[]} language of the text, the text with an empty line between paragraphs (the first one is the
+     *         heading), the same as HTML, and what the owner of the website has to know before using it, in the language of the user
+     */
+    public function getPrivacyText(int $idSite, int $idBanner, string $textLanguage = ''): array
+    {
+        // not "language": Matomo reads that one itself and would answer in it, the notes too
+        return $this->run($idSite, function () use ($idSite, $idBanner, $textLanguage): array {
+            $list = trim($textLanguage) === '' ? [''] : self::languages($textLanguage, 'textLanguage');
+            if (count($list) > 1) {
+                throw new BadRequest('textLanguage: must be one language code, for example: de');
+            }
+
+            return $this->banners->privacyText($idSite, $idBanner, $list[0]);
+        });
+    }
+
+    /**
      * Lists the services with a template (Google Ads, YouTube and others). An entry can be added to services of a configuration as it is, as soon as its
      * category is in categories: getTextTemplates has the title and description of "marketing" and "media" for every language. The facts come from the providers' own
      * pages: check them, they change.

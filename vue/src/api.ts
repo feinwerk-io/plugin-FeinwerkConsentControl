@@ -9,8 +9,8 @@ import { AjaxHelper } from 'CoreHome';
 import { fromServer } from './model';
 import { plain } from './text';
 import {
-  Banner, BannerSummary, Check, Config, Decision, DecisionCount, EmbedCode, Regions, Service,
-  TextTemplate, Version, VersionWording,
+  Banner, BannerSummary, Check, Config, Decision, DecisionCount, EmbedCode, PrivacySample,
+  Regions, Service, TextTemplate, Version, VersionWording,
 } from './types';
 
 type Params = Record<string, string | number | boolean>;
@@ -123,6 +123,10 @@ export const api = {
   },
   embedCode(b: BannerSummary): Promise<EmbedCode> {
     return read('getEmbedCode', { idSite: b.idSite, idBanner: b.idBanner });
+  },
+  /** textLanguage: one of the five with a template */
+  privacyText(b: BannerSummary, textLanguage: string): Promise<PrivacySample> {
+    return read('getPrivacyText', { idSite: b.idSite, idBanner: b.idBanner, textLanguage });
   },
   counts(b: BannerSummary): Promise<DecisionCount[]> {
     return read('getDecisionCounts', { idSite: b.idSite, idBanner: b.idBanner });

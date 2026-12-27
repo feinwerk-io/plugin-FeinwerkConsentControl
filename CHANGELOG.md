@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.1.0
+
+- Text for your privacy policy: the tab "Installation" writes a suggestion that says what your banner stores, for how long and on which legal basis. It
+  follows the saved settings of the banner, in German, English, French, Spanish and Italian, as text or HTML. Please check it before you publish it: you are
+  responsible for your privacy policy yourself.
+- New API method `getPrivacyText` for the same text.
+
 ## 5.0.4
 
 - Consent Control has its own section in Matomo's administration menu: **Administration → Consent Control → Banners**. Before, it was an entry among the
