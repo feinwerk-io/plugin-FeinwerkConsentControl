@@ -31,15 +31,10 @@
           :class="{ 'is-live': need.state === 'ok', 'is-warn': isOn && need.state === 'missing' }"
         >{{ tr(`UiNeed_${need.state}`) }}</span>{{ ' ' }}
         <span>{{ need.texts.map((text) => tr(text)).join(' ') }}
-          <template v-if="need.page">
-            <a
-              v-if="need.page.url"
-              :href="need.page.url"
-              target="_blank"
-              rel="noreferrer noopener"
-            >{{ need.page.name }}</a>
-            <span v-else>{{ tr('UiNeedSuperuser', need.page.name) }}</span>
-          </template>
+          <PageLink
+            v-if="need.page"
+            :page="need.page"
+          />
         </span>
       </li>
     </ul>
@@ -68,10 +63,12 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
+import PageLink from './PageLink.vue';
 import { day, tr } from './text';
 import { Need, Region } from './types';
 
 export default defineComponent({
+  components: { PageLink },
   props: {
     title: { type: String, required: true },
     lawsTitle: { type: String, required: true },

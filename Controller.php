@@ -19,7 +19,9 @@ use Piwik\Plugin\ControllerAdmin;
 use Piwik\Plugin\Manager as PluginManager;
 use Piwik\Plugins\FeinwerkConsentControl\ConnectorInstaller\ConnectorInstaller;
 use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginFeedback;
+use Piwik\Plugins\FeinwerkConsentControl\Region\Place;
 use Piwik\Plugins\FeinwerkConsentControl\Ui\PreviewPage;
+use Piwik\Plugins\UserCountry\UserCountry;
 use Piwik\Request;
 use Piwik\Site;
 use Piwik\Url;
@@ -48,6 +50,7 @@ class Controller extends ControllerAdmin
                 'languages' => self::languages(),
                 'previewUrl' => 'index.php?module=FeinwerkConsentControl&action=preview',
                 'pages' => self::pages(),
+                'lacksPlace' => self::lacksPlace(),
                 'tagManager' => PluginManager::getInstance()->isPluginActivated('TagManager'),
                 'feedback' => self::feedback(),
             ],
@@ -66,6 +69,16 @@ class Controller extends ControllerAdmin
             'place' => $page(['CoreAdminHome_MenuSystem', 'UserCountry_Geolocation'], 'UserCountry', 'adminIndex'),
             'exempt' => $page(['PrivacyManager_MenuPrivacySettings', 'PrivacyManager_Compliance'], 'PrivacyManager', 'compliance'),
         ];
+    }
+
+    /** Whether to say that Matomo cannot tell where visitors are, so that no exception for a country applies. Not where Matomo has no page to change that. */
+    private static function lacksPlace(): bool
+    {
+        try {
+            return UserCountry::isGeoLocationAdminEnabled() && !Place::isToldWithEachRequest() && StaticContainer::get(Place::class)->precision() === '';
+        } catch (\Throwable $e) {
+            return true; // a broken database knows no place either, and the page has to open
+        }
     }
 
     /** The page inside the preview frame. It holds no data; the editor sends the draft to it. */

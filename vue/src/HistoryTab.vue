@@ -142,7 +142,7 @@
                 <span class="fwcc-cards__label">{{ tr('UiLanguage') }}</span>
                 {{ decision.language }}
               </td>
-              <td v-if="hasIds"><code>{{ decision.id }}</code></td>
+              <td v-if="hasIds"><code v-if="decision.id">{{ decision.id }}</code></td>
             </tr>
           </tbody>
         </table>
@@ -306,7 +306,7 @@ export default defineComponent({
           this.more = rows.length > PAGE;
           this.read = (next ? this.read : 0) + Math.min(rows.length, PAGE);
           this.decisions = before.concat(this.unknown(rows.slice(0, PAGE), known))
-            .sort((a, b) => b.decision - a.decision);
+            .sort((a, b) => b.time.localeCompare(a.time) || b.decision - a.decision);
         }
       });
       if (asked === this.asked) {

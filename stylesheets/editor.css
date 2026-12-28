@@ -101,6 +101,7 @@
 
 /* on the background of a note the link colour is hard to read: the colour of the text, with a line */
 .fwcc-note .fwcc-link,
+#content .fwcc-note a,
 .fwcc-issues.has-stops .fwcc-issues__toggle {
     color: inherit;
     text-decoration: underline;

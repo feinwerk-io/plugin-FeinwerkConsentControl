@@ -426,7 +426,7 @@ class Banners
     {
         $banner = $this->find($idSite, $idBanner);
         $config = ConfigValidator::normalize($banner['draft']);
-        $result = PrivacyText::of($config, $banner['publicId'], $language === '' ? $config['defaultLanguage'] : $language, $this->conditions($idSite));
+        $result = PrivacyText::of($config, $banner['publicId'], $language === '' ? $config['defaultLanguage'] : $language, $this->conditions($idSite) + ['visits' => $this->measuring->wantsChoices($idSite)]);
         $result['notes'] = array_map(static fn(string $note): string => Piwik::translate("FeinwerkConsentControl_PrivacyNote_$note"), $result['notes']);
 
         return $result;

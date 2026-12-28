@@ -325,10 +325,11 @@ export function createEngine(config, deps) {
     decide(targets, trigger) {
       const next = known(targets);
       const kind = !next.length ? 'r' : next.length === optional.length ? 'a' : 's';
+      const isWithdrawal = kind === 'r' && decision.length > 0;
       choice = { revision: config.askRevision, time: deps.now(), kind, id: kind === 'r' || config.proof !== 'id' ? '' : (choice && choice.id) || deps.newId(), granted: next };
       status = 'known';
       deps.store.write(choice, kind === 'r' ? config.rejectDays : config.acceptDays);
-      deps.report(choice, trigger);
+      deps.report(choice, trigger, isWithdrawal);
       return apply(next, trigger);
     },
 

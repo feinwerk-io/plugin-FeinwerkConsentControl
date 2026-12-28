@@ -17,7 +17,7 @@ class FwConsentStateVariable extends BaseVariable
 {
     public function getCategory()
     {
-        return self::CATEGORY_UTILITIES;
+        return Choices::CATEGORY;
     }
 
     public function getIcon()

@@ -22,7 +22,8 @@ final class PrivacyText
      * @param array $config from ConfigValidator::normalize()
      * @param string $publicId of the banner, part of the name of its cookie
      * @param string $language a code such as "de" or "de-at"; English for a language without a template
-     * @param array{place: string, exempt: bool, hybrid: bool} $matomo how Matomo is set up, as for Review::hints(): the exceptions for legal regions depend on it
+     * @param array{place: string, exempt: bool, hybrid: bool, visits?: bool} $matomo how Matomo is set up, as for Review::hints(): the exceptions for legal regions depend on it;
+     *        visits: the banner tells Matomo the choice for each visit
      * @return array{language: string, text: string, html: string, notes: list<string>} notes: "check" always; "germany": the text names a German law; "switzerland": another law
      *         applies there; "id": the ID needs a legal basis of its own
      */
@@ -95,12 +96,15 @@ final class PrivacyText
         $isExempt = $isPlaceKnown && $matomo['exempt'] && in_array(Rules::FR_CNIL, $regions, true);
         $device = [...$device, ...($canWithdraw ? [$t['removed']] : []), ...($canWithdraw && $isExempt ? [$t['notFrance']] : []), ...($isExempt ? [$t['objection']] : [])];
 
+        $isNoted = Compiler::tellsVisits($config, $matomo['visits'] ?? false);
+
         return [
             [$t['what']],
             $device,
-            $hasProof ? [$t[$hasId ? 'recordId' : 'record'], $t['without'], ...($hasId ? [$t['byId']] : []), $t['deleted'], $t['refusals']] : [$t['noRecord']],
+            ...($isNoted ? [[$t['visit'], $t['visitNot'], ...($isExempt ? [$t['visitFrance']] : [])]] : []),
+            $hasProof ? [$t[$hasId ? 'recordId' : 'record'], $t['without'], ...($hasId ? [$t['byId']] : []), $t['deleted'], $t['refusals']] : [$t[$isNoted ? 'noRecordVisit' : 'noRecord']],
             [$t[$hasProof ? 'send' : 'sendOff'], ...$region, $t['logs']],
-            [$t[$hasId ? 'storedId' : 'stored'], $t['basis'], $t[$hasProof ? 'interest' : 'interestOff']],
+            [$t[$hasId ? 'storedId' : 'stored'], $t['basis'], $t[$hasProof ? 'interest' : 'interestOff'], ...($isNoted ? [$t['interestVisit']] : [])],
             [$t['change']],
         ];
     }

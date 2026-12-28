@@ -20,6 +20,9 @@ class Place
     /** Matomo guesses the country from the language of the browser: no ground for a legal rule */
     private const GUESSING = 'default';
 
+    /** A module of the web server looks up the address of each request */
+    private const WEB_SERVER = 'geoip2server';
+
     /** @return array{0: string, 1: string}|null country and part of it (ISO 3166: "US", "CA"; empty: not known), null: unknown */
     public function ofVisitor(): ?array
     {
@@ -28,6 +31,12 @@ class Place
         $country = strtoupper((string) ($location[LocationProvider::COUNTRY_CODE_KEY] ?? ''));
 
         return preg_match('/^[A-Z]{2}$/D', $country) ? [$country, strtoupper((string) ($location[LocationProvider::REGION_CODE_KEY] ?? ''))] : null;
+    }
+
+    /** Then the request of an admin, for example from the internal network, does not show whether the places of visitors are known. */
+    public static function isToldWithEachRequest(): bool
+    {
+        return LocationProvider::getCurrentProviderId() === self::WEB_SERVER;
     }
 
     /** What Matomo can tell about a visitor: '' (nothing), 'country' or 'region' (also the state). */

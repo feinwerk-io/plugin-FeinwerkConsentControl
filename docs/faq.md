@@ -10,6 +10,10 @@ __Does this make my banner legally sound?__
 
 No tool can promise that. Texts, templates and default settings are a careful starting point. Whether they fit your website and the law that applies to you is something you check before you publish, with a lawyer if you are unsure.
 
+__Do I need a location database?__
+
+Only for the exceptions for individual countries, for example the browser signal Global Privacy Control in the United States or audience measurement in France. Without a database your banners work all the same, but these exceptions do not apply. The overview of your banners tells you when it is missing. You set it up under Administration › System › Geolocation.
+
 __Do I need Matomo Tag Manager?__
 
 No. You can also add the code to your pages directly. With the Tag Manager you additionally control your tags through triggers.
@@ -20,7 +24,7 @@ You decide for each banner. "Matomo measures without cookies" counts every visit
 
 __Which data does the record keep?__
 
-Time, version and language of the banner, the kind of decision, the chosen services and where the visitor decided, for example in the banner or in the settings, if you like with a random ID that the visitor can name. No IP address, no browser, no page. Refusals are only counted.
+Time, version and language of the banner, the kind of decision, the chosen services and where the visitor decided, for example in the banner or in the settings, if you like with a random ID that the visitor can name. With the ID the record has the exact time, which Google asks advertisers for. Without it the time is stored without minutes. No IP address, no browser, no page. Refusals are only counted.
 
 __What do I write in my privacy policy?__
 

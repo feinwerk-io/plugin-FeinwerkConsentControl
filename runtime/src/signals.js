@@ -102,6 +102,8 @@ export function createSignals({ google, microsoft, matomo, rejectDays, idSite, e
     object: (isOn, isSaid) => tracking && tracking.object(isOn, isSaid),
     reach: (cookie) => (tracking ? tracking.reach(cookie) : null),
     exempt: (isOn, hybrid) => tracking && tracking.exempt(isOn, hybrid),
+    isSending: (tracker) => !!tracking && tracking.isSending(tracker),
+    mayTell: () => !!tracking && tracking.mayTell(),
 
     // before anything else on the page: everything denied
     prepare() {

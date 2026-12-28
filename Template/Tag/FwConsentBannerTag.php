@@ -10,7 +10,6 @@
 namespace Piwik\Plugins\FeinwerkConsentControl\Template\Tag;
 
 use Piwik\Container\StaticContainer;
-use Piwik\Piwik;
 use Piwik\Plugins\FeinwerkConsentControl\Publish\EmbedCode;
 use Piwik\Plugins\FeinwerkConsentControl\TagManager\Choices;
 use Piwik\Plugins\FeinwerkConsentControl\TagManager\Containers;
@@ -24,7 +23,7 @@ class FwConsentBannerTag extends BaseTag
 
     public function getCategory()
     {
-        return Piwik::translate('TagManager_ConsentManagement');
+        return Choices::CATEGORY;
     }
 
     public function getIcon()

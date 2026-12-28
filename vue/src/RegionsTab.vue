@@ -32,13 +32,7 @@
         class="fwcc-note"
         :class="{ 'is-warn': signal === 'law' || isExempt }"
       >{{ tr('UiNeed_noPlace') }}
-        <a
-          v-if="page('place').url"
-          :href="page('place').url"
-          target="_blank"
-          rel="noreferrer noopener"
-        >{{ page('place').name }}</a>
-        <span v-else>{{ tr('UiNeedSuperuser', page('place').name) }}</span>
+        <PageLink :page="page('place')" />
       </p>
     </div>
     <section class="fwcc-region">
@@ -150,6 +144,7 @@
 import { defineComponent, PropType } from 'vue';
 import CheckBox from './CheckBox.vue';
 import FormRow from './FormRow.vue';
+import PageLink from './PageLink.vue';
 import RegionCard from './RegionCard.vue';
 import { api } from './api';
 import { fitMatomo, isMatomo, serviceName } from './model';
@@ -162,7 +157,9 @@ const USA = 'us-gpc';
 const FRANCE = 'fr-cnil';
 
 export default defineComponent({
-  components: { CheckBox, FormRow, RegionCard },
+  components: {
+    CheckBox, FormRow, PageLink, RegionCard,
+  },
   props: {
     config: { type: Object as PropType<Config>, required: true },
     language: { type: String, required: true },

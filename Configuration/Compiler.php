@@ -24,8 +24,8 @@ final class Compiler
 
     /**
      * @param array $config from ConfigValidator::normalize()
-     * @param array{id: string, version: int, askRevision: int, idSite: int, endpoint: string, codeUrl: string, hybrid: bool} $meta hybrid: Matomo wants to hear who has
-     *        agreed, because it measures them without the limits of the CNIL
+     * @param array{id: string, version: int, askRevision: int, idSite: int, endpoint: string, codeUrl: string, hybrid: bool, visits?: bool} $meta hybrid: Matomo wants to hear who has
+     *        agreed, because it measures them without the limits of the CNIL; visits: another plugin wants the choice at each visit
      * @param bool $codeAllowed false: own code and script addresses are left out, and the services that have some stay off
      */
     public static function compile(array $config, array $meta, bool $codeAllowed): array
@@ -74,7 +74,13 @@ final class Compiler
             'design' => $config['design'],
             'defaultLanguage' => $config['defaultLanguage'],
             'texts' => self::texts($config),
-        ];
+        ] + (self::tellsVisits($config, $meta['visits'] ?? false) ? ['visits' => true] : []);
+    }
+
+    /** Only a banner that controls Matomo knows whether Matomo may measure, and so may hear of the choice. */
+    public static function tellsVisits(array $config, bool $isWanted): bool
+    {
+        return $isWanted && $config['matomo']['mode'] !== 'off';
     }
 
     /**

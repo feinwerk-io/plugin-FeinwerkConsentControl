@@ -18,7 +18,7 @@ class FwConsentGrantedTrigger extends BaseTrigger
 {
     public function getCategory()
     {
-        return self::CATEGORY_USER_ENGAGEMENT;
+        return Choices::CATEGORY;
     }
 
     public function getIcon()

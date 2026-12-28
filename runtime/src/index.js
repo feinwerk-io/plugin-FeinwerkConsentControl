@@ -7,8 +7,10 @@ import { cleanStorage } from './clean.js';
 import { loadScript } from './loader.js';
 import { watchPages } from './pages.js';
 import { createRegion } from './region.js';
+import { createVisits } from './visits.js';
 
 const SCRIPT_TIMEOUT = 10000;
+const VISIT = 30 * 60000; // a visit ends for Matomo after half an hour without a request
 // the exceptions of a banner, see region.js
 const BINDING = 'us-gpc'; // a law makes the signal of the browser binding
 const EXEMPT = 'fr-cnil'; // the CNIL lets Matomo measure without consent
@@ -65,8 +67,10 @@ export function start(config) {
     }
   };
   let banner = null;
+  let decidedAt = 0; // on this page
 
-  function report(choice, trigger) {
+  function report(choice, trigger, isWithdrawal) {
+    decidedAt = Date.now();
     if (!config.proof || preview) {
       return;
     }
@@ -74,6 +78,9 @@ export function start(config) {
       const record = { b: config.id, v: config.version, t: choice.time, k: choice.kind, g: 0, l: banner.language(), s: trigger };
       if (choice.id) {
         record.i = choice.id;
+      }
+      if (isWithdrawal) {
+        record.w = 1;
       }
       if (mark) {
         record.c = mark; // Matomo tells the owner when a page still has older code
@@ -126,7 +133,12 @@ export function start(config) {
     gpc: isRefused,
     // what Matomo has stored stays while it measures without consent
     keeps: (id) => !!matomo && id === matomo.service && (region.isSettled() ? isExempt() : rules.indexOf(EXEMPT) >= 0) && !signals.hasObjected(),
-    signals: (isGranted, time) => signals.update(isGranted, since(time)),
+    signals(isGranted, time) {
+      signals.update(isGranted, since(time));
+      if (visits) {
+        visits.check();
+      }
+    },
     release: (id) => blocker.release(id),
     withhold: (id) => blocker.withhold(id),
     clean: preview ? nothing : (off, on) => cleanStorage(off, on, win, signals.reach),
@@ -137,6 +149,22 @@ export function start(config) {
     reload: preview ? nothing : () => win.location.reload(),
     language: () => banner.language(),
   });
+
+  // what the visit in Matomo gets to know: banner~version~kind~services~decided at this visit. The server knows the services of a version, so only a selection names them.
+  const visits = config.visits === true && !preview ? createVisits({
+    choice() {
+      const { status, granted } = engine.getChoice();
+      const ids = status === 'known' ? granted : [];
+      const kind = !ids.length ? '0' : ids.length === engine.optional().length ? 'a' : 's';
+      return [config.id, config.version, kind, kind === 's' ? ids.join() : '', ids.length && Date.now() - decidedAt < VISIT ? 1 : 0].join('~');
+    },
+    isSending: signals.isSending,
+    mayTell: signals.mayTell,
+    trackers: () => win.fwConsentTrackers || [],
+  }, win) : null;
+  if (visits) {
+    visits.start();
+  }
 
   const list = (targets) => [].concat(...[].concat(targets).map(engine.members));
   // Where Matomo is always on, the banner asks nobody about it. So no choice in the banner takes back an opt-out in Matomo itself.
@@ -275,6 +303,9 @@ export function start(config) {
 
   const started = engine.start().catch((e) => warn('starting failed', e));
   const asking = askRegion();
+  if (visits) {
+    visits.check(); // not every banner gives signals at the start, and Matomo may have been faster
+  }
   if (matomo && !engine.isAllowed(matomo.service) && !asking) {
     signals.started(); // no consent from an earlier page, so nothing of it comes back
   }

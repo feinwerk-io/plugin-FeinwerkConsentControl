@@ -22,6 +22,9 @@ use Piwik\Validators\NotEmpty;
 /** The fields of our templates in Matomo Tag Manager. */
 final class Choices
 {
+    /** Tags, triggers and variables of this plugin stand together under its name, which is the same in each language. */
+    public const CATEGORY = 'Feinwerk Consent Control';
+
     public static function banner(FieldConfig $field): void
     {
         $field->title = Piwik::translate('FeinwerkConsentControl_TagBanner');

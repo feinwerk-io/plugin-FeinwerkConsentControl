@@ -202,6 +202,8 @@ export interface DecisionCount {
   all: number;
   selection: number;
   refused: number;
+  /** those of the refusals that took back a consent */
+  withdrawn: number;
   /** consents that have no row of their own, because a limit was reached */
   unlisted: number;
 }
@@ -278,6 +280,8 @@ export interface AppConfig {
   tagManager: boolean;
   /** where a superuser sets Matomo up for the exceptions */
   pages: Record<string, MatomoPage>;
+  /** Matomo cannot tell where visitors are: no exception ever applies */
+  lacksPlace: boolean;
   feedback: { enabled: boolean; supportUrl: string; version: string };
 }
 

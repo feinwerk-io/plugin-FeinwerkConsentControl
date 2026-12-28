@@ -44,6 +44,7 @@ class Publisher
             // the number keeps browsers from using the code of an older version
             'codeUrl' => $this->files->url($banner['matomoUrl'], $banner['publicId'], true) . '?v=' . $version,
             'hybrid' => $this->measuring->isHybrid($banner['idSite']),
+            'visits' => $this->measuring->wantsChoices($banner['idSite']),
         ], $this->code->isDelivered());
     }
 

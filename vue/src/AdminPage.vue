@@ -50,6 +50,12 @@
         class="fwcc-note is-warn"
         role="alert"
       >{{ tr('UiContainersFailed', failed.join(', ')) }}</p>
+      <p
+        v-if="site.id && config.lacksPlace"
+        class="fwcc-note fwcc-no-place"
+      >{{ tr('UiNoPlace') }}
+        <PageLink :page="config.pages.place" />
+      </p>
       <p v-if="loading">{{ tr('UiLoading') }}</p>
       <div
         v-else-if="site.id && !banners.length && !error"
@@ -177,6 +183,7 @@ import BannerEditor, { TABS } from './BannerEditor.vue';
 import ConfirmDialog, { closeQuestion } from './ConfirmDialog.vue';
 import CreatePanel from './CreatePanel.vue';
 import FeedbackBar from './FeedbackBar.vue';
+import PageLink from './PageLink.vue';
 import { closeTopPanel } from './SidePanel.vue';
 import StatusBadge from './StatusBadge.vue';
 import { api } from './api';
@@ -187,7 +194,14 @@ import { AppConfig, Banner, BannerSummary } from './types';
 
 export default defineComponent({
   components: {
-    BannerEditor, ConfirmDialog, ContentBlock, CreatePanel, FeedbackBar, SiteSelector, StatusBadge,
+    BannerEditor,
+    ConfirmDialog,
+    ContentBlock,
+    CreatePanel,
+    FeedbackBar,
+    PageLink,
+    SiteSelector,
+    StatusBadge,
   },
   props: {
     config: { type: Object as PropType<AppConfig>, required: true },

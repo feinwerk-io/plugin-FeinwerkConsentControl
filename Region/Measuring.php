@@ -10,6 +10,7 @@
 namespace Piwik\Plugins\FeinwerkConsentControl\Region;
 
 use Piwik\Container\StaticContainer;
+use Piwik\Piwik;
 use Piwik\Plugin\Manager;
 use Piwik\Plugins\FeatureFlags\FeatureFlagManager;
 use Piwik\Policy\CnilPolicy;
@@ -69,6 +70,26 @@ class Measuring
         $isMeasured = [self::HYBRID, 'isMeasuredForSite'];
 
         return is_callable($isMeasured) && $isMeasured($idSite);
+    }
+
+    /** Another plugin wants to know what each visitor of this website has allowed: then the banner says so with the requests that Matomo gets anyway. */
+    public function wantsChoices(int $idSite): bool
+    {
+        $isWanted = false;
+        /**
+         * Triggered when a banner is published or written again, and for the text for the privacy policy. Whoever sets $isWanted to true gets the parameter "fwccv" in the
+         * requests of Matomo's tracker on this website: BANNER~VERSION~KIND~SERVICES~NOW. BANNER: its public ID. KIND: "a" (all allowed), "s" (a selection) or "0"
+         * (nothing allowed: refused and undecided look the same). SERVICES: those of a selection, separated by commas. NOW: 1 when the visitor decided at this visit.
+         * After a decision comes a request of its own with "ping=1". It can carry the page performance values of Matomo ("pf_..."), which the tracker sends only once:
+         * whoever ends that request early hands them on first. An empty "fwccv" takes back what was said at this visit, because the visitor is now measured without consent.
+         * Call Publisher::writeAll() when the answer changes.
+         *
+         * @param bool &$isWanted
+         * @param int $idSite
+         */
+        Piwik::postEvent('FeinwerkConsentControl.wantsChoices', [&$isWanted, $idSite]);
+
+        return (bool) $isWanted;
     }
 
     /** A superuser can switch hybrid tracking on. Matomo 6.1 has it, but offers it only once this feature is released there. */

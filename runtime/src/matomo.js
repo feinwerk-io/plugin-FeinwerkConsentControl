@@ -405,6 +405,12 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     hasObjected,
     reach,
 
+    // whether what this tracker of the website builds now also leaves now: not while it waits for the consent, and not after an opt-out
+    isSending: (tracker) => isOwn(tracker) && tracker.hasConsent(),
+
+    // Whether Matomo may hear what the visitor has allowed: nothing about whoever is measured without consent in France, or may be. That is for counting alone.
+    mayTell: () => level === 'granted' || isExemption === false,
+
     // What Matomo has answered: whether this visitor may be measured without consent. It counts from the next update() on.
     exempt(isOn, hybrid) {
       isExemption = isOn;

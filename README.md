@@ -23,7 +23,7 @@ data to anybody else.
 - **Works on websites built as an app,** for example with React, Vue or Angular.
 - **Editor in English, German, French, Spanish and Italian,** in light and dark mode. The banner speaks as many languages as you give it, up to 40.
 
-**Works with Matomo Tag Manager:** a banner tag, triggers for "consent given" and "consent withdrawn", and a variable with the current state.
+**Works with Matomo Tag Manager:** a banner tag, triggers for "consent given" and "consent withdrawn", and a variable with the current state, all in the category "Feinwerk Consent Control".
 
 **Good to know:** texts, templates and default settings are a careful starting point, not legal advice. You are responsible for the content of
 your banner. The plugin does not support IAB TCF: for websites that show ads through AdSense, Ad Manager or AdMob it is not suitable.
@@ -145,9 +145,14 @@ second time at the start, because the placeholder is already there.
 
 Consents are recorded without IP address, browser or page, refusals are only counted per day. With a decision the banner also reports a short mark of the
 code on the page, the same for every visitor, so that Matomo can tell older code. The settings of the banner decide whether a
-consent gets a random ID the visitor can name later, and after how many months the records are deleted. Two limits keep a misuse of the
-public address from filling your database. Consents above them are still counted, but not listed one by one. Change them in
-`config/config.ini.php`:
+consent gets a random ID the visitor can name later, and after how many months the records are deleted.
+
+Without an ID the time is stored without minutes, for example 14:00 for a consent at 14:37. Otherwise the exact time could tell which visit in Matomo a
+consent belongs to. With an ID the record has the exact time. Choose the ID if you need it, for example because Google asks advertisers to
+keep a record of the date and time of each consent.
+
+Two limits keep a misuse of the public address from filling your database. Consents above them are still counted, but not listed one by one.
+Change them in `config/config.ini.php`:
 
 ```ini
 [FeinwerkConsentControl]

@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.2.0
+
+- The number of refusals now also says how many of them took back a consent (`withdrawn` in the API method `getDecisionCounts`), counted from this version on.
+- Record of consents without an ID: new consents are stored without minutes, for example 14:00 for 14:37. The exact time could tell which visit in Matomo a consent belongs
+  to. For the same reason the number of a record (`decision` in the API method `getDecisions`) is random now instead of counting up. Existing records and records with an ID
+  keep the exact time. If you need it, for example for Google's rules for advertisers, choose the record with an ID.
+- The text for your privacy policy says so. A text you have already published stays right. The new text is about new consents: records from before the update keep the exact time
+  until they are deleted.
+- The overview of the banners says when Matomo cannot reliably tell the country of visitors, and recommends a location database. Without one, the banners work, but the
+  exceptions for individual countries under "Legal regions" do not apply.
+- Matomo Tag Manager: the tag, the triggers and the variable now have a category of their own, "Feinwerk Consent Control". Existing containers stay as they are.
+- Ready for Feinwerk Consent Control Pro: with it, the banner can tell Matomo at each measured visit which services the visitor has allowed. Without it, nothing changes on
+  your website. The text for your privacy policy gets a paragraph about it once it is on.
+
 ## 5.1.1
 
 - Several websites below one domain: the banner no longer deletes a consent that Matomo remembers for the whole domain, for example for www.example.com when the banner

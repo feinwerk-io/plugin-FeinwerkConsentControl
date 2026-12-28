@@ -11,7 +11,7 @@ const sources = createHash('sha256');
 readdirSync(join(here, 'src')).sort().forEach((name) => sources.update(readFileSync(join(here, 'src', name))));
 // Not esbuild's own wrapper: it reads the properties of all objects, and stops when a script of the page has put something there.
 const module = execFileSync(process.argv[2], [join(here, 'src/index.js'), '--bundle', '--minify', '--format=esm', '--target=es2019', '--charset=ascii', '--legal-comments=none'], { encoding: 'utf8' });
-const [, body, start] = /^([^]*?);?export\{(\w+) as start\};\s*$/.exec(module);
+const [, body, start] = /^([^]*?);?export\{([\w$]+) as start\};\s*$/.exec(module);
 const code = `var fwConsentRuntime=(()=>{${body};return{start:${start}}})();\n`;
 const header = `/*!
  * Feinwerk Consent Control: consent banner

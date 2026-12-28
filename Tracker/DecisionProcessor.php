@@ -25,6 +25,10 @@ use Piwik\Tracker\Visit\VisitProperties;
 class DecisionProcessor extends RequestProcessor
 {
     public const PARAMETER = 'fwcc';
+    /**
+     * The entry in the tracker cache of a website, also read by other plugins that know banners by their public ID: public ID => ['idbanner' => int, 'proof' => string, 'mark' => ?string,
+     * 'versions' => [version => list of its optional services]], of the banners that are published now and their last ten versions.
+     */
     public const CACHE_KEY = 'fwConsentBanners';
     /** when that was read */
     public const CACHE_KEY_READ = 'fwConsentBannersRead';
@@ -120,8 +124,9 @@ class DecisionProcessor extends RequestProcessor
         $params = $request->getParams();
         $idSite = $request->getIdSite();
         $site = Cache::getCacheWebsiteAttributes($idSite);
-        // With several servers only the one where somebody published knows the new version at once. At most once a minute, because anybody can send a number.
-        if (Decision::isNewer($params[self::PARAMETER], $site[self::CACHE_KEY] ?? []) && time() - ($site[self::CACHE_KEY_READ] ?? 0) >= self::REREAD) {
+        // With several servers only the one where somebody published knows the new version at once. At most once a minute, because anybody can send a number. Without a time the banners could not
+        // be read, and asking again at each request would not help.
+        if (Decision::isNewer($params[self::PARAMETER], $site[self::CACHE_KEY] ?? []) && isset($site[self::CACHE_KEY_READ]) && time() - $site[self::CACHE_KEY_READ] >= self::REREAD) {
             Cache::deleteCacheWebsiteAttributes($idSite);
             $site = Cache::getCacheWebsiteAttributes($idSite);
         }

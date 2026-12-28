@@ -356,6 +356,8 @@ class API extends \Piwik\Plugin\API
 
     /**
      * Lists the recorded consents of a banner, newest first. Refusals are not listed, only counted (getDecisionCounts). A record holds no IP address, browser or page.
+     * A consent without an ID has the full hour only, for example 14:00:00 for 14:37:21 (stored since version 5.2.0; older records keep their time). Those of one hour come in no
+     * order.
      *
      * @param int $idSite ID of the website
      * @param int $idBanner ID of the banner
@@ -364,7 +366,7 @@ class API extends \Piwik\Plugin\API
      * @param string $id only the consents with this ID, as the visitor sees it in the settings of the banner; only for banners with proof mode "id"
      * @param int $limit rows, 1 to 1000. Matomo cuts lists after 100 rows unless the request also has filter_limit=-1
      * @param int $offset rows to skip
-     * @return array[] one per consent: decision (number), time, version (see getVersion for its texts), kind (all|selection), services (comma-separated ids), language, source
+     * @return array[] one per consent: decision (its number, since version 5.2.0 random within the hour), time (UTC, YYYY-MM-DD HH:MM:SS), version (see getVersion for its texts), kind (all|selection), services (comma-separated ids), language, source
      *         (banner|settings|placeholder|api), id
      */
     public function getDecisions(int $idSite, int $idBanner, string $from = '', string $to = '', string $id = '', int $limit = 100, int $offset = 0): array
@@ -388,7 +390,8 @@ class API extends \Piwik\Plugin\API
      * @param string $from first day, YYYY-MM-DD (UTC); empty: 30 days ago
      * @param string $to last day, YYYY-MM-DD (UTC); empty: today
      *        Matomo cuts lists after 100 rows (days times versions) unless the request also has filter_limit=-1
-     * @return array[] newest first: date, version, all, selection, refused, unlisted (consents that getDecisions does not list one by one, because the limit per minute or per
+     * @return array[] newest first: date, version, all, selection, refused, withdrawn (those of the refusals that took back a consent, counted since version 5.2.0),
+     *         unlisted (consents that getDecisions does not list one by one, because the limit per minute or per
      *         day was reached; all and selection include them)
      */
     public function getDecisionCounts(int $idSite, int $idBanner, string $from = '', string $to = ''): array

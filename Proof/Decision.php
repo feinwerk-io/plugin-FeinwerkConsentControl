@@ -29,7 +29,9 @@ final class Decision
         public readonly string $source,
         public readonly string $id,
         /** the page still has code from before the locks have changed */
-        public readonly bool $isOldCode
+        public readonly bool $isOldCode,
+        /** a refusal of a visitor who had allowed something before */
+        public readonly bool $isWithdrawal
     ) {
     }
 
@@ -84,6 +86,6 @@ final class Decision
         $kind = $services === [] ? 'r' : (count($services) === count($optional) ? 'a' : 's');
 
         // a refusal never gets an id, whatever the request says
-        return new self($banner['idbanner'], $in['v'], $kind, array_values($services), $in['l'], $in['s'], $kind === 'r' || $banner['proof'] !== 'id' ? '' : $id, $isOldCode);
+        return new self($banner['idbanner'], $in['v'], $kind, array_values(array_intersect($optional, $services)), $in['l'], $in['s'], $kind === 'r' || $banner['proof'] !== 'id' ? '' : $id, $isOldCode, $kind === 'r' && ($in['w'] ?? null) === 1);
     }
 }
