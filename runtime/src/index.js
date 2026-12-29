@@ -15,6 +15,7 @@ const VISIT = 30 * 60000; // a visit ends for Matomo after half an hour without 
 // the exceptions of a banner, see region.js
 const BINDING = 'us-gpc'; // a law makes the signal of the browser binding
 const EXEMPT = 'fr-cnil'; // the CNIL lets Matomo measure without consent
+const UNDRAWN = 200; // ms, after that a browser that draws nothing keeps nobody waiting
 const CALLS = ['show', 'showSettings', 'hide', 'isGranted', 'getChoice', 'acceptAll', 'rejectAll', 'grant', 'revoke', 'whenGranted', 'on', 'off', 'hooks', 'code', 'setLanguage'];
 
 function randomId(win) {
@@ -69,6 +70,7 @@ export function start(config) {
   };
   let banner = null;
   let decidedAt = 0; // on this page
+  let opening = 0;
 
   function report(choice, trigger, isWithdrawal) {
     decidedAt = Date.now();
@@ -146,6 +148,12 @@ export function start(config) {
   }
 
   const nothing = () => Promise.resolve();
+  // Resolves when the browser has drawn what has changed so far: it calls back right before it does. A page in the background is not drawn, and whoever leaves waits for nothing.
+  const drawn = () => new Promise((resolve) => {
+    setTimeout(resolve, UNDRAWN);
+    win.addEventListener('pagehide', resolve, { once: true });
+    win.requestAnimationFrame(() => setTimeout(resolve));
+  });
   const engine = createEngine(config, {
     now: () => Math.floor(Date.now() / 1000),
     store: createStore({ id: config.id, type: preview ? 'memory' : config.storage.type, domain: config.storage.domain }, win),
@@ -169,6 +177,7 @@ export function start(config) {
     loadCode: preview ? nothing : loadCode,
     report,
     warn,
+    drawn,
     reload: preview ? nothing : () => win.location.reload(),
     language: () => banner.language(),
   });
@@ -248,6 +257,7 @@ export function start(config) {
     isGranted: engine.isGranted,
     isOptional: (id) => engine.optional().indexOf(id) >= 0,
     placeholder: banner.placeholder,
+    placed: banner.placed,
     always(target) {
       const needed = engine.members(target);
       for (let i = 0; i < needed.length; i++) {
@@ -268,7 +278,10 @@ export function start(config) {
   const api = {
     show: () => banner.open('first'),
     showSettings: () => banner.open('settings'),
-    hide: () => banner.close(),
+    hide() {
+      clearTimeout(opening);
+      banner.close();
+    },
     isGranted: engine.isGranted,
     getChoice: () => ({ ...engine.getChoice(), banner: config.id, version: config.version }),
     acceptAll: () => decide(engine.optional(), 'api'),
@@ -363,7 +376,8 @@ export function start(config) {
     });
   } else {
     ready();
-    present();
+    // in a step of its own: the page can react between the start of this script and the work of showing the banner
+    opening = setTimeout(() => banner.isOpen() || present());
   }
 
   // another tab may have decided meanwhile, or the browser brings back an old state of this page

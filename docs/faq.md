@@ -10,6 +10,10 @@ __Does this make my banner legally sound?__
 
 No tool can promise that. Texts, templates and default settings are a careful starting point. Whether they fit your website and the law that applies to you is something you check before you publish, with a lawyer if you are unsure.
 
+__Does the banner slow down my website?__
+
+Hardly. Its script loads alongside the page and only from your Matomo, nothing in the page moves, and the banner closes at once after a click, before the services start. The values in PageSpeed Insights (Core Web Vitals) stay nearly the same. Services that start after the consent need their own time.
+
 __Do I need a location database?__
 
 Only for the exceptions for individual countries, for example the browser signal Global Privacy Control in the United States or audience measurement in France. Without a database your banners work all the same, but these exceptions do not apply. The overview of your banners tells you when it is missing. You set it up under Administration › System › Geolocation.

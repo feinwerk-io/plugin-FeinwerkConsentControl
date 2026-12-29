@@ -15,7 +15,8 @@ export function css(design) {
   // !important: otherwise the page's rules for div or * count more than these. One with a transform moves the banner out of sight, one
   // like div:empty{display:none} hides it.
   // The --fwcc properties hold the place of a placeholder, see place() in banner.js: rules of the page do not know them.
-  return ':host{all:initial!important;display:block!important;position:var(--fwcc-position,static)!important;inset:var(--fwcc-inset,auto)!important;height:var(--fwcc-height,auto)!important;min-height:var(--fwcc-min,0)!important;max-width:var(--fwcc-max,none)!important;}' + mode
+  return ':host{all:initial!important;display:var(--fwcc-display,block)!important;position:var(--fwcc-position,static)!important;inset:var(--fwcc-inset,auto)!important;float:var(--fwcc-float,none)!important;'
+    + 'margin:var(--fwcc-margin,0)!important;vertical-align:var(--fwcc-align,baseline)!important;overflow:var(--fwcc-overflow,visible)!important;width:var(--fwcc-width,auto)!important;height:var(--fwcc-height,auto)!important;min-height:var(--fwcc-min,0)!important;min-width:var(--fwcc-least,auto)!important;max-width:var(--fwcc-max,none)!important;}' + mode
     + ':host{--radius:' + number(design.radius, 0, 32, 8) + 'px!important;--line:color-mix(in srgb,var(--text) 22%,transparent)!important;--soft:color-mix(in srgb,var(--text) 6%,transparent)!important;'
     + 'font:' + number(design.fontSize, 12, 22, 16) + 'px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;color:var(--text)!important;}'
     + BASE;
@@ -28,6 +29,9 @@ h2,h3,p,ul,dl,dd{margin:0}
 .w{position:fixed;inset:0;z-index:2147483647;display:flex;pointer-events:none;padding:16px;font-size:1em}
 .w.modal{pointer-events:auto;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:hidden;background:none;color:inherit;outline:0}
 .w::backdrop{display:none}
+.new>*{animation:come .2s}
+.new .d{will-change:opacity}
+@keyframes come{from{opacity:0}}
 .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);touch-action:pinch-zoom}
 .d{position:relative;pointer-events:auto;display:flex;flex-direction:column;max-height:100%;background:var(--background);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.24);outline:0;text-align:start;overflow-wrap:anywhere}
 .w.box{align-items:flex-end;justify-content:flex-end}
@@ -95,7 +99,11 @@ input:indeterminate+.k::after{inset-inline-start:.75em;border-radius:2px;height:
 .p{display:flex;flex-direction:column;align-items:center;gap:.75em;text-align:center;width:100%;height:100%;min-height:inherit;overflow:auto;overflow-wrap:anywhere;padding:1.25em;background:var(--background);color:var(--text);border:1px solid var(--line);border-radius:var(--radius)}
 .p>:first-child{margin-top:auto}
 .p>:last-child{margin-bottom:auto}
+.p.low{gap:.375em;padding:.625em .75em;font-size:.875em;line-height:1.35}
 .p .f{padding:0;width:min(24em,100%)}
+.p.low{scroll-padding-bottom:4em}
+.low .f{position:sticky;bottom:-.625em;grid-template-columns:1fr 1fr;gap:.375em;padding:.25em 0;margin:-.25em 0;background:var(--background)}
+.low .b{min-height:2.5em;padding:.25em .5em}
 .p .l{margin-top:0;justify-content:center;text-align:center}
 @media (max-width:560px){.w{padding:8px}.w.bar{padding:0}.w.settings .f{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,34%)),1fr))}.w.settings .save{grid-column:1/-1}dl{grid-template-columns:1fr}dt{margin-top:.375em}}
 @media (min-width:900px){.w.bar .d{display:grid;grid-template:auto minmax(0,1fr) auto/1fr 25em;column-gap:1em;padding:0 max(0px,calc((100% - 76em)/2))}.w.bar .d>.l{padding-bottom:.75em}.w.bar .f{grid-area:1/2/4/3;align-self:center;padding-top:1.25em}}
@@ -109,11 +117,16 @@ input:indeterminate+.k::after{inset-inline-start:.75em;border-radius:2px;height:
 `;
 
 // A constructed sheet needs no permission under a strict Content Security Policy; the style element is for older browsers.
+let shared = {}; // the banner and all placeholders have the same styles: the browser reads them once
+
 export function addStyles(root, text, win, nonce) {
   try {
-    const sheet = new win.CSSStyleSheet();
-    sheet.replaceSync(text);
-    root.adoptedStyleSheets = [sheet];
+    if (shared.text !== text || shared.win !== win) {
+      const sheet = new win.CSSStyleSheet();
+      sheet.replaceSync(text);
+      shared = { text, win, sheet };
+    }
+    root.adoptedStyleSheets = [shared.sheet];
   } catch (e) {
     const style = win.document.createElement('style');
     if (nonce) {

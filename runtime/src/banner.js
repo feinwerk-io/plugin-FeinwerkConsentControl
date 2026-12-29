@@ -6,6 +6,7 @@ const COOKIE = 'M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4.500-4.500A4 4 0 0 1 12 3zM8.500 
 const CROSS = 'M6 6l12 12M18 6L6 18';
 const RIGHT_TO_LEFT = /^(ar|ckb|dv|fa|he|ps|sd|ug|ur|yi)(-|$)/;
 const CLICKABLE = 'a[href],button,input,select,textarea,summary,label';
+const ROOM = [280, 140]; // width and height: in a smaller frame too little of the text could be seen, so the placeholder is larger than it
 const LOWEST = 60; // a placeholder that has to fit into a box is not made lower, and a lower box is a closed one
 const EXEMPT = '!exempt'; // the switch for being counted without consent: no service has such a name
 const KEYS = { PageDown: 0.9, PageUp: -0.9, ' ': 0.9, ArrowDown: 0.1, ArrowUp: -0.1, End: 1000, Home: -1000 }; // how many heights they scroll
@@ -27,6 +28,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
   let texts = {};
   let tabbed = false; // the last key was Tab
   let looking = 0;
+  let resizing = 0;
   const listeners = [];
   const on = (...listener) => {
     listeners.push(listener);
@@ -213,7 +215,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
     if (!watch || !dialog || !dialog.showModal) {
       return;
     }
-    const seen = host.isConnected && isSeen(dialog.querySelector('.d'));
+    const seen = host.isConnected && isSeen(dialog); // not the box in it: that one starts invisible, because it fades in
     const at = root.activeElement;
     const waits = layer !== 'settings' && isBehind();
     try {
@@ -307,6 +309,19 @@ export function createBanner({ config, win, nonce, engine, act }) {
   function makeWaySoon() {
     clearTimeout(looking);
     looking = setTimeout(makeWay, 100);
+  }
+
+  let width = win.innerWidth;
+  function resized() {
+    makeWaySoon();
+    clearTimeout(resizing);
+    // on phones the height changes with every bar that comes and goes
+    resizing = setTimeout(() => {
+      if (width !== win.innerWidth) {
+        width = win.innerWidth;
+        measure([...boxes]);
+      }
+    }, 100);
   }
 
   // The privacy notice and the imprint stay readable: no dialog in front of them, also when a campaign or a language adds parameters.
@@ -451,6 +466,11 @@ export function createBanner({ config, win, nonce, engine, act }) {
     layer = which;
     opener = back;
     root.append(which === 'settings' ? settingsLayer() : firstLayer());
+    // It fades in, and stays a layer of its own: for the browser the largest element of the page is then still one of the page, not a text of the banner.
+    // The preview starts again with every change.
+    if (isNew && which === 'first' && !config.preview) {
+      root.lastElementChild.classList.add('new');
+    }
     paint();
     const dialog = root.querySelector('.w.modal .d');
     if (dialog && isNew && which === 'first' && !inside && page !== doc.body) {
@@ -569,7 +589,8 @@ export function createBanner({ config, win, nonce, engine, act }) {
   });
   ['focusin', 'pointerdown', 'click', 'keyup', 'scroll'].forEach((name) => listen(doc, name, makeWaySoon));
   listen(doc, 'transitionend', () => looking || makeWaySoon()); // some pages never stop moving: that must not put it off for ever
-  listen(win, 'resize', makeWaySoon);
+  listen(win, 'resize', resized);
+  listen(win, 'load', () => measure([...boxes])); // the styles of the page may come later than this script
 
   on(doc, 'click', (e) => {
     const target = e.target && e.target.closest && e.target.closest('[data-fw-consent-open],a[href="#fw-consent"]');
@@ -593,6 +614,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
   function refresh() {
     texts = config.texts[language()];
     boxes.forEach((box) => (box.el.isConnected ? fillPlaceholder(box) : boxes.delete(box)));
+    fit([...boxes].map((box) => box.el));
     if (layer) {
       open(layer);
     } else if (root.querySelector('.o')) {
@@ -639,7 +661,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
 
   // Many pages keep a video in a box of a fixed shape. Where that cuts off what is larger, the placeholder scrolls inside it. A box that is
   // closed (an accordion) takes its height from the placeholder when it opens, and in one that scrolls everything can be reached.
-  function fit(box) {
+  function shrink(box) {
     const outer = box.parentElement;
     if (outer && outer !== doc.body && outer.clientHeight > LOWEST && /hidden|clip/.test(win.getComputedStyle(outer).overflowY) && !box.style.getPropertyValue('--fwcc-position')) {
       const beyond = () => box.getBoundingClientRect().bottom - outer.getBoundingClientRect().bottom;
@@ -651,16 +673,24 @@ export function createBanner({ config, win, nonce, engine, act }) {
       }
     }
   }
-  const sizes = win.ResizeObserver && new win.ResizeObserver((entries) => entries.forEach((entry) => fit(entry.target)));
+
+  // Smaller letters first, what is still too much scrolls. First all changes, then all questions: the browser lays out the page only once.
+  function fit(list) {
+    list.forEach(shrink);
+    const parts = list.map((box) => box.shadowRoot.querySelector('.p')).filter(Boolean);
+    parts.filter((text) => text.classList.contains('low')).forEach((text) => text.classList.remove('low'));
+    parts.filter((text) => text.scrollHeight > text.clientHeight + 1).forEach((text) => text.classList.add('low'));
+  }
+  const sizes = win.ResizeObserver && new win.ResizeObserver((entries) => fit(entries.map((entry) => entry.target)));
 
   // The box around a placeholder that had to become smaller may have room by now, as in a text that is opened with "read more".
-  function fitAgain({ el, shade, min }) {
+  function fitAgain({ el, shade, room }) {
     // a closed box says nothing about its room: opened again it is as high as before
-    if (el.isConnected && el.style.getPropertyValue('--fwcc-height') && (el.parentElement || {}).clientHeight > LOWEST) {
+    if (room && el.isConnected && el.style.getPropertyValue('--fwcc-height') !== (room.height || '') && (el.parentElement || {}).clientHeight > LOWEST) {
       const text = shade.querySelector('.p');
       const at = text.scrollTop;
-      place(el, { min, height: '' });
-      fit(el);
+      place(el, room);
+      fit([el]);
       text.scrollTop = at;
     }
   }
@@ -672,8 +702,74 @@ export function createBanner({ config, win, nonce, engine, act }) {
       && (!el.offsetWidth || el.offsetWidth >= outer.clientWidth * 0.9);
   }
 
+  // The placeholder takes exactly the room of the frame, so that nothing in the page moves when one takes the place of the other.
+  function roomOf(el) {
+    const { width, height } = el.getBoundingClientRect(); // with fractions, but also with what the page has turned or scaled
+    const [wide, high] = [[el.offsetWidth, width], [el.offsetHeight, height]].map(([whole, exact]) => (Math.abs(exact - whole) < 1 ? exact : whole));
+    if (wide >= ROOM[0] && high >= ROOM[1]) {
+      const own = win.getComputedStyle(el);
+      return { display: /^inline/.test(own.display) ? 'inline-block' : 'block', width: '100%', max: wide + 'px', least: `min(100%,${wide}px)`, height: high + 'px', min: '0', margin: own.margin, align: own.verticalAlign, float: own.float, overflow: 'hidden' };
+    }
+    const says = (name) => (/%/.test(el.getAttribute(name)) ? 0 : parseInt(el.getAttribute(name), 10) || 0);
+    return { display: '', width: '', least: '', height: '', min: Math.max(high || says('height'), 180) + 'px', max: says('width') > 0 ? says('width') + 'px' : 'none', margin: '', align: '', float: '', overflow: '' };
+  }
+
+  const widthAround = (el) => (el.parentElement ? el.parentElement.clientWidth : 0);
+
+  // All in one go: beside a placeholder that still has its old size a frame would not get the one it is to have. And the browser lays out the
+  // page once and not for each of them.
+  function measure(list) {
+    const found = list.filter(({ el, room }) => el.isConnected && !(room && room.position));
+    found.forEach(({ el, handlers }) => {
+      place(el, { display: 'none' });
+      handlers.reveal();
+    });
+    let rooms = [];
+    try {
+      rooms = found.map(({ frame, room }) => {
+        if (!room && fillsParent(frame)) {
+          return { display: '', position: 'absolute', inset: '0' };
+        }
+        return room && !frame.offsetWidth ? room : roomOf(frame); // without a size the page hides it at the moment
+      });
+      found.forEach((entry) => {
+        entry.wide = widthAround(entry.frame);
+      });
+    } finally { // whatever happened: no frame stays in sight, and no placeholder out of it
+      found.forEach((entry, i) => {
+        entry.handlers.conceal();
+        entry.room = rooms[i] || entry.room || { display: '' };
+        place(entry.el, entry.room);
+      });
+    }
+    fit(found.map(({ el }) => el));
+    return found;
+  }
+
+  // The element around a frame: a column that gets narrower, a tab that opens. Before the browser draws that.
+  const around = win.ResizeObserver && new win.ResizeObserver((entries) => {
+    const changed = new Set(entries.map((entry) => entry.target));
+    const found = [...boxes].filter(({ frame, wide }) => changed.has(frame.parentElement) && widthAround(frame) !== wide);
+    if (found.length) {
+      // measuring makes that element higher or lower, and the browser would report an error for being told so in here
+      const outer = new Set(found.map(({ frame }) => frame.parentElement));
+      outer.forEach((el) => around.unobserve(el));
+      measure(found);
+      win.requestAnimationFrame(() => outer.forEach((el) => around.observe(el)));
+    }
+  });
+
   return {
     open,
+    // new placeholders stand in the page now
+    placed() {
+      measure([...boxes].filter(({ room }) => !room)).forEach(({ el, frame }) => {
+        if (sizes) {
+          sizes.observe(el);
+          around.observe(frame.parentElement || el);
+        }
+      });
+    },
     // the settings with these services switched on; nothing is allowed before "save"
     propose(ids) {
       open('settings');
@@ -709,19 +805,8 @@ export function createBanner({ config, win, nonce, engine, act }) {
     placeholder(el, handlers) {
       const box = h('div', { 'data-fw-consent-placeholder': el.getAttribute('data-fw-consent') });
       const shade = box.attachShadow({ mode: 'open' });
-      const width = parseInt(el.getAttribute('width'), 10);
-      const height = el.offsetHeight || parseInt(el.getAttribute('height'), 10) || 0;
-      const min = Math.max(height, 180) + 'px';
       addStyles(shade, styles, win, nonce);
-      if (fillsParent(el)) {
-        place(box, { position: 'absolute', inset: '0' });
-      } else {
-        place(box, { min, max: width > 0 && !/%/.test(el.getAttribute('width')) ? width + 'px' : 'none' });
-      }
-      if (sizes) {
-        sizes.observe(box);
-      }
-      const entry = { el: box, shade, min, target: el.getAttribute('data-fw-consent'), handlers };
+      const entry = { el: box, frame: el, shade, room: null, wide: 0, target: el.getAttribute('data-fw-consent'), handlers };
       boxes.add(entry);
       fillPlaceholder(entry);
       return box;

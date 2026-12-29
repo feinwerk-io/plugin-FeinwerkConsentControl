@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.3.1
+
+- The banner hardly changes the values of a website in PageSpeed Insights (Core Web Vitals) any more. Its text appears softly and no longer counts as the largest element of the page.
+- Placeholders for videos and maps take exactly the room of the original, with its margins and its alignment, also when a column, a tab or the window changes its size. Before,
+  the page could move when the banner loaded and again after the consent. Only frames below 280 x 140 pixels still get a larger placeholder, so that its notice can be read.
+- After a click the banner closes at once, and only then the services start. Before, the page stood still until they had started. A withdrawn consent still counts immediately.
+- Many videos on one page: their placeholders are now measured together and hold up the page for a much shorter time.
+- The code on your website stays the same. Published banners get the change with the update.
+
 ## 5.3.0
 
 - The editor points it out when Google Ads or Google Analytics is in the banner while Google Consent Mode is off. In new banners it is off, and that is easy to miss.

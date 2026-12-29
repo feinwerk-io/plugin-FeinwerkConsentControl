@@ -312,7 +312,8 @@ export function createEngine(config, deps) {
     });
     emit('change', '*', context);
     stopping = stopping.then(() => stopServices(stopped, ran, context)).catch((e) => deps.warn('stopping failed', e));
-    return stopping.then(() => startServices(next, false, context)).catch((e) => deps.warn('starting failed', e));
+    // the browser first shows that the click has worked: the scripts of the services may keep it busy for a while
+    return stopping.then(() => next.length && deps.drawn()).then(() => startServices(next.filter(isAllowed), false, context)).catch((e) => deps.warn('starting failed', e));
   }
 
   const known = (targets) => optional.filter((id) => targets.indexOf(id) >= 0);

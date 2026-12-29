@@ -8,7 +8,7 @@ const HIDDEN = 'data-fw-hidden'; // on a frame that waits: how it looked before
 const BOX = '[data-fw-consent-placeholder]';
 const RETURNS = 5; // how often a placeholder comes back that the page has removed
 
-export function createBlocker({ win, nonce, members, isGranted, isOptional, placeholder, always, timeout, warn }) {
+export function createBlocker({ win, nonce, members, isGranted, isOptional, placeholder, placed, always, timeout, warn }) {
   const doc = win.document;
   const ready = new Set(); // services that may use the page now
   const done = new Set(); // elements that run
@@ -114,6 +114,17 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
     }
   }
 
+  function conceal(el) {
+    el.hidden = true;
+    el.style.setProperty('display', 'none', 'important');
+  }
+
+  function reveal(el) {
+    const former = (el.getAttribute(HIDDEN) || ',,').split(',');
+    el.hidden = !!former[0];
+    el.style.setProperty('display', former[2], former[1]);
+  }
+
   function hide(el) {
     if (boxes.has(el) || !el.parentNode) {
       return;
@@ -125,6 +136,9 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
         show(el);
       },
       always: () => always(target),
+      // for measuring: the frame stands in the page and goes again before anything is drawn. It still has no address.
+      reveal: () => reveal(el),
+      conceal: () => conceal(el),
     });
     if (box) {
       boxes.set(el, box);
@@ -132,17 +146,14 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
         empty(el); // a copy the page has made while the frame was allowed
       }
       el.setAttribute(HIDDEN, [el.hidden ? 1 : '', el.style.getPropertyPriority('display'), el.style.getPropertyValue('display')].join());
-      el.hidden = true;
-      el.style.setProperty('display', 'none', 'important');
+      conceal(el);
       el.after(box);
     }
   }
 
   function unhide(el) {
-    const former = (el.getAttribute(HIDDEN) || ',,').split(',');
+    reveal(el);
     el.removeAttribute(HIDDEN);
-    el.hidden = !!former[0];
-    el.style.setProperty('display', former[2], former[1]);
     if (boxes.has(el)) {
       boxes.get(el).remove();
       boxes.delete(el);
@@ -214,6 +225,15 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
     }
   }
 
+  // The new placeholders get their size at once: later the text in them would move before the eyes of the visitor.
+  function place() {
+    try {
+      placed();
+    } catch (e) {
+      warn('the placeholders have no size', e); // the banner has to appear all the same
+    }
+  }
+
   function prepare(list) {
     list.forEach((el) => {
       const target = targetOf(el);
@@ -232,6 +252,7 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
         hide(el);
       }
     });
+    place();
   }
 
   const isOpen = (el) => !done.has(el) && mayRun(el) && isComplete(el);
@@ -311,6 +332,7 @@ export function createBlocker({ win, nonce, members, isGranted, isOptional, plac
           warn('an element could not be blocked again', e);
         }
       });
+      place();
     },
   };
 }
