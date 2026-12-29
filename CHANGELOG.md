@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.2.1
+
+- Feinwerk Consent Control Pro can tell on which days its estimate of visits without a decision would be wrong: with the exemption for France, and on days whose counts
+  are already deleted. Nothing changes for your banners.
+- The first banner after a new installation gets a high number (`idBanner`) instead of 1, so it is never mistaken for one of an earlier installation. Existing banners keep theirs.
+
 ## 5.2.0
 
 - The number of refusals now also says how many of them took back a consent (`withdrawn` in the API method `getDecisionCounts`), counted from this version on.

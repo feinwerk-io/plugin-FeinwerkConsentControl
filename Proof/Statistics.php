@@ -10,7 +10,9 @@
 namespace Piwik\Plugins\FeinwerkConsentControl\Proof;
 
 use Piwik\Common;
+use Piwik\Date;
 use Piwik\Db;
+use Piwik\Plugins\FeinwerkConsentControl\Region\Rules;
 use Piwik\Plugins\FeinwerkConsentControl\Store\DecisionStore;
 use Piwik\Plugins\FeinwerkConsentControl\Store\Schema;
 
@@ -21,6 +23,7 @@ use Piwik\Plugins\FeinwerkConsentControl\Store\Schema;
 class Statistics
 {
     private const CONFIGURATIONS_AT_ONCE = 50;
+    private const SITES_AT_ONCE = 200;
 
     /**
      * Counts per day and version. A withdrawal is one of the refusals as well. unlisted: that many of the selections were counted without a record, because too many came
@@ -79,41 +82,107 @@ class Statistics
      * The banners of these websites with their published versions.
      *
      * @param int[] $idSites
-     * @return array<int, array{idSite: int, name: string, liveVersion: int, isRecording: bool, matomoMode: string, versions: array<int, array{publishedAt: string, services: string[]}>}> by the
-     *         ID of the banner. liveVersion: 0 when it is not published now. isRecording: the published version counts decisions. matomoMode of the newest version: "off" (the banner does
-     *         not control Matomo), "always" (Matomo is in a category that is always on, so nobody is asked about it), "cookieless" (Matomo measures without cookies until the consent) or
-     *         "consent" (Matomo measures only after it); empty: never published. services: the optional services of the version and its optional categories without one. publishedAt: UTC
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}> by the ID of the banner.
+     *         liveVersion: 0 when it is not published now. isRecording: the published version counts decisions, or, within versions, this one.
+     *         matomoMode of the newest version: "off" (the banner does not control Matomo), "always" (Matomo is in a category that is always on, so nobody is asked about it), "cookieless" (Matomo
+     *         measures without cookies until the consent) or "consent" (Matomo measures only after it); empty: never published.
+     *         hasExemption: the newest version lets Matomo measure visitors in France without a consent, under the exemption of the CNIL. The banner tells other plugins nothing of these visitors,
+     *         but counts their refusals.
+     *         keptSince: YYYY-MM-DD. The counts of earlier days are deleted, because the retention period of the banner is over.
+     *         publishedAt: UTC. services: the optional services of the version and its optional categories without one.
      */
     public function banners(array $idSites): array
     {
-        if ($idSites === []) {
-            return [];
+        $result = [];
+        // the query brings a whole configuration for each banner, so a Matomo with very many websites reads them bit by bit
+        foreach (array_chunk($idSites, self::SITES_AT_ONCE) as $some) {
+            $result += $this->bannersOf($some);
         }
-        $rows = Db::fetchAll('SELECT b.idsite, b.idbanner, b.name, b.live_version, v.version, v.published_at, v.optional_services, v.proof_mode,'
+
+        return $result;
+    }
+
+    /**
+     * Whether one of these websites has or had a banner. Costs much less than banners().
+     *
+     * @param int[] $idSites
+     */
+    public function hasBanners(array $idSites): bool
+    {
+        return $idSites !== [] && (bool) Db::fetchOne('SELECT 1 FROM ' . Schema::table(Schema::BANNER) . ' WHERE idsite IN (' . Common::getSqlStringFieldsArray($idSites) . ') LIMIT 1', array_values($idSites));
+    }
+
+    /**
+     * @param int[] $idSites
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}>
+     */
+    private function bannersOf(array $idSites): array
+    {
+        $rows = Db::fetchAll('SELECT b.idsite, b.idbanner, b.name, b.live_version, DATE(DATE_SUB(?, INTERVAL b.retention_months MONTH)) AS kept_since, v.version, v.published_at, v.optional_services, v.proof_mode,'
             . ' IF(v.version = (SELECT MAX(version) FROM ' . Schema::table(Schema::VERSION) . ' WHERE idbanner = b.idbanner), v.config, NULL) AS config FROM ' . Schema::table(Schema::BANNER) . ' b LEFT JOIN '
-            . Schema::table(Schema::VERSION) . ' v ON v.idbanner = b.idbanner WHERE b.idsite IN (' . Common::getSqlStringFieldsArray($idSites) . ') ORDER BY b.idsite, b.idbanner, v.version', array_values($idSites));
+            . Schema::table(Schema::VERSION) . ' v ON v.idbanner = b.idbanner WHERE b.idsite IN (' . Common::getSqlStringFieldsArray($idSites) . ') ORDER BY b.idsite, b.idbanner, v.version', [Date::now()->getDatetime(), ...array_values($idSites)]);
         $result = [];
         foreach ($rows as $row) {
             $id = (int) $row['idbanner'];
             $live = (int) $row['live_version'];
-            $result[$id] ??= ['idSite' => (int) $row['idsite'], 'name' => (string) $row['name'], 'liveVersion' => $live, 'isRecording' => false, 'matomoMode' => '', 'versions' => []];
+            $result[$id] ??= ['idSite' => (int) $row['idsite'], 'name' => (string) $row['name'], 'liveVersion' => $live, 'isRecording' => false, 'matomoMode' => '',
+                'hasExemption' => false, 'keptSince' => (string) $row['kept_since'], 'versions' => []];
             if ($row['version'] === null) {
                 continue;
             }
             $version = (int) $row['version'];
-            $result[$id]['versions'][$version] = ['publishedAt' => (string) $row['published_at'], 'services' => self::ids((string) $row['optional_services'])];
+            $result[$id]['versions'][$version] = ['publishedAt' => (string) $row['published_at'], 'isRecording' => $row['proof_mode'] !== 'off', 'services' => self::ids((string) $row['optional_services'])];
             if ($version === $live) {
-                $result[$id]['isRecording'] = $row['proof_mode'] !== 'off';
+                $result[$id]['isRecording'] = $result[$id]['versions'][$version]['isRecording'];
             }
             if ($row['config'] !== null) {
-                $matomo = json_decode((string) $row['config'], true)['matomo'] ?? [];
-                $mode = is_string($matomo['mode'] ?? null) ? $matomo['mode'] : 'off';
-                $isAsked = in_array($matomo['service'] ?? null, $result[$id]['versions'][$version]['services'], true);
-                $result[$id]['matomoMode'] = $mode === 'off' || $isAsked ? $mode : 'always';
+                $result[$id] = array_replace($result[$id], self::measuringIn((string) $row['config'], $result[$id]['versions'][$version]['services']));
             }
         }
 
         return $result;
+    }
+
+    /**
+     * How Matomo measures in these versions. banners() tells it of the newest version only, because it takes the whole configuration of a version to know: ask for the versions you need.
+     *
+     * @param array<int, int[]> $versionsByBanner the versions, by the ID of the banner
+     * @return array<int, array<int, array{isRecording: bool, matomoMode: string, hasExemption: bool}>> by banner and version, as in banners(); an unknown version is missing
+     */
+    public function measuring(array $versionsByBanner): array
+    {
+        $versions = [];
+        foreach ($versionsByBanner as $idBanner => $some) {
+            foreach (array_unique($some) as $version) {
+                $versions[] = [$idBanner, $version];
+            }
+        }
+        $result = [];
+        foreach (array_chunk($versions, self::CONFIGURATIONS_AT_ONCE) as $some) {
+            $rows = Db::fetchAll('SELECT idbanner, version, proof_mode, optional_services, config FROM ' . Schema::table(Schema::VERSION) . ' WHERE '
+                . implode(' OR ', array_fill(0, count($some), '(idbanner = ? AND version = ?)')) . ' ORDER BY idbanner, version', array_merge(...$some));
+            foreach ($rows as $row) {
+                $result[(int) $row['idbanner']][(int) $row['version']] = ['isRecording' => $row['proof_mode'] !== 'off'] + self::measuringIn((string) $row['config'], self::ids((string) $row['optional_services']));
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param string[] $optional the optional services of the version
+     * @return array{matomoMode: string, hasExemption: bool}
+     */
+    private static function measuringIn(string $config, array $optional): array
+    {
+        $config = json_decode($config, true);
+        $matomo = $config['matomo'] ?? [];
+        $mode = is_string($matomo['mode'] ?? null) ? $matomo['mode'] : 'off';
+        $isAsked = in_array($matomo['service'] ?? null, $optional, true);
+
+        return ['matomoMode' => $mode === 'off' || $isAsked ? $mode : 'always', 'hasExemption' => $mode !== 'off' && $isAsked && in_array(Rules::FR_CNIL, $config['regions'] ?? [], true)];
     }
 
     /**

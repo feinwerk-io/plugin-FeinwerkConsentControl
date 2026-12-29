@@ -92,6 +92,10 @@ final class Schema
             decisions INT UNSIGNED NOT NULL,
             unlisted INT UNSIGNED NOT NULL DEFAULT 0,
             PRIMARY KEY (idbanner, day, version, kind, source)');
+        // Other plugins can have rows about banners of an earlier installation. Matomo makes the table anew then, and the numbers would start at 1 again.
+        if (!Db::fetchOne('SELECT 1 FROM ' . self::table(self::BANNER) . ' LIMIT 1')) {
+            Db::exec('ALTER TABLE ' . self::table(self::BANNER) . ' AUTO_INCREMENT = ' . time());
+        }
     }
 
     public static function drop(): void
