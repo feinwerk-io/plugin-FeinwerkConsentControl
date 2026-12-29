@@ -8,6 +8,7 @@ import { loadScript } from './loader.js';
 import { watchPages } from './pages.js';
 import { createRegion } from './region.js';
 import { createVisits } from './visits.js';
+import { createConversions } from './conversions.js';
 
 const SCRIPT_TIMEOUT = 10000;
 const VISIT = 30 * 60000; // a visit ends for Matomo after half an hour without a request
@@ -123,6 +124,27 @@ export function start(config) {
     signals.exempt(false, false); // nobody will ask Matomo about it
   }
 
+  // Whether advertising networks may get what Matomo measures of this visitor; undefined: not known yet. Not what it counts under the exemption, which is for the owner of
+  // the website alone: no as long as Matomo has not said whether it applies here, because Matomo measures meanwhile. And nothing once it waits for the consent again: a later
+  // withdrawal for a network could not reach the server.
+  function mayPass() {
+    const isAllowed = matomo ? engine.answer(matomo.service) : true;
+    if (isAllowed !== false) {
+      return isAllowed;
+    }
+    return matomo.mode === 'cookieless' && (rules.indexOf(EXEMPT) < 0 || (region.isSettled() && !isExempt()));
+  }
+
+  // what other plugins of this Matomo want to hear about the choice
+  function tellOthers() {
+    if (conversions) {
+      conversions(false);
+    }
+    if (visits) {
+      visits.check();
+    }
+  }
+
   const nothing = () => Promise.resolve();
   const engine = createEngine(config, {
     now: () => Math.floor(Date.now() / 1000),
@@ -134,10 +156,11 @@ export function start(config) {
     // what Matomo has stored stays while it measures without consent
     keeps: (id) => !!matomo && id === matomo.service && (region.isSettled() ? isExempt() : rules.indexOf(EXEMPT) >= 0) && !signals.hasObjected(),
     signals(isGranted, time) {
-      signals.update(isGranted, since(time));
-      if (visits) {
-        visits.check();
+      if (conversions && matomo && matomo.mode === 'consent' && engine.answer(matomo.service) === false) {
+        conversions(true);
       }
+      signals.update(isGranted, since(time));
+      tellOthers();
     },
     release: (id) => blocker.release(id),
     withhold: (id) => blocker.withhold(id),
@@ -165,6 +188,18 @@ export function start(config) {
   if (visits) {
     visits.start();
   }
+  const conversions = config.conversions && !preview ? createConversions({
+    keys: config.conversions,
+    status: engine.status,
+    members: engine.members,
+    answer: engine.answer,
+    mayPass,
+    isPersonal() {
+      const needed = config.google ? engine.members(config.google.map.ad_personalization) : [];
+      return !config.google || (needed.length > 0 && needed.every((id) => engine.answer(id) === true));
+    },
+    attempt,
+  }, win) : null;
 
   const list = (targets) => [].concat(...[].concat(targets).map(engine.members));
   // Where Matomo is always on, the banner asks nobody about it. So no choice in the banner takes back an opt-out in Matomo itself.
@@ -211,6 +246,7 @@ export function start(config) {
     nonce,
     members: engine.members,
     isGranted: engine.isGranted,
+    isOptional: (id) => engine.optional().indexOf(id) >= 0,
     placeholder: banner.placeholder,
     always(target) {
       const needed = engine.members(target);
@@ -303,9 +339,7 @@ export function start(config) {
 
   const started = engine.start().catch((e) => warn('starting failed', e));
   const asking = askRegion();
-  if (visits) {
-    visits.check(); // not every banner gives signals at the start, and Matomo may have been faster
-  }
+  tellOthers(); // not every banner gives signals at the start, and Matomo may have been faster
   if (matomo && !engine.isAllowed(matomo.service) && !asking) {
     signals.started(); // no consent from an earlier page, so nothing of it comes back
   }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.3.0
+
+- The editor points it out when Google Ads or Google Analytics is in the banner while Google Consent Mode is off. In new banners it is off, and that is easy to miss.
+- Two mistakes on the website that hardly anybody notices are now named in the console of the browser: an embedded video or map that still has its address in `src` and so loads
+  before the consent, and a script with `data-fw-consent` that starts at once because `type="text/plain"` is missing.
+- Google Maps and OpenStreetMap no longer show the hint that no cookies are named: their templates name none.
+- For Feinwerk Conversions API: another plugin can name the services of a banner (event `FeinwerkConsentControl.conversionNames`). The banner then reports after each decision
+  which of them the visitor has allowed, also when a consent is taken back. What Matomo only counts under the exemption for France is reported as refused for every
+  service it names, and Google hears a yes only where Google Consent Mode hears one too. Without such a plugin, nothing changes on your website.
+- A mistake in another plugin no longer keeps a banner from being checked or published.
+- Other plugins can read which category a service of the banner is in (`Statistics::services()`) and who published the version that is online
+  (`publishedBy` in `Statistics::banners()`).
+
 ## 5.2.1
 
 - Feinwerk Consent Control Pro can tell on which days its estimate of visits without a decision would be wrong: with the exemption for France, and on days whose counts

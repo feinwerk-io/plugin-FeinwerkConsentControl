@@ -85,6 +85,7 @@
         "Hint_exemptNotEnforced": "La excepción para Francia aún no tiene efecto: Matomo debe imponer antes los ajustes de la CNIL para este sitio web.",
         "Hint_exemptWithoutMatomo": "La excepción para Francia no tiene efecto: el aviso no controla Matomo o no pregunta por él.",
         "Hint_googleAlwaysOn": "Google recibe «%1$s» como concedido desde el principio, porque «%2$s» está siempre activo y no se pregunta a nadie. Elija algo que los visitantes acepten, o «Siempre denegado».",
+        "Hint_googleOff": "«%s» está en el aviso, pero Google Consent Mode está desactivado. Google exige a los anunciantes que transmitan la decisión de los visitantes del Espacio Económico Europeo. Actívelo, salvo que lo haga de otra manera.",
         "Hint_gpcDoneMissing": "Falta el texto que confirma que se ha respetado la señal del navegador Global Privacy Control (%s). California exige esa indicación.",
         "Hint_gpcIgnored": "Este aviso no tiene en cuenta la señal del navegador Global Privacy Control. Algunos estados de EE. UU. exigen que cuente como rechazo. Si tiene visitantes de allí, configúrelo en «Zonas jurídicas».",
         "Hint_imprintMissing": "Falta el enlace a su aviso legal (%s). En Alemania, por ejemplo, debe ser accesible desde todas las páginas, también con el aviso de consentimiento abierto.",

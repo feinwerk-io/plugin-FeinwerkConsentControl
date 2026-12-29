@@ -82,9 +82,9 @@ class Statistics
      * The banners of these websites with their published versions.
      *
      * @param int[] $idSites
-     * @return array<int, array{idSite: int, name: string, liveVersion: int, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
      *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}> by the ID of the banner.
-     *         liveVersion: 0 when it is not published now. isRecording: the published version counts decisions, or, within versions, this one.
+     *         liveVersion: 0 when it is not published now. publishedBy: the login of the user who published it, empty when it is not published. isRecording: the published version counts decisions, or, within versions, this one.
      *         matomoMode of the newest version: "off" (the banner does not control Matomo), "always" (Matomo is in a category that is always on, so nobody is asked about it), "cookieless" (Matomo
      *         measures without cookies until the consent) or "consent" (Matomo measures only after it); empty: never published.
      *         hasExemption: the newest version lets Matomo measure visitors in France without a consent, under the exemption of the CNIL. The banner tells other plugins nothing of these visitors,
@@ -115,19 +115,19 @@ class Statistics
 
     /**
      * @param int[] $idSites
-     * @return array<int, array{idSite: int, name: string, liveVersion: int, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
      *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}>
      */
     private function bannersOf(array $idSites): array
     {
-        $rows = Db::fetchAll('SELECT b.idsite, b.idbanner, b.name, b.live_version, DATE(DATE_SUB(?, INTERVAL b.retention_months MONTH)) AS kept_since, v.version, v.published_at, v.optional_services, v.proof_mode,'
+        $rows = Db::fetchAll('SELECT b.idsite, b.idbanner, b.name, b.live_version, DATE(DATE_SUB(?, INTERVAL b.retention_months MONTH)) AS kept_since, v.version, v.published_at, v.published_by, v.optional_services, v.proof_mode,'
             . ' IF(v.version = (SELECT MAX(version) FROM ' . Schema::table(Schema::VERSION) . ' WHERE idbanner = b.idbanner), v.config, NULL) AS config FROM ' . Schema::table(Schema::BANNER) . ' b LEFT JOIN '
             . Schema::table(Schema::VERSION) . ' v ON v.idbanner = b.idbanner WHERE b.idsite IN (' . Common::getSqlStringFieldsArray($idSites) . ') ORDER BY b.idsite, b.idbanner, v.version', [Date::now()->getDatetime(), ...array_values($idSites)]);
         $result = [];
         foreach ($rows as $row) {
             $id = (int) $row['idbanner'];
             $live = (int) $row['live_version'];
-            $result[$id] ??= ['idSite' => (int) $row['idsite'], 'name' => (string) $row['name'], 'liveVersion' => $live, 'isRecording' => false, 'matomoMode' => '',
+            $result[$id] ??= ['idSite' => (int) $row['idsite'], 'name' => (string) $row['name'], 'liveVersion' => $live, 'publishedBy' => '', 'isRecording' => false, 'matomoMode' => '',
                 'hasExemption' => false, 'keptSince' => (string) $row['kept_since'], 'versions' => []];
             if ($row['version'] === null) {
                 continue;
@@ -136,6 +136,7 @@ class Statistics
             $result[$id]['versions'][$version] = ['publishedAt' => (string) $row['published_at'], 'isRecording' => $row['proof_mode'] !== 'off', 'services' => self::ids((string) $row['optional_services'])];
             if ($version === $live) {
                 $result[$id]['isRecording'] = $result[$id]['versions'][$version]['isRecording'];
+                $result[$id]['publishedBy'] = (string) $row['published_by'];
             }
             if ($row['config'] !== null) {
                 $result[$id] = array_replace($result[$id], self::measuringIn((string) $row['config'], $result[$id]['versions'][$version]['services']));
@@ -195,17 +196,48 @@ class Statistics
      */
     public function names(array $idsByBanner, string $language): array
     {
-        $names = array_fill_keys(array_keys($idsByBanner), []);
-        foreach (array_chunk($this->versionsWithNames(array_filter($idsByBanner)), self::CONFIGURATIONS_AT_ONCE) as $versions) {
-            $rows = Db::fetchAll('SELECT idbanner, config FROM ' . Schema::table(Schema::VERSION) . ' WHERE ' . implode(' OR ', array_fill(0, count($versions), '(idbanner = ? AND version = ?)'))
-                . ' ORDER BY idbanner, version DESC', array_merge(...$versions));
-            foreach ($rows as $row) {
-                $names[(int) $row['idbanner']] += self::namesIn((string) $row['config'], $language);
-            }
-        }
+        $names = $this->fromConfigurations($idsByBanner, static fn(string $config): array => self::namesIn($config, $language));
         $result = [];
         foreach ($idsByBanner as $idBanner => $ids) {
             $result[$idBanner] = array_combine($ids, array_map(static fn(string $id): string => $names[$idBanner][$id] ?? $id, $ids));
+        }
+
+        return $result;
+    }
+
+    /**
+     * What services are for, from the newest version that has them. Meant for the IDs in banners() and selections(), as names() is.
+     *
+     * @param array<int, string[]> $idsByBanner the IDs, by the ID of the banner
+     * @return array<int, array<string, array{category: string, isMatomo: bool}>> by banner and ID, in the order of $idsByBanner.
+     *         category: the ID of its category; those of the templates are "statistics", "marketing" and "media", customers can have others. A category without a service is its own. Empty: unknown.
+     *         isMatomo: with this service visitors allow Matomo itself
+     */
+    public function services(array $idsByBanner): array
+    {
+        $known = $this->fromConfigurations($idsByBanner, self::servicesIn(...));
+        $result = [];
+        foreach ($idsByBanner as $idBanner => $ids) {
+            $result[$idBanner] = array_combine($ids, array_map(static fn(string $id): array => $known[$idBanner][$id] ?? ['category' => '', 'isMatomo' => false], $ids));
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param array<int, string[]> $idsByBanner
+     * @param callable(string): array<string, mixed> $read what a configuration says, by ID
+     * @return array<int, array<string, mixed>> by banner and ID; what a newer version says comes before what an older one says
+     */
+    private function fromConfigurations(array $idsByBanner, callable $read): array
+    {
+        $result = array_fill_keys(array_keys($idsByBanner), []);
+        foreach (array_chunk($this->versionsThatTell(array_filter($idsByBanner)), self::CONFIGURATIONS_AT_ONCE) as $versions) {
+            $rows = Db::fetchAll('SELECT idbanner, config FROM ' . Schema::table(Schema::VERSION) . ' WHERE ' . implode(' OR ', array_fill(0, count($versions), '(idbanner = ? AND version = ?)'))
+                . ' ORDER BY idbanner, version DESC', array_merge(...$versions));
+            foreach ($rows as $row) {
+                $result[(int) $row['idbanner']] += $read((string) $row['config']);
+            }
         }
 
         return $result;
@@ -217,7 +249,7 @@ class Statistics
      * @param array<int, string[]> $idsByBanner
      * @return list<array{int, int}> banner and version, the newest first
      */
-    private function versionsWithNames(array $idsByBanner): array
+    private function versionsThatTell(array $idsByBanner): array
     {
         if ($idsByBanner === []) {
             return [];
@@ -251,6 +283,24 @@ class Statistics
         }
 
         return $names;
+    }
+
+    /** @return array<string, array{category: string, isMatomo: bool}> by ID */
+    private static function servicesIn(string $json): array
+    {
+        $config = json_decode($json, true);
+        $services = [];
+        foreach (is_array($config) ? $config['services'] ?? [] : [] as $service) {
+            $services[$service['id']] = ['category' => (string) ($service['category'] ?? ''), 'isMatomo' => $service['id'] === ($config['matomo']['service'] ?? null)];
+        }
+        $used = array_column($services, 'category', 'category');
+        foreach (is_array($config) ? $config['categories'] ?? [] : [] as ['id' => $id]) {
+            if (!isset($used[$id])) {
+                $services[$id] ??= ['category' => $id, 'isMatomo' => false];
+            }
+        }
+
+        return $services;
     }
 
     /** @return string[] */

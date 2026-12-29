@@ -25,6 +25,8 @@ final class Review
     private const NEEDED = ['title', 'intro', 'accept', 'reject', 'settings', 'save', 'close', 'settingsTitle', 'required', 'servicesLabel', 'reopen', 'placeholderTitle', 'once', 'always'];
     private const MIN_REJECT_DAYS = 184;
     private const MIN_CONTRAST = 4.5;
+    /** what these templates load asks Google Consent Mode what it may do */
+    private const GOOGLE_TEMPLATES = ['google-ads', 'google-analytics-4'];
     /** granted, these signals tell Google that the visitor has agreed; the other ones may stand for what a website needs */
     private const GOOGLE_NEEDS_CONSENT = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage', 'personalization_storage'];
 
@@ -120,7 +122,7 @@ final class Review
                     }
                 }
             }
-            if ($service['storage'] === [] && in_array($service['id'], $optional, true)) {
+            if ($service['storage'] === [] && in_array($service['id'], $optional, true) && !Templates::storesNothing($service['template'])) {
                 $this->add('noStorage', "services.$i.storage", [$name]);
             }
         }
@@ -148,6 +150,8 @@ final class Review
         }
         if ($config['google']['enabled']) {
             $this->google($config);
+        } elseif (($google = $this->ofGoogle($config)) !== []) {
+            $this->add('googleOff', 'google.enabled', [implode(', ', $google)]);
         }
         if ($config['matomo']['mode'] !== 'off' && $config['matomo']['service'] === '') {
             $this->add('matomoNoService', 'matomo.service', [], self::STOP);
@@ -204,6 +208,14 @@ final class Review
                 }
             }
         }
+    }
+
+    /** @return string[] names of the services for which Google expects to hear what a visitor has decided */
+    private function ofGoogle(array $config): array
+    {
+        $services = array_filter(Compiler::optionalServices($config), static fn(array $s): bool => in_array(explode(':', $s['template'])[0], self::GOOGLE_TEMPLATES, true));
+
+        return array_values(array_map(static fn(array $s): string => $s['texts'][$config['defaultLanguage']]['name'] ?: $s['id'], $services));
     }
 
     /** A signal that follows something that is always on would be granted before anybody was asked. */

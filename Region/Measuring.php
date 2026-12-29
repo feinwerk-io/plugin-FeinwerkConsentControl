@@ -10,6 +10,7 @@
 namespace Piwik\Plugins\FeinwerkConsentControl\Region;
 
 use Piwik\Container\StaticContainer;
+use Piwik\Log\LoggerInterface;
 use Piwik\Piwik;
 use Piwik\Plugin\Manager;
 use Piwik\Plugins\FeatureFlags\FeatureFlagManager;
@@ -75,6 +76,7 @@ class Measuring
     /** Another plugin wants to know what each visitor of this website has allowed: then the banner says so with the requests that Matomo gets anyway. */
     public function wantsChoices(int $idSite): bool
     {
+        /** @var mixed $isWanted */
         $isWanted = false;
         /**
          * Triggered when a banner is published or written again, and for the text for the privacy policy. Whoever sets $isWanted to true gets the parameter "fwccv" in the
@@ -87,9 +89,47 @@ class Measuring
          * @param bool &$isWanted
          * @param int $idSite
          */
-        Piwik::postEvent('FeinwerkConsentControl.wantsChoices', [&$isWanted, $idSite]);
+        return self::ask('FeinwerkConsentControl.wantsChoices', [&$isWanted, $idSite]) && $isWanted;
+    }
 
-        return (bool) $isWanted;
+    /**
+     * Another plugin wants Feinwerk Conversions API to hear for which advertising networks a visitor has agreed.
+     *
+     * @param array<array{id: string, template: string}> $services of a banner
+     * @return array<string, string>|null the name of the network by service; null: nobody wants it
+     */
+    public function conversionNames(int $idSite, array $services): ?array
+    {
+        /** @var mixed $names */
+        $names = null;
+        /**
+         * Triggered when a banner is published or written again, and when somebody looks up what the banners report. Whoever makes $names an array makes the banner push {event: "fwcapi_consent", fwcapi_consent: {NAME: true or
+         * false}} to window._mtm after each decision, and at the start of a page when there is one. NAME is true when all its services are allowed, no callback of the website has stopped one of them, and
+         * Matomo measures this visitor for more than the count under the exemption for France. When the visitor takes back the consent to Matomo and Matomo then sends nothing more, the banner calls
+         * Matomo.FeinwerkConversionsApi.setConsent() instead, before that. A service that is always on gets no name. Where the banner tells Google Consent Mode, it says
+         * "google" even if no service has this name, and only true when Consent Mode hears it for ad_storage and ad_user_data too. Call Publisher::writeAll() when the answer changes.
+         *
+         * @param array<string, string>|null &$names null: nobody wants it. Otherwise the name in Conversions API ("google", "meta", ...: small letters, digits and "_") by the ID of the service; the banner takes the first 20
+         * @param int $idSite
+         * @param array<string, string> $templates the ID of the template of each service without its version ("google-ads"), "" for one without; by the ID of the service
+         */
+        $isAnswered = self::ask('FeinwerkConsentControl.conversionNames', [&$names, $idSite, array_map(static fn(string $t): string => explode(':', $t)[0], array_column($services, 'template', 'id'))]);
+
+        return $isAnswered && is_array($names) ? $names : null; // half an answer could say yes for a network without one of its services
+    }
+
+    /** Another plugin that fails must not keep a banner from being checked, published or written again. false: it has failed */
+    private static function ask(string $event, array $parameters): bool
+    {
+        try {
+            Piwik::postEvent($event, $parameters);
+
+            return true;
+        } catch (\Throwable $e) {
+            StaticContainer::get(LoggerInterface::class)->error('Consent Control: a plugin has failed to answer {event}: {message}', ['event' => $event, 'message' => $e->getMessage()]);
+
+            return false;
+        }
     }
 
     /** A superuser can switch hybrid tracking on. Matomo 6.1 has it, but offers it only once this feature is released there. */

@@ -45,7 +45,31 @@ class Publisher
             'codeUrl' => $this->files->url($banner['matomoUrl'], $banner['publicId'], true) . '?v=' . $version,
             'hybrid' => $this->measuring->isHybrid($banner['idSite']),
             'visits' => $this->measuring->wantsChoices($banner['idSite']),
+            'conversions' => $version === 0 ? null : $this->measuring->conversionNames($banner['idSite'], $config['services']), // the preview tells nobody
         ], $this->code->isDelivered());
+    }
+
+    /**
+     * What the banners that are online tell Feinwerk Conversions API about a visitor, see the event FeinwerkConsentControl.conversionNames.
+     *
+     * @return array<int, array{name: string, needed: array<string, string[]>, hasGoogleConsentMode: bool}> by the ID of the banner. needed: the services and categories that a visitor has to allow,
+     *         by the name in Conversions API. An empty one among them: the banner always says no. hasGoogleConsentMode: Google Consent Mode also hears whether advertising is allowed
+     */
+    public function conversions(int $idSite): array
+    {
+        $result = [];
+        foreach ($this->store->forSite($idSite) as $banner) {
+            if ($banner['liveVersion'] > 0 && is_array($banner['newest']['config'] ?? null)) {
+                $config = ConfigValidator::normalize($banner['newest']['config']); // the version that is online is always the newest one
+                $result[$banner['idBanner']] = [
+                    'name' => $banner['name'],
+                    'needed' => $needed = Compiler::conversions($config, $this->measuring->conversionNames($idSite, $config['services'])),
+                    'hasGoogleConsentMode' => $config['google']['enabled'] && !in_array('', $needed['google'] ?? [''], true),
+                ];
+            }
+        }
+
+        return $result;
     }
 
     /** Writes the files of the live version. The banner itself comes last: it refers to the code. */
@@ -102,12 +126,16 @@ class Publisher
      * Writes all published banners again: after an update of the plugin (a new banner script), after a change of the setting for own
      * code or on a new server. The address of Matomo in them changes only when somebody publishes the banner again.
      *
+     * @param int|null $idSite only those of this website
      * @return array{written: int, failed: int}
      */
-    public function writeAll(): array
+    public function writeAll(?int $idSite = null): array
     {
         $result = ['written' => 0, 'failed' => 0];
         foreach ($this->store->published() as $entry) {
+            if ($idSite !== null && $entry['idSite'] !== $idSite) {
+                continue;
+            }
             try {
                 $result['written'] += (int) $this->refresh($entry['idSite'], $entry['idBanner'], $entry['publicId']);
             } catch (\Throwable $e) {

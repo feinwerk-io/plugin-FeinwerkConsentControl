@@ -85,6 +85,7 @@
         "Hint_exemptNotEnforced": "L'exception pour la France est encore sans effet : Matomo doit d'abord imposer les réglages de la CNIL pour ce site.",
         "Hint_exemptWithoutMatomo": "L'exception pour la France est sans effet : le bandeau ne contrôle pas Matomo ou ne pose pas de question à son sujet.",
         "Hint_googleAlwaysOn": "Google reçoit « %1$s » comme accordé dès le début, car « %2$s » est toujours actif et personne n'est interrogé. Choisissez un élément que les visiteurs acceptent, ou « Toujours refusé ».",
+        "Hint_googleOff": "« %s » figure dans le bandeau, mais Google Consent Mode est désactivé. Google exige des annonceurs qu'ils transmettent le choix des visiteurs de l'Espace économique européen. Activez-le, sauf si vous le faites d'une autre manière.",
         "Hint_gpcDoneMissing": "Il manque le texte qui confirme que le signal du navigateur Global Privacy Control a été pris en compte (%s). La Californie exige cette indication.",
         "Hint_gpcIgnored": "Ce bandeau ne tient pas compte du signal du navigateur Global Privacy Control. Certains États américains exigent qu'il vaille refus. Si vous avez des visiteurs de ces États, réglez cela sous « Zones juridiques ».",
         "Hint_imprintMissing": "Il manque le lien vers vos mentions légales (%s). En Allemagne, par exemple, elles doivent être accessibles depuis chaque page, même lorsque le bandeau est ouvert.",

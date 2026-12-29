@@ -5837,53 +5837,53 @@ function ServicesTabvue_type_template_id_fdfa6b76_render(_ctx, _cache, $props, $
 ServicesTabvue_type_script_lang_ts.render = ServicesTabvue_type_template_id_fdfa6b76_render
 
 /* harmony default export */ var ServicesTab = (ServicesTabvue_type_script_lang_ts);
-// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkConsentControl/vue/src/SettingsTab.vue?vue&type=template&id=47012b74
+// CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkConsentControl/vue/src/SettingsTab.vue?vue&type=template&id=438c6f43
 
-const SettingsTabvue_type_template_id_47012b74_hoisted_1 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_1 = {
   class: "fwcc-tab"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_2 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_2 = {
   class: "fwcc-grid"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_3 = ["id", "onUpdate:modelValue"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_4 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_3 = ["id", "onUpdate:modelValue"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_4 = {
   class: "fwcc-bullets"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_5 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_5 = {
   class: "fwcc-fold"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_6 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_6 = {
   class: "fwcc-grid"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_7 = ["id", "value", "onChange"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_8 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_7 = ["id", "value", "onChange"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_8 = {
   value: ""
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_9 = ["label"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_10 = ["value"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_11 = ["label"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_12 = ["value"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_13 = ["id"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_14 = ["id"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_15 = ["value"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_16 = ["id"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_17 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_9 = ["label"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_10 = ["value"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_11 = ["label"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_12 = ["value"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_13 = ["id"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_14 = ["id"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_15 = ["value"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_16 = ["id"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_17 = {
   class: "fwcc-fold"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_18 = ["id"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_19 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_18 = ["id"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_19 = {
   value: "cookie"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_20 = {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_20 = {
   value: "local"
 };
-const SettingsTabvue_type_template_id_47012b74_hoisted_21 = ["id"];
-const SettingsTabvue_type_template_id_47012b74_hoisted_22 = ["id"];
-function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $setup, $data, $options) {
+const SettingsTabvue_type_template_id_438c6f43_hoisted_21 = ["id"];
+const SettingsTabvue_type_template_id_438c6f43_hoisted_22 = ["id"];
+function SettingsTabvue_type_template_id_438c6f43_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_FormRow = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("FormRow");
   const _component_CheckBox = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("CheckBox");
   const _component_CodeFields = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])("CodeFields");
-  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", SettingsTabvue_type_template_id_47012b74_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("section", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiChoiceTitle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", SettingsTabvue_type_template_id_47012b74_hoisted_2, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.days, name => {
+  return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("div", SettingsTabvue_type_template_id_438c6f43_hoisted_1, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("section", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiChoiceTitle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", SettingsTabvue_type_template_id_438c6f43_hoisted_2, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.days, name => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_FormRow, {
       key: name,
       label: _ctx.tr(`UiBehaviour_${name}`),
@@ -5899,7 +5899,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
         min: "1",
         max: "400",
         class: "browser-default fwcc-input"
-      }, null, 8, SettingsTabvue_type_template_id_47012b74_hoisted_3), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour[name], void 0, {
+      }, null, 8, SettingsTabvue_type_template_id_438c6f43_hoisted_3), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour[name], void 0, {
         number: true
       }]])]),
       _: 2
@@ -5911,15 +5911,17 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
   }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiTab_regions')), 1)])]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("section", null, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("h3", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogle')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_CheckBox, {
     modelValue: _ctx.draft.google.enabled,
     "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => _ctx.draft.google.enabled = $event),
+    class: "fwcc-place",
+    "data-path": "google.enabled",
     label: _ctx.tr('UiGoogleEnabled'),
     help: _ctx.tr('UiGoogleEnabledHelp')
   }, null, 8, ["modelValue", "label", "help"]), _ctx.config.google.enabled ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], {
     key: 0
-  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleMap')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", SettingsTabvue_type_template_id_47012b74_hoisted_4, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.googleGroups, group => {
+  }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("p", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleMap')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("ul", SettingsTabvue_type_template_id_438c6f43_hoisted_4, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.googleGroups, group => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("li", {
       key: group.target
     }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleGroup', group.name, group.types.join(', '))), 1);
-  }), 128))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("details", SettingsTabvue_type_template_id_47012b74_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleAdjust')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", SettingsTabvue_type_template_id_47012b74_hoisted_6, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.googleTypes, type => {
+  }), 128))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("details", SettingsTabvue_type_template_id_438c6f43_hoisted_5, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleAdjust')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("div", SettingsTabvue_type_template_id_438c6f43_hoisted_6, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.googleTypes, type => {
     return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_FormRow, {
       key: type,
       label: type,
@@ -5932,21 +5934,21 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
         class: "browser-default fwcc-input",
         value: _ctx.config.google.map[type] || '',
         onChange: $event => _ctx.draft.google.map[type] = _ctx.valueOf($event)
-      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_47012b74_hoisted_8, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleNever')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("optgroup", {
+      }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_438c6f43_hoisted_8, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiGoogleNever')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("optgroup", {
         label: _ctx.tr('UiCategories')
       }, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.config.categories, category => {
         return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("option", {
           key: category.id,
           value: category.id
-        }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryName(category, _ctx.language)), 9, SettingsTabvue_type_template_id_47012b74_hoisted_10);
-      }), 128))], 8, SettingsTabvue_type_template_id_47012b74_hoisted_9), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("optgroup", {
+        }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.categoryName(category, _ctx.language)), 9, SettingsTabvue_type_template_id_438c6f43_hoisted_10);
+      }), 128))], 8, SettingsTabvue_type_template_id_438c6f43_hoisted_9), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("optgroup", {
         label: _ctx.tr('UiServices')
       }, [(Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(true), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])(external_commonjs_vue_commonjs2_vue_root_Vue_["Fragment"], null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["renderList"])(_ctx.config.services, service => {
         return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementBlock"])("option", {
           key: service.id,
           value: service.id
-        }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.serviceName(service, _ctx.language)), 9, SettingsTabvue_type_template_id_47012b74_hoisted_12);
-      }), 128))], 8, SettingsTabvue_type_template_id_47012b74_hoisted_11)], 40, SettingsTabvue_type_template_id_47012b74_hoisted_7)]),
+        }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.serviceName(service, _ctx.language)), 9, SettingsTabvue_type_template_id_438c6f43_hoisted_12);
+      }), 128))], 8, SettingsTabvue_type_template_id_438c6f43_hoisted_11)], 40, SettingsTabvue_type_template_id_438c6f43_hoisted_7)]),
       _: 2
     }, 1032, ["label", "path"]);
   }), 128))]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_CheckBox, {
@@ -5973,7 +5975,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       min: "0",
       max: "5000",
       class: "browser-default fwcc-input"
-    }, null, 8, SettingsTabvue_type_template_id_47012b74_hoisted_13), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.google.waitForUpdate, void 0, {
+    }, null, 8, SettingsTabvue_type_template_id_438c6f43_hoisted_13), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.google.waitForUpdate, void 0, {
       number: true
     }]])]),
     _: 1
@@ -5993,8 +5995,8 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", {
         key: mode,
         value: mode
-      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr(`UiProofMode_${mode}`)), 9, SettingsTabvue_type_template_id_47012b74_hoisted_15);
-    }), 64))], 8, SettingsTabvue_type_template_id_47012b74_hoisted_14), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.draft.proof.mode]])]),
+      }, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr(`UiProofMode_${mode}`)), 9, SettingsTabvue_type_template_id_438c6f43_hoisted_15);
+    }), 64))], 8, SettingsTabvue_type_template_id_438c6f43_hoisted_14), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.draft.proof.mode]])]),
     _: 1
   }, 8, ["label", "help"]), _ctx.config.proof.mode !== 'off' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_FormRow, {
     key: 0,
@@ -6011,11 +6013,11 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       min: "1",
       max: "60",
       class: "browser-default fwcc-input"
-    }, null, 8, SettingsTabvue_type_template_id_47012b74_hoisted_16), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.proof.retentionMonths, void 0, {
+    }, null, 8, SettingsTabvue_type_template_id_438c6f43_hoisted_16), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.proof.retentionMonths, void 0, {
       number: true
     }]])]),
     _: 1
-  }, 8, ["label", "help"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("details", SettingsTabvue_type_template_id_47012b74_hoisted_17, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiAdvanced')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_FormRow, {
+  }, 8, ["label", "help"])) : Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createCommentVNode"])("", true)]), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("details", SettingsTabvue_type_template_id_438c6f43_hoisted_17, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("summary", null, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiAdvanced')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createVNode"])(_component_FormRow, {
     label: _ctx.tr('UiChoiceStorage'),
     help: _ctx.tr('UiChoiceStorageHelp'),
     path: "behaviour.storage"
@@ -6026,7 +6028,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       id: id,
       "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => _ctx.draft.behaviour.storage = $event),
       class: "browser-default fwcc-input"
-    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_47012b74_hoisted_19, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiStorage_cookie')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_47012b74_hoisted_20, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiStorage_local')), 1)], 8, SettingsTabvue_type_template_id_47012b74_hoisted_18), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.draft.behaviour.storage]])]),
+    }, [Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_438c6f43_hoisted_19, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiStorage_cookie')), 1), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createElementVNode"])("option", SettingsTabvue_type_template_id_438c6f43_hoisted_20, Object(external_commonjs_vue_commonjs2_vue_root_Vue_["toDisplayString"])(_ctx.tr('UiStorage_local')), 1)], 8, SettingsTabvue_type_template_id_438c6f43_hoisted_18), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelSelect"], _ctx.draft.behaviour.storage]])]),
     _: 1
   }, 8, ["label", "help"]), _ctx.config.behaviour.storage === 'cookie' ? (Object(external_commonjs_vue_commonjs2_vue_root_Vue_["openBlock"])(), Object(external_commonjs_vue_commonjs2_vue_root_Vue_["createBlock"])(_component_FormRow, {
     key: 0,
@@ -6042,7 +6044,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       type: "text",
       placeholder: "example.org",
       class: "browser-default fwcc-input"
-    }, null, 8, SettingsTabvue_type_template_id_47012b74_hoisted_21), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour.cookieDomain, void 0, {
+    }, null, 8, SettingsTabvue_type_template_id_438c6f43_hoisted_21), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour.cookieDomain, void 0, {
       trim: true
     }]])]),
     _: 1
@@ -6061,7 +6063,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
       max: "10000",
       step: "500",
       class: "browser-default fwcc-input"
-    }, null, 8, SettingsTabvue_type_template_id_47012b74_hoisted_22), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour.callbackTimeout, void 0, {
+    }, null, 8, SettingsTabvue_type_template_id_438c6f43_hoisted_22), [[external_commonjs_vue_commonjs2_vue_root_Vue_["vModelText"], _ctx.draft.behaviour.callbackTimeout, void 0, {
       number: true
     }]])]),
     _: 1
@@ -6074,7 +6076,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
     path: "code"
   }, null, 8, ["modelValue", "may-edit-code", "may-remove-code", "code-delivered"])])]);
 }
-// CONCATENATED MODULE: ./plugins/FeinwerkConsentControl/vue/src/SettingsTab.vue?vue&type=template&id=47012b74
+// CONCATENATED MODULE: ./plugins/FeinwerkConsentControl/vue/src/SettingsTab.vue?vue&type=template&id=438c6f43
 
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-typescript/node_modules/cache-loader/dist/cjs.js??ref--15-0!./node_modules/babel-loader/lib!./node_modules/@vue/cli-plugin-typescript/node_modules/ts-loader??ref--15-2!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkConsentControl/vue/src/SettingsTab.vue?vue&type=script&lang=ts
 
@@ -6162,7 +6164,7 @@ function SettingsTabvue_type_template_id_47012b74_render(_ctx, _cache, $props, $
 
 
 
-SettingsTabvue_type_script_lang_ts.render = SettingsTabvue_type_template_id_47012b74_render
+SettingsTabvue_type_script_lang_ts.render = SettingsTabvue_type_template_id_438c6f43_render
 
 /* harmony default export */ var SettingsTab = (SettingsTabvue_type_script_lang_ts);
 // CONCATENATED MODULE: ./node_modules/@vue/cli-plugin-babel/node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/@vue/cli-plugin-babel/node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist/templateLoader.js??ref--6!./node_modules/@vue/cli-service/node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/@vue/cli-service/node_modules/vue-loader-v16/dist??ref--1-1!./plugins/FeinwerkConsentControl/vue/src/StatusBadge.vue?vue&type=template&id=78cf1280

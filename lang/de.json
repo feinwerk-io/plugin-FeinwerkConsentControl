@@ -85,6 +85,7 @@
         "Hint_exemptNotEnforced": "Die Ausnahme für Frankreich wirkt noch nicht: Matomo muss dafür die Vorgaben der CNIL für diese Website erzwingen.",
         "Hint_exemptWithoutMatomo": "Die Ausnahme für Frankreich wirkt nicht: Das Banner steuert Matomo nicht oder fragt nicht danach.",
         "Hint_googleAlwaysOn": "Google erhält „%1$s“ sofort als erteilt, denn „%2$s“ läuft immer und niemand wird gefragt. Wählen Sie etwas, dem Besucher zustimmen, oder „Immer abgelehnt“.",
+        "Hint_googleOff": "„%s“ ist im Banner, aber der Google Consent Mode ist aus. Google verlangt von Werbekunden, die Entscheidung von Besuchern aus dem Europäischen Wirtschaftsraum zu übermitteln. Schalten Sie ihn ein, außer Sie tun das auf einem anderen Weg.",
         "Hint_gpcDoneMissing": "Es fehlt der Text, der bestätigt, dass das Browsersignal Global Privacy Control beachtet wurde (%s). Kalifornien verlangt so eine Anzeige.",
         "Hint_gpcIgnored": "Das Browsersignal Global Privacy Control zählt in diesem Banner nicht. Einige US-Bundesstaaten verlangen, dass es als Ablehnung gilt. Haben Sie Besucher von dort, stellen Sie das unter „Rechtsräume“ ein.",
         "Hint_imprintMissing": "Der Link zum Impressum fehlt (%s). In Deutschland zum Beispiel muss es von jeder Seite erreichbar sein, auch bei offenem Banner.",

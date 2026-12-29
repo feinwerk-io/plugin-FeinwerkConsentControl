@@ -41,6 +41,15 @@ final class Templates
         return $categories[explode(':', $template)[0]] ?? '';
     }
 
+    /** Whether the template itself names no cookies, because nothing of this service stays with the website. */
+    public static function storesNothing(string $template): bool
+    {
+        static $empty = null;
+        $empty ??= array_column(array_filter(self::services(), static fn(array $s): bool => $s['storage'] === []), 'id');
+
+        return in_array(explode(':', $template)[0], $empty, true);
+    }
+
     /**
      * A service as it goes into a configuration.
      *

@@ -19,13 +19,15 @@ final class Compiler
 {
     /** The format of the result. The banner script starts nothing when it does not know the format. */
     public const FORMAT = 1;
+    /** as many names as Conversions API takes from one page */
+    private const CONVERSIONS = 20;
 
     private const AND = ['de' => 'und', 'en' => 'and', 'fr' => 'et', 'es' => 'y', 'it' => 'e'];
 
     /**
      * @param array $config from ConfigValidator::normalize()
-     * @param array{id: string, version: int, askRevision: int, idSite: int, endpoint: string, codeUrl: string, hybrid: bool, visits?: bool} $meta hybrid: Matomo wants to hear who has
-     *        agreed, because it measures them without the limits of the CNIL; visits: another plugin wants the choice at each visit
+     * @param array{id: string, version: int, askRevision: int, idSite: int, endpoint: string, codeUrl: string, hybrid: bool, visits?: bool, conversions?: array<string, string>|null} $meta hybrid: Matomo wants to hear who has
+     *        agreed, because it measures them without the limits of the CNIL; visits: another plugin wants the choice at each visit; conversions: names in Feinwerk Conversions API by service, null when nobody wants them
      * @param bool $codeAllowed false: own code and script addresses are left out, and the services that have some stay off
      */
     public static function compile(array $config, array $meta, bool $codeAllowed): array
@@ -74,13 +76,43 @@ final class Compiler
             'design' => $config['design'],
             'defaultLanguage' => $config['defaultLanguage'],
             'texts' => self::texts($config),
-        ] + (self::tellsVisits($config, $meta['visits'] ?? false) ? ['visits' => true] : []);
+        ] + (self::tellsVisits($config, $meta['visits'] ?? false) ? ['visits' => true] : []) + array_filter(['conversions' => self::conversions($config, $meta['conversions'] ?? null)]);
     }
 
     /** Only a banner that controls Matomo knows whether Matomo may measure, and so may hear of the choice. */
     public static function tellsVisits(array $config, bool $isWanted): bool
     {
         return $isWanted && $config['matomo']['mode'] !== 'off';
+    }
+
+    /**
+     * Only what visitors decide about. Several services with one name have to be allowed together.
+     *
+     * For Google, what the banner says here wins over Google Consent Mode in Conversions API. So where the banner tells Consent Mode, "google" also needs what the signals for advertising need. Then
+     * it is said without a service of Google as well: Conversions API could miss a withdrawal otherwise.
+     *
+     * @param array<string, string>|null $names by service; the first ones count when there are too many. null: nobody wants to hear them
+     * @return array<string, string[]> the services and categories that have to be allowed, by name. An empty one: never, Consent Mode always says no
+     */
+    public static function conversions(array $config, ?array $names): array
+    {
+        if ($names === null) {
+            return [];
+        }
+        $signals = $config['google']['enabled'] ? [$config['google']['map']['ad_storage'] ?? '', $config['google']['map']['ad_user_data'] ?? ''] : [];
+        $needed = $signals === [] ? [] : ['google' => []];
+        $optional = array_column(self::optionalServices($config), 'id');
+        foreach ($names as $id => $name) {
+            if (in_array((string) $id, $optional, true) && is_string($name) && preg_match('/^[a-z][a-z0-9_]{0,31}$/D', $name) === 1) {
+                $needed[$name][] = (string) $id;
+            }
+        }
+
+        if ($signals !== []) {
+            $needed['google'] = array_values(array_unique([...$needed['google'], ...$signals]));
+        }
+
+        return array_slice($needed, 0, self::CONVERSIONS);
     }
 
     /**

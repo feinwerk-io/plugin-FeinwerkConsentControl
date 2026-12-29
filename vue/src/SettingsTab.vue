@@ -44,6 +44,8 @@
       <h3>{{ tr('UiGoogle') }}</h3>
       <CheckBox
         v-model="draft.google.enabled"
+        class="fwcc-place"
+        data-path="google.enabled"
         :label="tr('UiGoogleEnabled')"
         :help="tr('UiGoogleEnabledHelp')"
       />

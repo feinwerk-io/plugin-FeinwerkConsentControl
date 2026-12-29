@@ -24,6 +24,8 @@ export function createEngine(config, deps) {
   const announced = new Set(); // targets reported as granted: their scripts and callbacks have run
   const runs = new Map(); // service => number of its current start; a withdrawal makes older starts stop
   const pending = new Set();
+  const asking = new Set(); // allowed on this page, but a callback of the website has not answered yet
+  const refused = new Set(); // allowed, but a callback said no, or its code did not load
   const tasks = new Map(); // service => its latest start
   const loaded = new Map(); // address => its loading; a script runs once per page
   const hooks = [];
@@ -39,6 +41,18 @@ export function createEngine(config, deps) {
       return active.has(target);
     }
     return used.has(target) && members(target).every((id) => active.has(id));
+  }
+
+  // Whether the visitor allows a service and nothing on this page speaks against it. It does not matter whether its scripts have loaded. undefined: a callback is still being asked.
+  function answer(id) {
+    if (order.indexOf(id) < 0 || !isAllowed(id) || refused.has(id)) {
+      return false;
+    }
+    const needed = byId.get(id).dependsOn.map(answer);
+    if (needed.indexOf(false) >= 0) {
+      return false;
+    }
+    return asking.has(id) || needed.indexOf(undefined) >= 0 ? undefined : true;
   }
 
   function safely(fn, ...args) {
@@ -123,6 +137,7 @@ export function createEngine(config, deps) {
       return;
     }
     active.add(id);
+    asking.delete(id);
     tellSignals();
     let complete = true;
     for (const url of service.scripts) {
@@ -208,12 +223,19 @@ export function createEngine(config, deps) {
         }
       }
     } finally {
-      list.forEach((id) => {
+      const missing = list.filter((id) => {
         known.get(id)();
-        if (runs.get(id) === run.get(id)) {
-          pending.delete(id);
+        if (runs.get(id) !== run.get(id)) {
+          return false;
         }
+        pending.delete(id);
+        asking.delete(id);
+        return !active.has(id);
       });
+      if (missing.length) {
+        missing.forEach((id) => refused.add(id));
+        tellSignals();
+      }
     }
   }
 
@@ -271,6 +293,14 @@ export function createEngine(config, deps) {
       settled.delete(id);
       runs.set(id, (runs.get(id) || 0) + 1);
     });
+    optional.filter((id) => !active.has(id) && !pending.has(id)).forEach((id) => {
+      refused.delete(id);
+      if (isAllowed(id)) {
+        asking.add(id);
+      } else {
+        asking.delete(id);
+      }
+    });
     tellSignals(); // also when nothing stops: a new choice is newer than an opt-out in Matomo
     // Frames go at once too, those loaded a single time included. Only "always load" at one frame leaves the others alone.
     stopped.concat(trigger === 'placeholder' ? [] : optional.filter((id) => !isAllowed(id) && stopped.indexOf(id) < 0)).forEach((id) => safely(deps.withhold, id));
@@ -302,6 +332,7 @@ export function createEngine(config, deps) {
     getChoice: () => ({ status, granted: decision.slice(), time: choice ? choice.time : 0, id: choice ? choice.id : '' }),
     optional: () => optional.slice(),
     isAllowed: (id) => byId.has(id) && isAllowed(id),
+    answer,
 
     async start() {
       choice = readChoice();

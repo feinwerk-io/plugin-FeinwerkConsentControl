@@ -8,14 +8,15 @@ const HIDDEN = 'data-fw-hidden'; // on a frame that waits: how it looked before
 const BOX = '[data-fw-consent-placeholder]';
 const RETURNS = 5; // how often a placeholder comes back that the page has removed
 
-export function createBlocker({ win, nonce, members, isGranted, placeholder, always, timeout, warn }) {
+export function createBlocker({ win, nonce, members, isGranted, isOptional, placeholder, always, timeout, warn }) {
   const doc = win.document;
   const ready = new Set(); // services that may use the page now
   const done = new Set(); // elements that run
   const boxes = new Map(); // frame => its placeholder
   const returned = new WeakMap(); // frame => how often its placeholder has come back
   const copies = new Map(); // script of React => the copy of it that runs
-  const unknown = new Set(); // targets already warned about
+  const told = new Set(); // warnings are given once
+  const early = new Set(); // services that were allowed on this page before, or loaded once
   const queues = new Map(); // target => the end of its queue of scripts
   let observer = null;
 
@@ -119,7 +120,10 @@ export function createBlocker({ win, nonce, members, isGranted, placeholder, alw
     }
     const target = targetOf(el);
     const box = placeholder(el, {
-      once: () => show(el),
+      once() {
+        members(target).forEach((id) => early.add(id));
+        show(el);
+      },
       always: () => always(target),
     });
     if (box) {
@@ -203,15 +207,28 @@ export function createBlocker({ win, nonce, members, isGranted, placeholder, alw
   const elements = (root) => (root !== doc && own.matches.call(root, SELECTOR) ? [root] : [])
     .concat([...(root === doc ? page : own).querySelectorAll.call(root, SELECTOR)]);
 
+  function tell(message) {
+    if (!told.has(message)) {
+      told.add(message);
+      warn(message);
+    }
+  }
+
   function prepare(list) {
     list.forEach((el) => {
-      if (!members(targetOf(el)).length) {
-        if (unknown.has(targetOf(el))) {
-          return;
+      const target = targetOf(el);
+      const needed = members(target);
+      if (!needed.length) {
+        tell('unknown service or category "' + target + '": the element stays blocked');
+      } else if (isScript(el)) {
+        if (el.type !== 'text/plain' && needed.some(isOptional)) {
+          tell('a script for "' + target + '" does not wait for the consent: it needs type="text/plain"');
         }
-        unknown.add(targetOf(el));
-        warn('unknown service or category "' + targetOf(el) + '": the element stays blocked');
       } else if (isFrame(el) && !done.has(el) && !mayRun(el)) {
+        // a page may copy a frame that was allowed, then the address is no mistake
+        if (attribute(el, 'src') && /^https?:/i.test(el.src) && needed.some(isOptional) && !needed.some((id) => early.has(id))) {
+          tell('a frame for "' + target + '" has loaded before the consent: its address belongs into data-fw-src instead of src');
+        }
         hide(el);
       }
     });
@@ -274,6 +291,7 @@ export function createBlocker({ win, nonce, members, isGranted, placeholder, alw
     // resolves when the scripts of this service have run
     release(id) {
       ready.add(id);
+      early.add(id);
       runAll();
       return Promise.all([...queues.keys()].filter((target) => members(target).indexOf(id) >= 0).map((target) => queues.get(target)));
     },
