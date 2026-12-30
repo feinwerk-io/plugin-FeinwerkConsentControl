@@ -4,10 +4,71 @@
   @link    https://matomo.org
   @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
 
-  What happens with a choice: how long it counts, what Google learns, what is recorded.
+  When the banner asks and what happens with a choice: how long it counts, what Google learns,
+  what is recorded.
 -->
 <template>
   <div class="fwcc-tab">
+    <section>
+      <h3>{{ tr('UiAskTitle') }}</h3>
+      <FormRow
+        :label="tr('UiOpens')"
+        :help="tr(`UiOpens_${opens}Help`)"
+        path="behaviour.opens"
+        wide
+      >
+        <template #default="{ id }">
+          <select
+            :id="id"
+            v-model="opens"
+            class="browser-default fwcc-input"
+          >
+            <option
+              v-for="when in ['visit', 'later', 'never']"
+              :key="when"
+              :value="when"
+            >{{ tr(`UiOpens_${when}`) }}</option>
+          </select>
+        </template>
+        <template #more>
+          <OpenTriggers
+            v-if="opens === 'later'"
+            :behaviour="draft.behaviour"
+          />
+        </template>
+      </FormRow>
+      <div
+        ref="stay"
+        class="fwcc-place"
+        role="status"
+        tabindex="-1"
+      >
+        <p
+          v-if="opens === 'never' && isWaiting"
+          class="fwcc-note is-warn"
+        >{{ tr('Hint_quietMatomo') }}
+          <span class="fwcc-note__ways">
+            <button
+              type="button"
+              class="btn btn-outline"
+              @click="stay"
+            >{{ tr('UiStay') }}</button>
+            <button
+              type="button"
+              class="fwcc-link"
+              @click="$emit('matomo')"
+            >{{ tr('UiStayOther') }}</button>
+          </span>
+        </p>
+        <StayNote
+          v-else-if="parted && isGone && config.matomo.mode === 'cookieless'"
+          :parted="parted"
+          :language="language"
+          :can-undo="canUndo"
+          @undo="undo"
+        >{{ tr('Hint_matomoAlways') }}</StayNote>
+      </div>
+    </section>
     <section>
       <h3>{{ tr('UiChoiceTitle') }}</h3>
       <div class="fwcc-grid">
@@ -222,21 +283,31 @@ import { defineComponent, PropType } from 'vue';
 import CheckBox from './CheckBox.vue';
 import CodeFields from './CodeFields.vue';
 import FormRow from './FormRow.vue';
-import { categoryName, GOOGLE_TYPES, serviceName } from './model';
+import {
+  askAgain, canAskAgain, categoryName, GOOGLE_TYPES, isStillGone, serviceName, stopAsking,
+  waitsForConsent,
+} from './model';
+import OpenTriggers from './OpenTriggers.vue';
+import { chooseOpening } from './opening';
+import StayNote from './StayNote.vue';
 import { tr, valueOf } from './text';
-import { Config } from './types';
+import { Config, Parted } from './types';
 
 export default defineComponent({
-  components: { CheckBox, CodeFields, FormRow },
+  components: {
+    CheckBox, CodeFields, FormRow, OpenTriggers, StayNote,
+  },
   props: {
     config: { type: Object as PropType<Config>, required: true },
     language: { type: String, required: true },
     mayEditCode: { type: Boolean, required: true },
     mayRemoveCode: { type: Boolean, required: true },
     codeDelivered: { type: Boolean, required: true },
+    /** what left the banner with the choice "always without cookies" */
+    parted: { type: Object as PropType<Parted | null>, default: null },
   },
-  /** regions: the way to the tab that holds the rest */
-  emits: ['regions'],
+  /** the ways to the tab that holds the rest, and to the field for Matomo in it */
+  emits: ['regions', 'matomo', 'parted'],
   data() {
     const days: ('acceptDays' | 'rejectDays')[] = ['acceptDays', 'rejectDays'];
     return { days, googleTypes: GOOGLE_TYPES };
@@ -245,6 +316,23 @@ export default defineComponent({
     /** the editor's draft: the tabs change it in place, the editor watches it */
     draft(): Config {
       return this.config;
+    },
+    opens: {
+      get(): string {
+        return this.config.behaviour.opens;
+      },
+      set(opens: string) {
+        this.draft.behaviour = chooseOpening(this.draft.behaviour, opens);
+      },
+    },
+    canUndo(): boolean {
+      return !!this.parted && canAskAgain(this.config, this.parted);
+    },
+    isGone(): boolean {
+      return !!this.parted && !this.config.matomo.service && isStillGone(this.config, this.parted);
+    },
+    isWaiting(): boolean {
+      return waitsForConsent(this.config);
     },
     /** which signals follow the same decision; those that are always denied come last */
     googleGroups(): { target: string; name: string; types: string[] }[] {
@@ -267,6 +355,24 @@ export default defineComponent({
     valueOf,
     categoryName,
     serviceName,
+    stay() {
+      const parted = stopAsking(this.draft);
+      if (parted) {
+        this.$emit('parted', parted);
+      }
+      this.focusStay();
+    },
+    undo() {
+      if (this.parted) {
+        askAgain(this.draft, this.parted);
+      }
+      this.$emit('parted', null);
+      this.focusStay();
+    },
+    /** The button is gone with what it changed. */
+    focusStay() {
+      this.$nextTick(() => (this.$refs.stay as HTMLElement).focus());
+    },
   },
 });
 </script>

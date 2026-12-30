@@ -9,6 +9,7 @@ import { watchPages } from './pages.js';
 import { createRegion } from './region.js';
 import { createVisits } from './visits.js';
 import { createConversions } from './conversions.js';
+import { createOpening } from './opening.js';
 
 const SCRIPT_TIMEOUT = 10000;
 const VISIT = 30 * 60000; // a visit ends for Matomo after half an hour without a request
@@ -70,7 +71,7 @@ export function start(config) {
   };
   let banner = null;
   let decidedAt = 0; // on this page
-  let opening = 0;
+  let starting = 0;
 
   function report(choice, trigger, isWithdrawal) {
     decidedAt = Date.now();
@@ -234,6 +235,7 @@ export function start(config) {
       }
     }
     const done = engine.decide(ids, trigger);
+    endWaiting(); // should the choice disappear, the banner asks at once
     askRegion(); // a withdrawal in France leads back to the exemption
     return done;
   };
@@ -247,8 +249,20 @@ export function start(config) {
     return done;
   };
 
+  // Whether the banner asks by itself now. A quiet one never does: visitors decide where something is blocked, or in the settings. One that waits for something lets them look around first.
+  let isDue = true; // false while it waits
+  let isPresented = false;
+  const asks = () => engine.status() === 'ask' && !config.quiet && isDue;
+  let opening = null;
+  const endWaiting = () => {
+    isDue = true;
+    if (opening) {
+      opening.stop();
+    }
+  };
+
   banner = createBanner({ config, win, nonce, engine, act: {
-    decide: settle, allowed, exempt: () => isExempt() && { service: matomo.service, isOn: !signals.hasObjected() }, opened: () => askRegion(true),
+    decide: settle, allowed, exempt: () => isExempt() && { service: matomo.service, isOn: !signals.hasObjected() }, opened: () => askRegion(true), asks, drawn, rewritten: () => opening && opening.listen(),
   } });
   const blocker = createBlocker({
     win,
@@ -276,10 +290,16 @@ export function start(config) {
   });
 
   const api = {
-    show: () => banner.open('first'),
+    show() {
+      endWaiting();
+      banner.open('first');
+    },
     showSettings: () => banner.open('settings'),
     hide() {
-      clearTimeout(opening);
+      clearTimeout(starting);
+      if (opening) {
+        opening.stop();
+      }
       banner.close();
     },
     isGranted: engine.isGranted,
@@ -341,9 +361,10 @@ export function start(config) {
       }
     });
   }
-  // the banner, or the button that opens it again
+  // The banner, or the button that opens it again.
   function present() {
-    if (engine.status() === 'ask') {
+    isPresented = true;
+    if (asks()) {
       banner.open('first');
     } else if (!banner.isOpen()) {
       banner.showOpener();
@@ -352,6 +373,15 @@ export function start(config) {
 
   const started = engine.start().catch((e) => warn('starting failed', e));
   const asking = askRegion();
+  if (config.later && !config.quiet && !preview && engine.status() === 'ask') {
+    isDue = false;
+    opening = createOpening(config.later, win, () => {
+      isDue = true;
+      if (isPresented && asks() && !banner.isOpen()) {
+        present();
+      }
+    });
+  }
   tellOthers(); // not every banner gives signals at the start, and Matomo may have been faster
   if (matomo && !engine.isAllowed(matomo.service) && !asking) {
     signals.started(); // no consent from an earlier page, so nothing of it comes back
@@ -361,10 +391,10 @@ export function start(config) {
   const ready = () => tell('ready', api.getChoice());
   if (preview) {
     ready();
-    if (preview !== 'settings' && engine.status() === 'gpc') {
-      banner.showOpener(); // nobody is asked there
+    if (preview === 'settings') {
+      banner.open('settings');
     } else {
-      banner.open(preview === 'settings' ? 'settings' : 'first');
+      present();
     }
   } else if (asking && engine.status() === 'ask') {
     // What the banner says depends on the answer, and whether there is one at all. Meanwhile nothing runs that needs a consent.
@@ -377,7 +407,7 @@ export function start(config) {
   } else {
     ready();
     // in a step of its own: the page can react between the start of this script and the work of showing the banner
-    opening = setTimeout(() => banner.isOpen() || present());
+    starting = setTimeout(() => banner.isOpen() || present());
   }
 
   // another tab may have decided meanwhile, or the browser brings back an old state of this page
@@ -386,6 +416,7 @@ export function start(config) {
     engine.sync();
     const asks = askRegion();
     if (before === 'ask' && engine.status() === 'known') {
+      endWaiting();
       banner.close();
     } else if (before === 'known' && engine.status() === 'ask' && !banner.isOpen()) {
       // the choice is gone, for example with the cookies of the browser

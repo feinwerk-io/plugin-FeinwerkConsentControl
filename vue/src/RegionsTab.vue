@@ -37,32 +37,43 @@
     </div>
     <section class="fwcc-region">
       <h3>{{ tr('UiRegionBase') }}</h3>
-      <p>{{ tr('UiRegionBaseText') }}</p>
+      <p>{{ tr(`UiRegionBase${config.behaviour.opens === 'never' ? 'Quiet' : 'Text'}`) }}</p>
       <FormRow
         v-slot="{ id }"
         :label="tr('UiMatomoMode')"
-        :help="tr(`UiMatomoMode_${config.matomo.mode}Help`)"
+        :help="tr(`UiMatomoMode_${measuring}Help`)"
         path="matomo.mode"
         wide
       >
         <select
           :id="id"
-          v-model="draft.matomo.mode"
+          v-model="measuring"
           class="browser-default fwcc-input"
-          @change="fitMatomo"
         >
           <option
-            v-for="mode in ['consent', 'cookieless', 'off']"
+            v-for="mode in ['consent', 'cookieless', 'stay', 'off']"
             :key="mode"
             :value="mode"
-            :disabled="mode !== 'off' && !config.services.length"
+            :disabled="['consent', 'cookieless'].includes(mode) && !hasServices"
           >{{ tr(`UiMatomoMode_${mode}`) }}</option>
         </select>
       </FormRow>
+      <div
+        role="status"
+      >
+        <StayNote
+          v-if="parted && isGone && measuring === 'stay'"
+          :parted="parted"
+          :language="language"
+          :can-undo="canUndo"
+          @undo="undo"
+        />
+      </div>
       <FormRow
-        v-if="config.matomo.mode !== 'off' && !isObvious"
+        v-if="['consent', 'cookieless'].includes(measuring) && !isObvious"
         v-slot="{ id }"
         :label="tr('UiMatomoService')"
+        :help="lacksService ? tr('UiMatomoServiceNone') : ''"
         path="matomo.service"
         wide
       >
@@ -146,11 +157,14 @@ import CheckBox from './CheckBox.vue';
 import FormRow from './FormRow.vue';
 import PageLink from './PageLink.vue';
 import RegionCard from './RegionCard.vue';
+import StayNote from './StayNote.vue';
 import { api } from './api';
-import { fitMatomo, isMatomo, serviceName } from './model';
+import {
+  askAgain, canAskAgain, fitMatomo, isMatomo, isStillGone, serviceName, stopAsking,
+} from './model';
 import { besideRetry, errorText, tr } from './text';
 import {
-  Config, MatomoPage, Need, Region, Regions,
+  Config, MatomoPage, Need, Parted, Region, Regions,
 } from './types';
 
 const USA = 'us-gpc';
@@ -158,7 +172,7 @@ const FRANCE = 'fr-cnil';
 
 export default defineComponent({
   components: {
-    CheckBox, FormRow, PageLink, RegionCard,
+    CheckBox, FormRow, PageLink, RegionCard, StayNote,
   },
   props: {
     config: { type: Object as PropType<Config>, required: true },
@@ -166,11 +180,18 @@ export default defineComponent({
     uiLanguage: { type: String, required: true },
     idSite: { type: Number, required: true },
     pages: { type: Object as PropType<Record<string, MatomoPage>>, required: true },
+    /** what left the banner with the choice "always without cookies" */
+    parted: { type: Object as PropType<Parted | null>, default: null },
   },
   /** fill: the exception needs these texts, where the banner has none yet */
-  emits: ['fill'],
+  emits: ['fill', 'parted'],
   data() {
-    return { known: null as Regions | null, error: '' };
+    return {
+      known: null as Regions | null,
+      error: '',
+      /** cookies after the consent were chosen here; the service that asks may still be missing */
+      isOpen: false,
+    };
   },
   computed: {
     /** the editor's draft: the tabs change it in place, the editor watches it */
@@ -199,6 +220,40 @@ export default defineComponent({
     isExempt(): boolean {
       return this.config.regions.indexOf(FRANCE) >= 0;
     },
+    /** "stay": without cookies for good. Then no service stands for Matomo, and nobody is asked. */
+    measuring: {
+      get(): string {
+        const { mode, service } = this.config.matomo;
+        return mode === 'cookieless' && !service && !this.isOpen ? 'stay' : mode;
+      },
+      set(mode: string) {
+        if (mode === 'stay') {
+          const parted = stopAsking(this.draft);
+          if (parted) {
+            this.$emit('parted', parted);
+          }
+        } else {
+          if (!this.config.matomo.service) {
+            this.putBack();
+          }
+          this.draft.matomo.mode = mode;
+          fitMatomo(this.draft);
+        }
+        this.isOpen = mode === 'cookieless';
+      },
+    },
+    canUndo(): boolean {
+      return !!this.parted && canAskAgain(this.config, this.parted);
+    },
+    isGone(): boolean {
+      return !!this.parted && isStillGone(this.config, this.parted);
+    },
+    hasServices(): boolean {
+      return this.config.services.length > 0 || this.canUndo;
+    },
+    lacksService(): boolean {
+      return this.measuring === 'cookieless' && !this.config.matomo.service;
+    },
     /** only one service can stand for Matomo, and it does: nothing to choose */
     isObvious(): boolean {
       const fitting = this.config.services.filter(isMatomo);
@@ -219,8 +274,19 @@ export default defineComponent({
         this.error = tr('UiRegionsFailed', besideRetry(errorText(e)));
       }
     },
-    fitMatomo() {
-      fitMatomo(this.draft);
+    putBack() {
+      if (this.parted && this.canUndo) {
+        askAgain(this.draft, this.parted);
+        this.$emit('parted', null);
+      }
+    },
+    undo() {
+      this.putBack();
+      // the button is gone: on to the choice it took back
+      const row = this.$el.querySelector('[data-path="matomo.mode"] select') as HTMLElement | null;
+      if (row) {
+        row.focus();
+      }
     },
     set(id: string, isOn: boolean) {
       const others = this.config.regions.filter((other) => other !== id);
@@ -258,6 +324,9 @@ export default defineComponent({
       const ready: string[] = [];
       if (matomo.place) {
         ready.push('UiNeed_place');
+      }
+      if (this.measuring === 'stay') {
+        return [{ state: 'note', texts: ['UiNeed_stays'], blocks: true }];
       }
       if (mode === 'off' || !service) {
         needs.push({ state: 'missing', texts: ['UiNeed_noMatomo'] });

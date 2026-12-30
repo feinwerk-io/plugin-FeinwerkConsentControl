@@ -150,7 +150,12 @@ export default defineComponent({
       if (this.view !== 'first') {
         return '';
       }
-      return { [SIGNAL]: 'UiPreviewNoBanner', 'fr-cnil': 'UiPreviewExempt' }[this.place] || '';
+      if (this.place !== SIGNAL && (this.config || {}).quiet) {
+        return 'UiPreviewQuiet';
+      }
+      const isLater = !!(this.config || {}).later;
+      return { [SIGNAL]: 'UiPreviewNoBanner', 'fr-cnil': 'UiPreviewExempt' }[this.place]
+        || (isLater ? 'UiPreviewLater' : '');
     },
     place(): string {
       return this.places.some((p) => p.value === this.chosenPlace) ? this.chosenPlace : '';

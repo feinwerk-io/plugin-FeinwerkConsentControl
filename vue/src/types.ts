@@ -67,6 +67,12 @@ export interface Config {
     rejectDays: number;
     gpc: string;
     callbackTimeout: number;
+    /** visit | later | never */
+    opens: string;
+    /** what "later" waits for, whichever comes first; 0 and false: not for this */
+    openSeconds: number;
+    openScroll: number;
+    openInteraction: boolean;
   };
   design: Design;
   google: {
@@ -129,6 +135,8 @@ export interface BannerSummary {
   codeVersion: number;
   /** the live version records decisions */
   recordsDecisions: boolean;
+  /** the live version never opens by itself */
+  quiet: boolean;
   /** day of the newest decision, empty: none has arrived yet */
   lastDecisionDate: string;
   /** day of the newest decision from a page whose code is not the current one, empty: none */
@@ -262,6 +270,21 @@ export interface Need {
   texts: string[];
   /** where a superuser changes it */
   page?: MatomoPage;
+  /** a note that also says: the exception has no effect */
+  blocks?: boolean;
+}
+
+/** What left the banner because nobody is asked about Matomo any more, and what referred to it. */
+export interface Parted {
+  matomo: Config['matomo'];
+  service: Service;
+  at: number;
+  dependents: { id: string; before: string[] }[];
+  /** a copy: it may also go later, when what is left in it goes */
+  category: Category;
+  categoryAt: number;
+  isCategoryGone: boolean;
+  signals: Record<string, string>;
 }
 
 /** what the preview shows: the exception of a visitor and the view of the banner */

@@ -125,7 +125,7 @@ final class ConfigValidator
 
     private function behaviour($raw): array
     {
-        $in = $this->object('behaviour', $raw, ['storage', 'cookieDomain', 'acceptDays', 'rejectDays', 'gpc', 'callbackTimeout']);
+        $in = $this->object('behaviour', $raw, ['storage', 'cookieDomain', 'acceptDays', 'rejectDays', 'gpc', 'callbackTimeout', 'opens', 'openSeconds', 'openScroll', 'openInteraction']);
 
         return [
             'storage' => $this->oneOf('behaviour.storage', $in['storage'] ?? 'cookie', ['cookie', 'local'], 'cookie'),
@@ -134,6 +134,11 @@ final class ConfigValidator
             'rejectDays' => $this->number('behaviour.rejectDays', $in['rejectDays'] ?? 184, 1, self::MAX_DAYS),
             'gpc' => $this->oneOf('behaviour.gpc', $in['gpc'] ?? 'reject', ['reject', 'ask'], 'reject'),
             'callbackTimeout' => $this->number('behaviour.callbackTimeout', $in['callbackTimeout'] ?? 3000, 500, 10000),
+            'opens' => $this->oneOf('behaviour.opens', $in['opens'] ?? 'visit', ['visit', 'later', 'never'], 'visit'),
+            // what "later" waits for, whatever comes first; 0 and false: not for this
+            'openSeconds' => $this->numberOrOff('behaviour.openSeconds', $in['openSeconds'] ?? 0, 600),
+            'openScroll' => $this->numberOrOff('behaviour.openScroll', $in['openScroll'] ?? 0, 100),
+            'openInteraction' => $this->flag('behaviour.openInteraction', $in['openInteraction'] ?? false),
         ];
     }
 
@@ -459,6 +464,12 @@ final class ConfigValidator
         }
 
         return $value;
+    }
+
+    /** 0 switches it off. */
+    private function numberOrOff(string $path, $value, int $max): int
+    {
+        return $value === 0 ? 0 : $this->number($path, $value, 1, $max);
     }
 
     private function flag(string $path, $value): bool

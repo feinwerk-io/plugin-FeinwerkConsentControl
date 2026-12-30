@@ -26,6 +26,10 @@ __Does Matomo measure before the consent?__
 
 You decide for each banner. "Matomo measures without cookies" counts every visit, but uses cookies and details of the browser only after the consent. "Matomo does not measure" waits with every measurement. Or the banner leaves Matomo alone. For measuring without consent you need a legal basis of your own.
 
+__Can I do without the banner on the first visit?__
+
+Yes, if nothing on your website needs a consent except embedded content such as videos and maps. Let Matomo measure without cookies for good and choose "not by itself, only show placeholders" under "The banner opens". Visitors then decide at the video or the map itself: load once or always load. Whether you may measure without a consent depends on the law that applies to you.
+
 __Which data does the record keep?__
 
 Time, version and language of the banner, the kind of decision, the chosen services and where the visitor decided, for example in the banner or in the settings, if you like with a random ID that the visitor can name. With the ID the record has the exact time, which Google asks advertisers for. Without it the time is stored without minutes. No IP address, no browser, no page. Refusals are only counted.

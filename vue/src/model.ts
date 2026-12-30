@@ -6,7 +6,7 @@
  */
 
 import {
-  BannerSummary, Category, Config, Service, StorageEntry, TextTemplate,
+  BannerSummary, Category, Config, Parted, Service, StorageEntry, TextTemplate,
 } from './types';
 
 export const HOOKS = ['active', 'beforeGrant', 'afterGrant', 'beforeRevoke', 'afterRevoke'];
@@ -31,7 +31,8 @@ export function freeName(name: string, taken: string[]): string {
 
 /** live, but the website has never reported a decision: the code is probably missing */
 export function isSilent(banner: BannerSummary): boolean {
-  return banner.liveVersion > 0 && banner.recordsDecisions && !banner.lastDecisionDate;
+  const { liveVersion, recordsDecisions, quiet } = banner;
+  return liveVersion > 0 && recordsDecisions && !quiet && !banner.lastDecisionDate;
 }
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -192,10 +193,17 @@ export function isMatomo(service: Service): boolean {
   return service.id === 'matomo' || service.template.split(':')[0] === 'matomo';
 }
 
-/** Adds a service; Matomo's own takes the place of the one that is missing. */
+/** Whether Matomo waits for a consent of the visitors; not when its service is always on. */
+export function waitsForConsent({ matomo, services, categories }: Config): boolean {
+  const service = services.find((s) => s.id === matomo.service);
+  const category = service && categories.find((c) => c.id === service.category);
+  return matomo.mode === 'consent' && !(category && category.required);
+}
+
+/** Adds a service; where Matomo is locked and waits for one, its own is the one. */
 export function addService(config: Config, service: Service): void {
   config.services.push(service);
-  if (config.matomo.mode !== 'off' && !config.matomo.service && isMatomo(service)) {
+  if (config.matomo.mode === 'consent' && !config.matomo.service && isMatomo(service)) {
     config.matomo.service = service.id;
   }
 }
@@ -289,6 +297,94 @@ export function removeCategory(config: Config, id: string): boolean {
   config.categories = config.categories.filter((c) => c.id !== id);
   moveReferences(config, id, '');
   return true;
+}
+
+/**
+ * Matomo measures without cookies for good: nobody is asked about it any more, so its service
+ * leaves the banner, and its category when nothing else is in it. Gives what left, or null.
+ */
+export function stopAsking(config: Config): Parted | null {
+  const { matomo, services } = config;
+  const chosen = services.findIndex((s) => s.id === matomo.service);
+  const at = chosen < 0 ? services.findIndex(isMatomo) : chosen;
+  const service = services[at];
+  const categoryAt = service ? config.categories.findIndex((c) => c.id === service.category) : -1;
+  const category = config.categories[categoryAt];
+  config.matomo = { mode: 'cookieless', service: '' };
+  if (!category || category.required) {
+    return null;
+  }
+  const signals = { ...config.google.map };
+  const dependents = services.filter((s) => s.dependsOn.indexOf(service.id) >= 0)
+    .map((s) => ({ id: s.id, before: s.dependsOn }));
+  removeService(config, at);
+  const isCategoryGone = removeCategory(config, category.id);
+  return {
+    matomo, service, at, dependents, category: clone(category), categoryAt, isCategoryGone, signals,
+  };
+}
+
+/** Whether its service is still away; somebody may have added it again by hand. */
+export function isStillGone(config: Config, { service }: Parted): boolean {
+  return !config.services.some((s) => s.id === service.id);
+}
+
+/** Not into a category that is always on by now: Matomo would no longer wait for anybody there. */
+export function canAskAgain(config: Config, { service }: Parted): boolean {
+  const { category } = config.services.find((s) => s.id === service.id) || service;
+  return !config.categories.some((c) => c.id === category && c.required);
+}
+
+/** What comes back speaks the languages of today; a new one is open, and the hints say so. */
+function inLanguages<T extends Service | Category>(entry: T, languages: string[]): T {
+  const known = Object.keys(entry.texts);
+  if (known.length === languages.length && languages.every((l) => known.indexOf(l) >= 0)) {
+    return entry;
+  }
+  const texts: Record<string, Record<string, string>> = {};
+  languages.forEach((l) => {
+    const empty: Record<string, string> = {};
+    Object.keys(entry.texts[known[0]]).forEach((name) => { empty[name] = ''; });
+    texts[l] = entry.texts[l] || empty;
+  });
+  return { ...entry, texts };
+}
+
+/** Puts back what left with stopAsking(); what was changed since then stays. */
+export function askAgain(config: Config, parted: Parted): void {
+  if (!canAskAgain(config, parted)) {
+    return;
+  }
+  const { service, category, signals } = parted;
+  const languages = languagesOf(config);
+  const has = (id: string) => config.services.some((s) => s.id === id);
+  const isBack = !has(service.id) && !config.categories.some((c) => c.id === category.id);
+  if (isBack) {
+    config.categories.splice(parted.categoryAt, 0, inLanguages(category, languages));
+  }
+  if (!has(service.id)) {
+    const dependsOn = service.dependsOn.filter(has);
+    config.services.splice(parted.at, 0, { ...inLanguages(service, languages), dependsOn });
+    parted.dependents.forEach(({ id, before }) => {
+      const other = config.services.find((s) => s.id === id);
+      if (other) {
+        const others = other.dependsOn.filter((d) => before.indexOf(d) < 0);
+        const kept = before.filter((d) => d === service.id || other.dependsOn.indexOf(d) >= 0);
+        other.dependsOn = kept.concat(others);
+      }
+    });
+  }
+  // in their old order, or the banner would count as changed
+  const old: Record<string, string> = {};
+  Object.keys(signals).forEach((type) => {
+    if (config.google.map[type] !== undefined) {
+      old[type] = config.google.map[type];
+    } else if (signals[type] === service.id || (isBack && signals[type] === category.id)) {
+      old[type] = signals[type];
+    }
+  });
+  config.google.map = { ...old, ...config.google.map };
+  config.matomo = { ...parted.matomo };
 }
 
 /**

@@ -13,6 +13,7 @@
         type="checkbox"
         :checked="modelValue"
         :disabled="disabled"
+        :aria-label="name || undefined"
         @change="$emit('update:modelValue', !modelValue)"
       />
       <span>{{ label }}</span>
@@ -32,6 +33,8 @@ export default defineComponent({
     modelValue: { type: Boolean, required: true },
     label: { type: String, required: true },
     help: { type: String, default: '' },
+    /** for screen readers, where the label alone is only a part of it */
+    name: { type: String, default: '' },
     disabled: { type: Boolean, default: false },
   },
   emits: ['update:modelValue'],

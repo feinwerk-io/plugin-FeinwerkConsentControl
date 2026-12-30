@@ -153,23 +153,67 @@ final class Review
         } elseif (($google = $this->ofGoogle($config)) !== []) {
             $this->add('googleOff', 'google.enabled', [implode(', ', $google)]);
         }
-        if ($config['matomo']['mode'] !== 'off' && $config['matomo']['service'] === '') {
+        if ($config['matomo']['mode'] === 'consent' && $config['matomo']['service'] === '') {
             $this->add('matomoNoService', 'matomo.service', [], self::STOP);
         }
-        if ($config['matomo']['mode'] === 'off') {
-            foreach (Compiler::optionalServices($config) as $service) {
-                if ($service['id'] === 'matomo' || strpos($service['template'], 'matomo:') === 0) {
-                    $this->add('matomoNotControlled', 'matomo.mode');
-                    break;
+        // without a service, "cookieless" means for good
+        if ($config['matomo']['mode'] !== 'consent' && $config['matomo']['service'] === '' && array_filter(Compiler::optionalServices($config), [Templates::class, 'isMatomo']) !== []) {
+            $this->add($config['matomo']['mode'] === 'off' ? 'matomoNotControlled' : 'matomoNothingToAllow', 'matomo.mode');
+        }
+        if ($config['matomo']['mode'] === 'cookieless' && $config['matomo']['service'] === '') {
+            $optional = array_column(Compiler::optionalServices($config), 'id');
+            foreach ($config['services'] as $i => $service) {
+                if (Templates::isMatomo($service) && $service['storage'] !== [] && !in_array($service['id'], $optional, true)) {
+                    $this->add('matomoListsCookies', "services.$i.storage", [$service['texts'][$config['defaultLanguage']]['name'] ?: $service['id']]);
                 }
             }
         }
+        if ($behaviour['opens'] === 'never') {
+            $this->quiet($config);
+        } elseif ($behaviour['opens'] === 'later') {
+            $this->later($config);
+        }
         if ($config['matomo']['mode'] === 'cookieless') {
-            $this->add('matomoCookieless', 'matomo.mode');
+            $this->add($config['matomo']['service'] === '' ? 'matomoAlways' : 'matomoCookieless', 'matomo.mode');
         }
         if ($config['proof']['mode'] !== 'anonymous') {
             $this->add($config['proof']['mode'] === 'id' ? 'proofId' : 'proofOff', 'proof.mode');
         }
+    }
+
+    /** What a placeholder cannot ask about hardly ever starts when the banner does not open by itself. */
+    private function quiet(array $config): void
+    {
+        $unasked = ['quietUnasked' => [], 'quietMaybe' => []];
+        foreach (Compiler::optionalServices($config) as $service) {
+            $hasPlaceholder = Templates::hasPlaceholder($service);
+            // Matomo has hints of its own
+            if ($hasPlaceholder !== true && $service['id'] !== $config['matomo']['service'] && !Templates::isMatomo($service)) {
+                $unasked[$hasPlaceholder === false ? 'quietUnasked' : 'quietMaybe'][] = $service['texts'][$config['defaultLanguage']]['name'] ?: $service['id'];
+            }
+        }
+        foreach (array_filter($unasked) as $code => $names) {
+            $this->add($code, 'behaviour.opens', [implode(', ', $names)]);
+        }
+        if (self::doesMatomoWait($config)) {
+            $this->add('quietMatomo', 'matomo.mode');
+        }
+    }
+
+    /** A banner that opens later needs something to wait for, and who leaves before is never asked. */
+    private function later(array $config): void
+    {
+        if (!$config['behaviour']['openSeconds'] && !$config['behaviour']['openScroll'] && !$config['behaviour']['openInteraction']) {
+            $this->add('openNoTrigger', 'behaviour.opens', [], self::STOP);
+        }
+        if (self::doesMatomoWait($config)) {
+            $this->add('laterMatomo', 'behaviour.opens');
+        }
+    }
+
+    private static function doesMatomoWait(array $config): bool
+    {
+        return $config['matomo']['mode'] === 'consent' && in_array($config['matomo']['service'], array_column(Compiler::optionalServices($config), 'id'), true);
     }
 
     /** An exception that does not work as the owner expects changes nothing: the rule for everybody stays. */
@@ -200,6 +244,8 @@ final class Review
             $this->add('exemptNotEnforced', 'regions.fr-cnil');
         } elseif ($matomo['hybrid'] && $config['matomo']['mode'] === 'consent') {
             $this->add('exemptHybrid', 'matomo.mode');
+        } elseif ($config['behaviour']['opens'] !== 'visit') {
+            $this->add($config['behaviour']['opens'] === 'never' ? 'quietExempt' : 'laterExempt', 'regions.fr-cnil');
         }
         foreach ($config['texts'] as $language => $texts) {
             foreach (['exemptTitle', 'exemptIntro', 'exemptNote'] as $name) {

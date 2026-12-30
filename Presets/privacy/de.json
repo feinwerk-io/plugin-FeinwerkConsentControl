@@ -1,6 +1,10 @@
 {
     "title": "Verwaltung Ihrer Einwilligungen",
     "what": "Mit einem Banner fragen wir Sie, welche Dienste wir auf dieser Website nutzen dürfen. Dafür setzen wir Feinwerk Consent Control ein, eine Erweiterung der Software Matomo. Sie läuft auf [unserem eigenen Server / dem Server unseres Dienstleisters, Name]. Der Hersteller der Erweiterung erhält dabei keine Daten von Ihnen.",
+    "quietPlace": "Videos, Karten und andere fremde Inhalte laden auf dieser Website erst, wenn Sie es erlauben. Wir fragen Sie dort, wo ein solcher Inhalt steht.",
+    "quietOthers": "Andere Cookies und Dienste, die Ihre Einwilligung brauchen, nutzen wir nur, wenn Sie sie in den Einstellungen unseres Einwilligungsbanners erlauben.",
+    "quietOnly": "Cookies und Dienste, die Ihre Einwilligung brauchen, nutzen wir auf dieser Website nur, wenn Sie sie in den Einstellungen unseres Einwilligungsbanners erlauben.",
+    "quietUse": "Dafür setzen wir das Einwilligungsbanner Feinwerk Consent Control ein, eine Erweiterung der Software Matomo. Sie läuft auf [unserem eigenen Server / dem Server unseres Dienstleisters, Name]. Der Hersteller der Erweiterung erhält dabei keine Daten von Ihnen.",
     "cookie": "Ihre Wahl speichern wir in Ihrem Browser im Cookie „{name}“, damit wir Sie nicht auf jeder Seite erneut fragen.",
     "local": "Ihre Wahl speichern wir in Ihrem Browser im Local Storage unter dem Namen „{name}“, damit wir Sie nicht auf jeder Seite erneut fragen.",
     "content": "Gespeichert werden der Zeitpunkt, der Stand des Banners und die Dienste, denen Sie zugestimmt haben, aber keine Kennung.",
@@ -8,6 +12,7 @@
     "valid": "Ihre Wahl gilt {accept}.",
     "validTwo": "Ihre Wahl gilt {accept}, wenn Sie alles ablehnen {reject}.",
     "localStays": "Danach fragen wir Sie erneut. Der alte Eintrag bleibt in Ihrem Browser, bis Ihre neue Wahl ihn ersetzt oder Sie ihn löschen.",
+    "localEnds": "Danach gilt sie nicht mehr. Der alte Eintrag bleibt in Ihrem Browser, bis Ihre neue Wahl ihn ersetzt oder Sie ihn löschen.",
     "removed": "Widerrufen Sie Ihre Einwilligung für Matomo, setzt das Banner außerdem das Cookie „mtm_consent_removed“, damit Matomo sofort aufhört. Es gilt {reject}.",
     "notFrance": "Widerrufen Besucher aus Frankreich, setzt das Banner dieses Cookie nicht.",
     "objection": "Matomo zählt Besucher aus Frankreich ohne Einwilligung, bis sie widersprechen. Der Widerspruch steht dann im Cookie „mtm_consent_removed“, bis er zurückgenommen oder das Cookie gelöscht wird, höchstens 30 Jahre nach dem letzten Besuch.",

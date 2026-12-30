@@ -31,11 +31,17 @@ use Piwik\Version;
  *
  * The configuration (parameter config, field config) is a JSON object with schema 1:
  * defaultLanguage ("de"), operator (name of who runs the website), behaviour {storage: cookie|local, cookieDomain, acceptDays and rejectDays:
- * 1 to 400, gpc: reject|ask, callbackTimeout: ms}, regions [exceptions for visitors from certain places, see getRegions: "us-gpc" (where a US state makes Global Privacy
- * Control binding, it counts as a refusal although behaviour.gpc is "ask"), "fr-cnil" (France: Matomo measures without consent while it enforces the settings of the CNIL)], design {layout: box|bar|dialog, position: left|right|top|bottom, colorMode: auto|light|dark,
+ * 1 to 400, gpc: reject|ask, callbackTimeout: ms, opens: visit|later|never (visit, the default: the banner opens at once until the
+ * visitor has decided. later: when the first of openSeconds (1 to 600), openScroll (percent of the page, 1 to 100) and openInteraction (true: scrolling,
+ * a click, a tap or a key) happens on a page; 0 and false switch one off, and one of them is needed. never: it never opens by itself, visitors decide
+ * at the placeholder of a blocked video or map, or in the settings)}, regions [exceptions for visitors from certain
+ * places, see getRegions: "us-gpc" (where a US state makes Global Privacy Control binding, it counts as a refusal although behaviour.gpc is "ask"),
+ * "fr-cnil" (France: Matomo measures without consent while it enforces the settings of the CNIL)], design {layout: box|bar|dialog,
+ * position: left|right|top|bottom, colorMode: auto|light|dark,
  * closeButton, reopen: icon|link, reopenSide: left|right, radius, fontSize, light and dark: {background, text, button, buttonText, link} as #rrggbb},
  * google {enabled, waitForUpdate: ms, adsDataRedaction, urlPassthrough, map: {ad_storage: id of a category or service, ...}}, matomo {mode:
- * off|cookieless|consent, service}, proof {mode: off|anonymous|id, retentionMonths}, texts {language: {title, intro, accept, reject, ...}},
+ * off|cookieless|consent, service: id of the service whose consent counts for Matomo (empty with cookieless: Matomo measures without cookies for
+ * good and nobody is asked about it)}, proof {mode: off|anonymous|id, retentionMonths}, texts {language: {title, intro, accept, reject, ...}},
  * categories [{id, required, texts: {language: {title, description}}, code}], services [{id, category, provider, address, countries: ["IE"],
  * privacyUrl, profiles, priority: lower starts first, dependsOn: [ids], reloadOnRevoke, texts: {language: {name, purpose, retention, recipients,
  * transfer, intro}}, storage: [{type: cookie|local|session|indexeddb, match: exact|wildcard|regex, name, domain, path, duration: "13mo"}],
@@ -69,8 +75,8 @@ class API extends \Piwik\Plugin\API
      *         (number of the last published version, also when it is offline now; 0: never published), publishedAt, publishedBy, hasChanges (the draft differs from the live version, or Matomo has another address than when it was published), draftRevision, updatedAt, updatedBy, fileUrl,
      *         matomoUrl (address of Matomo the websites load the banner from, empty: not published), newMatomoUrl (the address Matomo is opened under now, when it is another one: the next publishing
      *         brings it to the websites; else empty), codeVersion (since this version the code of getEmbedCode is as it is now; 0: never published),
-     *         recordsDecisions (the live version records decisions), lastDecisionDate (YYYY-MM-DD in UTC of the newest decision, empty: none yet; when a banner is live, records
-     *         decisions and has none, its code is probably missing on the website), lastOldCodeDate (YYYY-MM-DD in UTC of the newest decision from a page of the website whose code is not
+     *         recordsDecisions (the live version records decisions), quiet (the live version never opens by itself, so decisions are rare), lastDecisionDate (YYYY-MM-DD in UTC of the newest decision, empty: none yet; when a banner is live, records
+     *         decisions, is not quiet and has none, its code is probably missing on the website), lastOldCodeDate (YYYY-MM-DD in UTC of the newest decision from a page of the website whose code is not
      *         the one of getEmbedCode any more: replace it there; done when lastDecisionDate is more than seven days later; counts since the live version was published, empty: none)
      */
     public function getBanners(int $idSite): array

@@ -223,6 +223,19 @@ button.fwcc-badge:focus-visible,
     background: var(--fwcc-ok-soft);
 }
 
+.fwcc-note__text {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.fwcc-note__ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    margin-top: 10px;
+}
+
 .fwcc-duty,
 #content .fwcc-admin p.fwcc-duty {
     max-width: 75ch;
@@ -849,9 +862,9 @@ input[type="number"].fwcc-input.browser-default {
     max-width: 140px;
 }
 
-.has-problem input.fwcc-input.browser-default,
-.has-problem textarea.fwcc-input.browser-default,
-.has-problem select.fwcc-input.browser-default {
+.has-problem > .fwcc-row__control input.fwcc-input.browser-default,
+.has-problem > .fwcc-row__control textarea.fwcc-input.browser-default,
+.has-problem > .fwcc-row__control select.fwcc-input.browser-default {
     border-color: var(--fwcc-warn);
 }
 
@@ -880,6 +893,37 @@ input[type="number"].fwcc-input.browser-default {
 
 .fwcc-row .fwcc-check {
     margin-bottom: 6px;
+}
+
+.fwcc-triggers {
+    margin: 14px 0 12px;
+    padding-left: 16px;
+    border-left: 2px solid var(--fwcc-border);
+}
+
+.fwcc-triggers .fwcc-row {
+    margin-bottom: 8px;
+}
+
+.fwcc-triggers p.fwcc-row__help,
+.fwcc-triggers p.fwcc-row__problem {
+    padding-left: 30px; /* below the text, not below the box */
+}
+
+.fwcc-trigger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 14px;
+}
+
+.fwcc-trigger .fwcc-check {
+    margin: 0;
+}
+
+.fwcc-trigger input[type="number"].fwcc-input.browser-default {
+    width: 72px;
 }
 
 .fwcc-languages {

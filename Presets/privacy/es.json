@@ -1,6 +1,10 @@
 {
     "title": "Gestión de sus consentimientos",
     "what": "Un aviso le pregunta qué servicios podemos utilizar en este sitio web. Para ello utilizamos Feinwerk Consent Control, una extensión del software Matomo. Funciona en [nuestro propio servidor / el servidor de nuestro proveedor de servicios, nombre]. El fabricante de la extensión no recibe ningún dato sobre usted.",
+    "quietPlace": "En este sitio web, los vídeos, los mapas y otros contenidos de terceros solo se cargan si usted lo permite. Se lo preguntamos en el lugar donde se encuentra ese contenido.",
+    "quietOthers": "Solo utilizamos otras cookies y servicios que necesitan su consentimiento si usted los permite en los ajustes de nuestro aviso de consentimiento.",
+    "quietOnly": "En este sitio web solo utilizamos cookies y servicios que necesitan su consentimiento si usted los permite en los ajustes de nuestro aviso de consentimiento.",
+    "quietUse": "Para ello utilizamos el aviso de consentimiento Feinwerk Consent Control, una extensión del software Matomo. Funciona en [nuestro propio servidor / el servidor de nuestro proveedor de servicios, nombre]. El fabricante de la extensión no recibe ningún dato sobre usted.",
     "cookie": "Guardamos su elección en su navegador, en la cookie «{name}», para no volver a preguntarle en cada página.",
     "local": "Guardamos su elección en su navegador, en el Local Storage con el nombre «{name}», para no volver a preguntarle en cada página.",
     "content": "Contiene la fecha y la hora, el estado del aviso y los servicios que usted ha aceptado, pero ningún identificador.",
@@ -8,6 +12,7 @@
     "valid": "Su elección es válida durante {accept}.",
     "validTwo": "Su elección es válida durante {accept}, o durante {reject} si rechaza todo.",
     "localStays": "Después le preguntamos de nuevo. La entrada anterior permanece en su navegador hasta que su nueva elección la sustituya o usted la elimine.",
+    "localEnds": "Después deja de ser válida. La entrada anterior permanece en su navegador hasta que su nueva elección la sustituya o usted la elimine.",
     "removed": "Si retira su consentimiento para Matomo, el aviso guarda además la cookie «mtm_consent_removed» para que Matomo se detenga de inmediato. Es válida durante {reject}.",
     "notFrance": "Si los visitantes de Francia retiran su consentimiento, el aviso no guarda esta cookie.",
     "objection": "Matomo cuenta a los visitantes de Francia sin consentimiento hasta que se opongan. La oposición se guarda entonces en la cookie «mtm_consent_removed» hasta que se retire la oposición o se elimine la cookie, como máximo 30 años después de la última visita.",

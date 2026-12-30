@@ -261,7 +261,8 @@ export function createBanner({ config, win, nonce, engine, act }) {
         .some((el) => el !== host && el.closest(CLICKABLE) && (end || isStuck(el)))));
   }
 
-  let cameBack = 0;
+  const ticks = () => win.performance.now(); // unlike the clock it neither jumps nor stands still
+  let cameBack = -Infinity;
   let sunk = false; // below a dialog that cannot be found
 
   // Whoever goes through the page with the Tab key sees where they are: what covers the focus fades until it has moved on.
@@ -292,7 +293,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
       const y = at && Math.min(at.height / 2, 8);
       if (!cover.classList.toggle('away', !!at && at.left >= r.left - x && at.right <= r.right + x
         && Math.max(at.top, 0) > r.top - y && Math.min(at.bottom, win.innerHeight) < r.bottom + y) && was) {
-        cameBack = Date.now();
+        cameBack = ticks();
       }
     });
     boxes.forEach(fitAgain);
@@ -393,7 +394,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
   }
 
   function leaveSettings() {
-    if (engine.getChoice().status === 'ask') {
+    if (act.asks()) {
       open('first');
       return;
     }
@@ -437,6 +438,15 @@ export function createBanner({ config, win, nonce, engine, act }) {
     }
   }
 
+  // The visitor may be busy with what lies below, or press twice: until half a second after a layer can be seen, a press on it chooses nothing.
+  function guard() {
+    const seen = () => {
+      cameBack = ticks();
+    };
+    cameBack = ticks() + 500; // ends in any case
+    act.drawn().then(seen, seen);
+  }
+
   function open(which) {
     attach();
     let page = doc.activeElement;
@@ -447,6 +457,9 @@ export function createBanner({ config, win, nonce, engine, act }) {
     const isNew = !layer;
     if (isNew) {
       raise(); // above what the page has opened meanwhile
+    }
+    if (layer !== which && !config.preview) {
+      guard();
     }
     if (which === 'settings' && !layer) {
       opener = inside ? 'opener' : page;
@@ -507,6 +520,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
   // What has faded comes back before it can be used: a press on something that can hardly be seen decides nothing, nor does one right
   // after that, which was meant for what lay below.
   let faded = false;
+  const isEarly = () => ticks() - cameBack < 500;
   const isFaded = (e) => !!(e.target.closest && e.target.closest('.away'));
   on(root, 'pointermove', (e) => {
     if (isFaded(e) && (e.movementX !== 0 || e.movementY !== 0)) {
@@ -515,10 +529,14 @@ export function createBanner({ config, win, nonce, engine, act }) {
     }
   });
   on(root, 'pointerdown', (e) => {
-    faded = isFaded(e) || Math.abs(Date.now() - cameBack) < 500;
+    faded = isFaded(e) || isEarly();
+  }, true);
+  on(root, 'pointercancel', () => {
+    faded = false; // it scrolls: no click follows
   }, true);
   on(root, 'click', (e) => {
-    if (faded) {
+    // A finger that went down on the page and up on the banner makes a click here, without a press. The keyboard has no detail.
+    if (faded || (e.detail > 0 && isEarly())) {
       e.preventDefault();
       e.stopPropagation();
     }
@@ -636,6 +654,7 @@ export function createBanner({ config, win, nonce, engine, act }) {
         // The page has written itself again. document.write() has taken all listeners away, also those of the buttons: nothing could be
         // chosen, and the page would stay locked behind the dialog.
         listeners.forEach((l) => l[0].addEventListener(...l.slice(1))); // one that is still there does not count twice
+        act.rewritten();
         if (layer) {
           open(layer);
         } else {

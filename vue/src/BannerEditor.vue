@@ -174,7 +174,9 @@
             :ui-language="app.language"
             :id-site="banner.idSite"
             :pages="app.pages"
+            :parted="parted"
             @fill="fill"
+            @parted="parted = $event"
           />
           <SettingsTab
             v-else-if="tab === 'settings'"
@@ -183,7 +185,10 @@
             :may-edit-code="banner.mayEditCode"
             :may-remove-code="banner.mayRemoveCode"
             :code-delivered="banner.codeDelivered"
+            :parted="parted"
             @regions="lead('regions')"
+            @matomo="go('matomo.mode')"
+            @parted="parted = $event"
           />
           <EmbedTab
             v-else-if="tab === 'embed'"
@@ -331,7 +336,7 @@ import {
   besideRetry, codeNote, errorIssue, errorLine, errorText, hintIssue, isUnanswered, summary, tr,
 } from './text';
 import {
-  AppConfig, Banner, Category, Change, Check, Config, Issue, Look, Service, TextTemplate,
+  AppConfig, Banner, Category, Change, Check, Config, Issue, Look, Parted, Service, TextTemplate,
 } from './types';
 
 /** what a hint can lead to: a field, or a note that stands for a whole tab */
@@ -409,6 +414,8 @@ export default defineComponent({
       failed: [] as string[],
       /** the list of services to add is open */
       adding: false,
+      /** what left the banner with "always without cookies", until the banner is read again */
+      parted: null as Parted | null,
       /** which signals of Google follow a category that was added */
       mapped: '',
       /** narrow windows only: the preview covers the form */
@@ -493,10 +500,11 @@ export default defineComponent({
       if (kind === 'remove') {
         const service = this.config.services[Number(value)];
         const { mode, service: id } = this.config.matomo;
+        const isMeasured = !!service && mode !== 'off' && id === service.id;
+        const ofMatomo = mode === 'cookieless' ? 'UiRemoveMatomoStays' : 'UiRemoveMatomoText';
         return {
           title: tr('UiRemoveQuestion', service ? serviceName(service, this.language) : ''),
-          text: tr(service && mode !== 'off' && id === service.id
-            ? 'UiRemoveMatomoText' : 'UiRemoveText'),
+          text: tr(isMeasured ? ofMatomo : 'UiRemoveText'),
           yes: tr('UiRemove'),
         };
       }
@@ -730,6 +738,7 @@ export default defineComponent({
     reload() {
       return this.attempt(async () => {
         this.take(await api.banner(this.banner.idSite, this.banner.idBanner));
+        this.parted = null;
       });
     },
     /** Saves and checks until nothing is open: the panel shows what will be published. */
@@ -897,6 +906,7 @@ export default defineComponent({
         this.attempt(async () => {
           await this.catchUp();
           this.take(await api.restore(this.banner, Number(value)));
+          this.parted = null;
           this.tab = 'services';
         });
       }

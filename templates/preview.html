@@ -13,11 +13,18 @@ i { display: block; height: 14px; margin: 0 0 14px; border-radius: 4px; backgrou
 i.h { width: 60%; height: 28px; margin-bottom: 28px; }
 i.p { height: 180px; margin: 28px 0; }
 i.s { width: 70%; }
+#sample { margin: 28px 0; }
+#sample:empty, #sample:not(:empty) + div > i.p { display: none; }
+iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #eceff1; }
 </style>
 </head>
 <body>
 <header></header>
-<main aria-hidden="true"><i class="h"></i><i></i><i></i><i class="s"></i><i class="p"></i><i></i><i></i><i class="s"></i></main>
+<main>
+<div aria-hidden="true"><i class="h"></i><i></i><i></i><i class="s"></i></div>
+<div id="sample"></div>
+<div aria-hidden="true"><i class="p"></i><i></i><i></i><i class="s"></i></div>
+</main>
 <script nonce="{nonce}" src="plugins/FeinwerkConsentControl/javascripts/dist/fwcc.js?v={version}"></script>
 <script nonce="{nonce}" src="plugins/FeinwerkConsentControl/javascripts/preview.js?v={version}"></script>
 </body>

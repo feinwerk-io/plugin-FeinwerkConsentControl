@@ -16,6 +16,7 @@ data to anybody else.
 - **Withdrawal that works:** the service stops, its cookies and local storage entries are deleted as far as a script of your website can reach
   them, and the choice can be changed at any time.
 - **Matomo without cookies until consent,** or no measurement at all until then: your choice for each website.
+- **No question at all, if you need none:** with Matomo without cookies and only a few videos or maps, the banner stays closed and visitors decide at the placeholder.
 - **Legal regions:** a rule for everybody, and exceptions for the USA (Global Privacy Control) and France (audience measurement without consent).
 - **Google Consent Mode v2** is built in: everything starts as "denied". Microsoft Advertising and Microsoft Clarity get their consent signals too.
 - **Live preview** of the real banner for desktop and phone, light and dark, before your visitors see it.
@@ -83,13 +84,13 @@ tab "Installation".
 
 ### Matomo and the banner
 
-Under **Legal regions** you decide what Matomo does before the decision of a visitor: it does not measure, it measures without cookies, or the
-banner leaves Matomo alone. Without cookies also means: Matomo does not read the screen size, plugins or details of the browser before the
+Under **Legal regions** you decide what Matomo does before the decision of a visitor: it does not measure, it measures without cookies until the
+consent, it measures without cookies for good, or the banner leaves Matomo alone. Without cookies also means: Matomo does not read the screen size, plugins or details of the browser before the
 consent. The cookies start with the consent, the details of the browser with the next page, so that one visit stays one visit. Matomo still
 sends the address and title of the page, the referrer and the loading times. You need a legal basis of your own for this measurement.
 Taking back an opt-out in Matomo's own form is no consent: Matomo then measures without cookies and without details of the browser.
 
-In the first two cases the banner locks every Matomo tracker of the page, those of the Tag Manager included.
+In the first three cases the banner locks every Matomo tracker of the page, those of the Tag Manager included.
 A visitor who used Matomo's own opt-out after agreeing in the banner stays opted out.
 
 Two things the banner cannot see: a tracker that a script creates with `Matomo.getTracker()` before the code of the banner runs, and an option
@@ -99,6 +100,34 @@ New versions of the banner reach your website by themselves. The code you copied
 Mode and the address of Matomo: when one of them changes, replace the code on the website. The editor says so before and after you publish. Now and
 then the code itself improves, then the changelog asks you to copy it again. While the banner records consents, the editor and the list of banners
 also tell you when a page of your website still has older code. The banner tag of Matomo Tag Manager needs nothing.
+
+### When the banner opens
+
+Tab "Settings", "The banner opens":
+
+- **Right away on the first visit** (default): it stays until the visitor has decided.
+- **Later:** after 1 to 600 seconds, when a part of the page has been scrolled, or at the first interaction (scrolling, a click, a tap or a key).
+  You can switch on several triggers, the first one counts. On pages that need no scrolling, the first interaction counts.
+  The seconds count from the moment the visitor sees the page.
+- **Not by itself:** visitors only see placeholders, see the next section.
+
+Until the decision, everything that needs a consent stays blocked. Scrolling or clicking never counts as consent. A press in the first half second after
+the banner or its settings have appeared chooses nothing either: it was meant for what lay below, as in a double click. Automated tests of your website have to
+wait that long before they click. Every page that
+loads starts anew, because the banner remembers nothing before the decision. In a single-page app the waiting goes on across the views. For triggers of your own, such as a click on "Add to cart", call `fwConsent.show()`.
+
+### Only videos and maps, no question on the first visit
+
+If Matomo measures without cookies and only embedded content needs a consent, the banner does not have to open on the first visit:
+
+1. Tab "Services": add the services you embed, for example YouTube or Google Maps.
+2. Tab "Settings": choose "not by itself, only show placeholders" under "The banner opens".
+3. If Matomo still waits for a consent, the editor says so there: click "Always measure without cookies". Matomo then leaves the services, because nobody is
+   asked about it any more. The same choice is in the tab "Legal regions".
+
+Visitors then see a placeholder where the video or the map is, with "Load once" and "Always load". The button or the link `#fw-consent` still opens
+the settings, where they take a consent back. Services without a placeholder, such as Google Ads or a chat, start only for visitors who allow them in
+the settings: if you use those, let the banner ask. Whether you may measure without a consent is for you to check.
 
 ### Legal regions
 

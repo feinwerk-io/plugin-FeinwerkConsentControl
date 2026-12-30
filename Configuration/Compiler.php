@@ -76,7 +76,19 @@ final class Compiler
             'design' => $config['design'],
             'defaultLanguage' => $config['defaultLanguage'],
             'texts' => self::texts($config),
-        ] + (self::tellsVisits($config, $meta['visits'] ?? false) ? ['visits' => true] : []) + array_filter(['conversions' => self::conversions($config, $meta['conversions'] ?? null)]);
+        ] + self::opening($behaviour) + (self::tellsVisits($config, $meta['visits'] ?? false) ? ['visits' => true] : []) + array_filter(['conversions' => self::conversions($config, $meta['conversions'] ?? null)]);
+    }
+
+    /** When the banner opens, unless it does so at once. */
+    private static function opening(array $behaviour): array
+    {
+        $triggers = array_filter(['seconds' => $behaviour['openSeconds'], 'scroll' => $behaviour['openScroll'], 'interaction' => $behaviour['openInteraction']]);
+
+        return match ($behaviour['opens']) {
+            'never' => ['quiet' => true],
+            'later' => $triggers === [] ? [] : ['later' => $triggers],
+            default => [],
+        };
     }
 
     /** Only a banner that controls Matomo knows whether Matomo may measure, and so may hear of the choice. */

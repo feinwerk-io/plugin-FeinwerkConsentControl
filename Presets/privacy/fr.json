@@ -1,6 +1,10 @@
 {
     "title": "Gestion de vos consentements",
     "what": "Un bandeau vous demande quels services nous pouvons utiliser sur ce site web. Pour cela, nous utilisons Feinwerk Consent Control, une extension du logiciel Matomo. Elle fonctionne sur [notre propre serveur / le serveur de notre prestataire, nom]. L'éditeur de l'extension ne reçoit aucune donnée vous concernant.",
+    "quietPlace": "Sur ce site web, les vidéos, les cartes et les autres contenus de tiers ne se chargent que si vous l'autorisez. Nous vous posons la question à l'endroit où se trouve ce contenu.",
+    "quietOthers": "Nous n'utilisons les autres cookies et services soumis à votre consentement que si vous les autorisez dans les paramètres de notre bandeau de consentement.",
+    "quietOnly": "Sur ce site web, nous n'utilisons les cookies et services soumis à votre consentement que si vous les autorisez dans les paramètres de notre bandeau de consentement.",
+    "quietUse": "Pour cela, nous utilisons le bandeau de consentement Feinwerk Consent Control, une extension du logiciel Matomo. Elle fonctionne sur [notre propre serveur / le serveur de notre prestataire, nom]. L'éditeur de l'extension ne reçoit aucune donnée vous concernant.",
     "cookie": "Nous conservons votre choix dans votre navigateur, dans le cookie « {name} », afin de ne pas vous poser la question à chaque page.",
     "local": "Nous conservons votre choix dans votre navigateur, dans le Local Storage sous le nom « {name} », afin de ne pas vous poser la question à chaque page.",
     "content": "Y figurent la date et l'heure, l'état du bandeau et les services que vous avez acceptés, mais aucun identifiant.",
@@ -8,6 +12,7 @@
     "valid": "Votre choix est valable {accept}.",
     "validTwo": "Votre choix est valable {accept}, ou {reject} si vous refusez tout.",
     "localStays": "Ensuite, nous vous posons de nouveau la question. L'ancienne entrée reste dans votre navigateur jusqu'à ce que votre nouveau choix la remplace ou que vous la supprimiez.",
+    "localEnds": "Ensuite, il n'est plus valable. L'ancienne entrée reste dans votre navigateur jusqu'à ce que votre nouveau choix la remplace ou que vous la supprimiez.",
     "removed": "Si vous retirez votre consentement pour Matomo, le bandeau dépose en outre le cookie « mtm_consent_removed », afin que Matomo s'arrête immédiatement. Il est valable {reject}.",
     "notFrance": "Lorsque des visiteurs situés en France retirent leur consentement, le bandeau ne dépose pas ce cookie.",
     "objection": "Matomo compte les visiteurs situés en France sans consentement, jusqu'à ce qu'ils s'y opposent. L'opposition est alors enregistrée dans le cookie « mtm_consent_removed », jusqu'à ce qu'elle soit levée ou que le cookie soit supprimé, au plus tard 30 ans après la dernière visite.",

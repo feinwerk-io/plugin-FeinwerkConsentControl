@@ -1,6 +1,10 @@
 {
     "title": "Managing your consent",
     "what": "A banner asks you which services we may use on this website. For this we use Feinwerk Consent Control, an extension of the Matomo software. It runs on [our own server / the server of our service provider, name]. The maker of the extension receives no data about you.",
+    "quietPlace": "Videos, maps and other content from third parties load on this website only if you allow it. We ask you in the place where such content stands.",
+    "quietOthers": "We use other cookies and services that need your consent only if you allow them in the settings of our consent banner.",
+    "quietOnly": "On this website, we use cookies and services that need your consent only if you allow them in the settings of our consent banner.",
+    "quietUse": "For this we use the consent banner Feinwerk Consent Control, an extension of the Matomo software. It runs on [our own server / the server of our service provider, name]. The maker of the extension receives no data about you.",
     "cookie": "We store your choice in your browser, in the cookie \"{name}\", so that we do not ask you again on every page.",
     "local": "We store your choice in your browser, in Local Storage under the name \"{name}\", so that we do not ask you again on every page.",
     "content": "It contains the time, the state of the banner and the services you agreed to, but no identifier.",
@@ -8,6 +12,7 @@
     "valid": "Your choice is valid for {accept}.",
     "validTwo": "Your choice is valid for {accept}, or for {reject} if you reject everything.",
     "localStays": "After that we ask you again. The old entry stays in your browser until your new choice replaces it or you delete it.",
+    "localEnds": "After that it no longer counts. The old entry stays in your browser until your new choice replaces it or you delete it.",
     "removed": "If you withdraw your consent for Matomo, the banner also sets the cookie \"mtm_consent_removed\", so that Matomo stops at once. It is valid for {reject}.",
     "notFrance": "When visitors from France withdraw their consent, the banner does not set this cookie.",
     "objection": "Matomo counts visitors from France without consent until they object. The objection is then stored in the cookie \"mtm_consent_removed\" until it is taken back or the cookie is deleted, for at most 30 years after the last visit.",

@@ -64,7 +64,42 @@
         });
         delete window.fwConsent;
         document.documentElement.lang = data.language;
+        showSample(data.config);
         window.fwConsentRuntime.start(data.config);
+    }
+
+    // Where the banner does not open by itself, visitors meet only the placeholder of something blocked: so the page has a blocked frame.
+    function showSample(config) {
+        var place = document.getElementById('sample');
+        var id = config.quiet && config.preview === 'first' ? sampleOf(config) : '';
+        var frame = document.createElement('iframe');
+
+        if (!place) {
+            return;
+        }
+        place.textContent = '';
+        if (id) {
+            frame.setAttribute('data-fw-consent', id);
+            frame.setAttribute('data-fw-src', 'about:blank');
+            place.appendChild(frame);
+        }
+    }
+
+    // A video or a map if there is one, else something of the website's own. Nothing where visitors never meet a placeholder: statistics, advertising, reCAPTCHA.
+    function sampleOf(config) {
+        var matomo = (config.matomo || {}).service || 'matomo';
+        var asked = config.categories.filter(function (category) {
+            return !category.required && ['statistics', 'marketing'].indexOf(category.id) < 0;
+        }).map(function (category) {
+            return category.id;
+        });
+        var services = config.services.filter(function (service) {
+            return asked.indexOf(service.category) >= 0 && service.id !== matomo && service.id.indexOf('google-recaptcha') !== 0;
+        });
+
+        return (services.filter(function (service) {
+            return service.category === 'media';
+        })[0] || services[0] || {}).id || '';
     }
 
     window.addEventListener('message', onMessage);

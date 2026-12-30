@@ -111,6 +111,7 @@ class Banners
             'newMatomoUrl' => self::movedTo($banner),
             'codeVersion' => $banner['codeVersion'],
             'recordsDecisions' => $live !== null && ($live['config']['proof']['mode'] ?? '') !== 'off',
+            'quiet' => ($live['config']['behaviour']['opens'] ?? '') === 'never',
             'lastDecisionDate' => $lastDays[$banner['idBanner']]['day'] ?? '',
             'lastOldCodeDate' => $live === null ? '' : $lastDays[$banner['idBanner']]['oldCode'] ?? '',
         ];

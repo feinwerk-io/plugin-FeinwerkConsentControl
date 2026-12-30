@@ -17,6 +17,9 @@ use Piwik\Plugins\FeinwerkConsentControl\Region\Rules;
 final class Templates
 {
     public const LANGUAGES = ['de', 'en', 'fr', 'es', 'it'];
+    /** services of these categories stand nowhere on the page, so no placeholder asks about them; a check for robots has none either */
+    private const NOWHERE_ON_THE_PAGE = ['statistics', 'marketing'];
+    private const WITHOUT_PLACEHOLDER = 'google-recaptcha';
 
     /** @return array{version: int, texts: array<string, string>, categories: array<string, array{title: string, description: string}>} English for a language without a template */
     public static function texts(string $language): array
@@ -39,6 +42,27 @@ final class Templates
         $categories ??= array_column(self::services(), 'category', 'id');
 
         return $categories[explode(':', $template)[0]] ?? '';
+    }
+
+    /** Whether visitors know this service as Matomo. */
+    public static function isMatomo(array $service): bool
+    {
+        return $service['id'] === 'matomo' || strpos($service['template'], 'matomo:') === 0;
+    }
+
+    /** Whether a placeholder asks about a service where it stands on the page; null for an own service, which may be a frame or a script. */
+    public static function hasPlaceholder(array $service): ?bool
+    {
+        $category = self::categoryOf($service['template']);
+        if (in_array($category ?: $service['category'], self::NOWHERE_ON_THE_PAGE, true) || strpos($service['template'], self::WITHOUT_PLACEHOLDER . ':') === 0) {
+            return false;
+        }
+
+        if ($category !== '') {
+            return true;
+        }
+
+        return $service['scripts'] === [] ? null : false; // the banner loads these itself, there is no frame
     }
 
     /** Whether the template itself names no cookies, because nothing of this service stays with the website. */

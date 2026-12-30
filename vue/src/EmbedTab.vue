@@ -146,7 +146,7 @@ import FormRow from './FormRow.vue';
 import PrivacyText from './PrivacyText.vue';
 import SegmentedSwitch, { SegmentedOption } from './SegmentedSwitch.vue';
 import { api } from './api';
-import { categoryName, serviceName } from './model';
+import { categoryName, isMatomo, serviceName } from './model';
 import { besideRetry, errorText, tr } from './text';
 import {
   Banner, Config, EmbedCode, Service,
@@ -176,12 +176,12 @@ export default defineComponent({
     };
   },
   computed: {
-    /** what a visitor chooses; Matomo is locked by the code above, it must not wait twice */
+    /** what a visitor chooses; Matomo is held back by the code above, it must not wait twice */
     targets(): Service[] {
       const { categories, matomo, services } = this.config;
       const optional = categories.filter((c) => !c.required).map((c) => c.id);
       return services.filter((s) => optional.indexOf(s.category) >= 0
-        && (matomo.mode === 'off' || s.id !== matomo.service));
+        && (matomo.mode === 'off' || (s.id !== matomo.service && !isMatomo(s))));
     },
     ways(): SegmentedOption[] {
       return [

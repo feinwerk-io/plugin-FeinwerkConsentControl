@@ -82,13 +82,14 @@ class Statistics
      * The banners of these websites with their published versions.
      *
      * @param int[] $idSites
-     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, isQuiet: bool, keptSince: string,
      *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}> by the ID of the banner.
      *         liveVersion: 0 when it is not published now. publishedBy: the login of the user who published it, empty when it is not published. isRecording: the published version counts decisions, or, within versions, this one.
-     *         matomoMode of the newest version: "off" (the banner does not control Matomo), "always" (Matomo is in a category that is always on, so nobody is asked about it), "cookieless" (Matomo
+     *         matomoMode of the newest version: "off" (the banner does not control Matomo), "always" (nobody is asked about Matomo: it is in a category that is always on, or it measures without cookies for good), "cookieless" (Matomo
      *         measures without cookies until the consent) or "consent" (Matomo measures only after it); empty: never published.
      *         hasExemption: the newest version lets Matomo measure visitors in France without a consent, under the exemption of the CNIL. The banner tells other plugins nothing of these visitors,
      *         but counts their refusals.
+     *         isQuiet: the newest version never opens by itself. Visitors decide at a placeholder or in the settings, so there are few decisions, and hardly any refusal.
      *         keptSince: YYYY-MM-DD. The counts of earlier days are deleted, because the retention period of the banner is over.
      *         publishedAt: UTC. services: the optional services of the version and its optional categories without one.
      */
@@ -115,7 +116,7 @@ class Statistics
 
     /**
      * @param int[] $idSites
-     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, keptSince: string,
+     * @return array<int, array{idSite: int, name: string, liveVersion: int, publishedBy: string, isRecording: bool, matomoMode: string, hasExemption: bool, isQuiet: bool, keptSince: string,
      *         versions: array<int, array{publishedAt: string, isRecording: bool, services: string[]}>}>
      */
     private function bannersOf(array $idSites): array
@@ -128,7 +129,7 @@ class Statistics
             $id = (int) $row['idbanner'];
             $live = (int) $row['live_version'];
             $result[$id] ??= ['idSite' => (int) $row['idsite'], 'name' => (string) $row['name'], 'liveVersion' => $live, 'publishedBy' => '', 'isRecording' => false, 'matomoMode' => '',
-                'hasExemption' => false, 'keptSince' => (string) $row['kept_since'], 'versions' => []];
+                'hasExemption' => false, 'isQuiet' => false, 'keptSince' => (string) $row['kept_since'], 'versions' => []];
             if ($row['version'] === null) {
                 continue;
             }
@@ -150,7 +151,7 @@ class Statistics
      * How Matomo measures in these versions. banners() tells it of the newest version only, because it takes the whole configuration of a version to know: ask for the versions you need.
      *
      * @param array<int, int[]> $versionsByBanner the versions, by the ID of the banner
-     * @return array<int, array<int, array{isRecording: bool, matomoMode: string, hasExemption: bool}>> by banner and version, as in banners(); an unknown version is missing
+     * @return array<int, array<int, array{isRecording: bool, matomoMode: string, hasExemption: bool, isQuiet: bool}>> by banner and version, as in banners(); an unknown version is missing
      */
     public function measuring(array $versionsByBanner): array
     {
@@ -174,7 +175,7 @@ class Statistics
 
     /**
      * @param string[] $optional the optional services of the version
-     * @return array{matomoMode: string, hasExemption: bool}
+     * @return array{matomoMode: string, hasExemption: bool, isQuiet: bool}
      */
     private static function measuringIn(string $config, array $optional): array
     {
@@ -183,7 +184,8 @@ class Statistics
         $mode = is_string($matomo['mode'] ?? null) ? $matomo['mode'] : 'off';
         $isAsked = in_array($matomo['service'] ?? null, $optional, true);
 
-        return ['matomoMode' => $mode === 'off' || $isAsked ? $mode : 'always', 'hasExemption' => $mode !== 'off' && $isAsked && in_array(Rules::FR_CNIL, $config['regions'] ?? [], true)];
+        return ['matomoMode' => $mode === 'off' || $isAsked ? $mode : 'always', 'hasExemption' => $mode !== 'off' && $isAsked && in_array(Rules::FR_CNIL, $config['regions'] ?? [], true),
+            'isQuiet' => ($config['behaviour']['opens'] ?? '') === 'never'];
     }
 
     /**

@@ -82,7 +82,7 @@ final class PrivacyText
         $device = [$t[$isLocal ? 'local' : 'cookie'], $t[$hasId ? 'contentId' : 'content']];
         $device[] = $t[$config['behaviour']['acceptDays'] === $config['behaviour']['rejectDays'] ? 'valid' : 'validTwo'];
         if ($isLocal) {
-            $device[] = $t['localStays'];
+            $device[] = $t[$config['behaviour']['opens'] === 'never' ? 'localEnds' : 'localStays'];
         }
         // where Matomo measures without cookies until the consent, the banner takes it back without this cookie
         $canWithdraw = $config['matomo']['mode'] === 'consent' && in_array($config['matomo']['service'], array_column(Compiler::optionalServices($config), 'id'), true);
@@ -99,7 +99,7 @@ final class PrivacyText
         $isNoted = Compiler::tellsVisits($config, $matomo['visits'] ?? false);
 
         return [
-            [$t['what']],
+            $config['behaviour']['opens'] === 'never' ? self::quiet($config, $t) : [$t['what']],
             $device,
             ...($isNoted ? [[$t['visit'], $t['visitNot'], ...($isExempt ? [$t['visitFrance']] : [])]] : []),
             $hasProof ? [$t[$hasId ? 'recordId' : 'record'], $t['without'], ...($hasId ? [$t['byId']] : []), $t['deleted'], $t['refusals']] : [$t[$isNoted ? 'noRecordVisit' : 'noRecord']],
@@ -107,6 +107,24 @@ final class PrivacyText
             [$t[$hasId ? 'storedId' : 'stored'], $t['basis'], $t[$hasProof ? 'interest' : 'interestOff'], ...($isNoted ? [$t['interestVisit']] : [])],
             [$t['change']],
         ];
+    }
+
+    /** The banner does not open by itself: where visitors are asked instead, and what they can only allow in the settings. */
+    private static function quiet(array $config, array $t): array
+    {
+        $isPlaced = $isElsewhere = false;
+        foreach (Compiler::optionalServices($config) as $service) {
+            if ($service['id'] === $config['matomo']['service'] || Templates::isMatomo($service)) {
+                // without cookies for good a consent changes nothing
+                $isElsewhere = $isElsewhere || $config['matomo']['mode'] !== 'cookieless' || $config['matomo']['service'] !== '';
+                continue;
+            }
+            $hasPlaceholder = Templates::hasPlaceholder($service);
+            $isPlaced = $isPlaced || $hasPlaceholder !== false;
+            $isElsewhere = $isElsewhere || $hasPlaceholder !== true;
+        }
+
+        return [...($isPlaced ? [$t['quietPlace'], ...($isElsewhere ? [$t['quietOthers']] : [])] : [$t['quietOnly']]), $t['quietUse']];
     }
 
     private static function count(string $one, string $many, int $n): string

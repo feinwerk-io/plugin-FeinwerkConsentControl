@@ -1,6 +1,10 @@
 {
     "title": "Gestione dei suoi consensi",
     "what": "Un banner le chiede quali servizi possiamo utilizzare su questo sito web. Per questo utilizziamo Feinwerk Consent Control, un'estensione del software Matomo. Funziona su [un nostro server / il server del nostro fornitore di servizi, nome]. Il produttore dell'estensione non riceve alcun dato su di lei.",
+    "quietPlace": "Su questo sito web i video, le mappe e gli altri contenuti di terzi si caricano solo se lei lo consente. Glielo chiediamo nel punto in cui si trova il contenuto.",
+    "quietOthers": "Utilizziamo altri cookie e servizi che richiedono il suo consenso solo se lei li consente nelle impostazioni del nostro banner di consenso.",
+    "quietOnly": "Su questo sito web utilizziamo cookie e servizi che richiedono il suo consenso solo se lei li consente nelle impostazioni del nostro banner di consenso.",
+    "quietUse": "Per questo utilizziamo il banner di consenso Feinwerk Consent Control, un'estensione del software Matomo. Funziona su [un nostro server / il server del nostro fornitore di servizi, nome]. Il produttore dell'estensione non riceve alcun dato su di lei.",
     "cookie": "Salviamo la sua scelta nel suo browser, nel cookie «{name}», per non chiedergliela di nuovo a ogni pagina.",
     "local": "Salviamo la sua scelta nel suo browser, nel Local Storage con il nome «{name}», per non chiedergliela di nuovo a ogni pagina.",
     "content": "Contiene data e ora, lo stato del banner e i servizi che ha accettato, ma nessun identificativo.",
@@ -8,6 +12,7 @@
     "valid": "La sua scelta vale {accept}.",
     "validTwo": "La sua scelta vale {accept}, oppure {reject} se rifiuta tutto.",
     "localStays": "Dopo glielo chiediamo di nuovo. La voce precedente rimane nel suo browser finché la nuova scelta non la sostituisce o lei non la elimina.",
+    "localEnds": "Dopo non è più valida. La voce precedente rimane nel suo browser finché la nuova scelta non la sostituisce o lei non la elimina.",
     "removed": "Se revoca il consenso per Matomo, il banner salva inoltre il cookie «mtm_consent_removed», affinché Matomo si fermi subito. Vale {reject}.",
     "notFrance": "Se a revocare il consenso sono visitatori dalla Francia, il banner non salva questo cookie.",
     "objection": "Matomo conta i visitatori dalla Francia senza consenso finché non si oppongono. L'opposizione viene allora salvata nel cookie «mtm_consent_removed» finché non viene ritirata o il cookie eliminato, al massimo 30 anni dopo l'ultima visita.",

@@ -5,6 +5,7 @@
   @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
 
   One field: label, control, help, and below it what the check says about the path of the field.
+  The slot "more" is for fields that belong to the choice: what the check says does not move them.
 -->
 <template>
   <div
@@ -25,6 +26,7 @@
     <div class="fwcc-row__control">
       <slot :id="id" />
     </div>
+    <slot name="more" />
     <p
       v-if="help"
       :id="`${id}-help`"

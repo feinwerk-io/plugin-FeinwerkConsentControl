@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.4.0
+
+- New: you decide when the banner opens (tab "Settings", "The banner opens"). At once on the first visit as before, later, or not by itself. Existing banners keep opening at once.
+- Later means: after a number of seconds, when the visitor has scrolled to a part of the page (percent), or at the first interaction (scrolling, a click, a tap or a key). You can combine them, the
+  first one counts. Until then everything that needs a consent stays blocked. Scrolling or clicking never counts as consent, and the banner does not interrupt anybody who is typing.
+- No consent by accident: a press in the first half second after the banner or its settings have appeared chooses nothing any more. It was meant for what lay below, as in a double click. The keyboard
+  works at once. If automated tests of your website click in the banner, let them wait that long.
+- Not by itself means: visitors only see placeholders. Where there is a video or a map, they decide right there: load once or always load. The settings stay within reach through the button or the
+  link of your website.
+- Matomo can measure without cookies for good (tab "Legal regions", "always measures without cookies"): the banner then does not ask about Matomo, and the service
+  leaves the banner. One click takes it back.
+- With both, a website that only counts visits without cookies and embeds a few videos needs no question on the first visit.
+- The editor says when a choice does not fit: when visits are missing because Matomo waits for a consent, and which services would hardly ever start. The preview shows what your visitors see, and the
+  text for your privacy policy describes a banner that does not open by itself.
+- API: `behaviour.opens` (`visit`, `later`, `never`), `behaviour.openSeconds`, `behaviour.openScroll` and `behaviour.openInteraction` in the configuration of a banner, `quiet` in `getBanners`.
+  `matomo.mode` `cookieless` with an empty `matomo.service` means: without cookies for good.
+- The code on your website stays the same, unless you change the setting for Matomo.
+
 ## 5.3.1
 
 - The banner hardly changes the values of a website in PageSpeed Insights (Core Web Vitals) any more. Its text appears softly and no longer counts as the largest element of the page.

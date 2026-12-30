@@ -82,7 +82,7 @@ export default defineComponent({
   },
   computed: {
     isWaiting(): boolean {
-      return this.lacksPlace || this.needs.some((need) => need.state === 'missing');
+      return this.lacksPlace || this.needs.some((need) => need.state === 'missing' || need.blocks);
     },
     today(): string {
       return new Date().toISOString().slice(0, 10);
