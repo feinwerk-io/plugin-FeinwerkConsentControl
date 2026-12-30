@@ -19,11 +19,13 @@ const PLUGIN = 'FeinwerkConsentControl';
 /** the page shows an error where it belongs */
 const OPTIONS = { createErrorNotification: false };
 
-type Request = { fail?: (told: (xhr: { status: number }) => void) => void };
+type Failed = { status: number; getResponseHeader: (name: string) => string | null };
+type Request = { fail?: (told: (xhr: Failed) => void) => void };
 
 /**
- * Matomo's helper never answers when the connection breaks (status 0): the page would wait for
- * ever, with its buttons locked. The request itself, the newest in Matomo's queue, tells it.
+ * Matomo's helper never answers when the connection breaks (status 0) or the session has ended (it
+ * reloads the page, and whoever has work to save may stay): the page would wait for ever, with its
+ * buttons locked. The request itself, the newest in Matomo's queue, tells it.
  */
 function heard<T>(answer: Promise<T>): Promise<T> {
   const queue = (window as unknown as { globalAjaxQueue?: Request[] }).globalAjaxQueue || [];
@@ -32,7 +34,7 @@ function heard<T>(answer: Promise<T>): Promise<T> {
     answer.then(resolve, reject);
     if (request && request.fail) {
       request.fail((xhr) => {
-        if (xhr.status === 0) {
+        if (xhr.status === 0 || xhr.getResponseHeader('X-Matomo-Session-Timed-Out') === '1') {
           reject(new Error()); // without a message: the page has its own words
         }
       });
@@ -142,6 +144,13 @@ export const api = {
     return read('getDecisions', {
       idSite: b.idSite, idBanner: b.idBanner, id, limit, offset, from,
     });
+  },
+  /** sent: it has arrived; else reason says why not: off, wait, full, email or failed */
+  report(
+    idSite: number,
+    report: { topic: string; message: string; email: string; place: string; detail: string },
+  ): Promise<{ sent: boolean; reason: string }> {
+    return write('sendReport', idSite, report);
   },
   deleteDecisions(b: BannerSummary, id: string): Promise<{ deleted: number }> {
     return write('deleteDecisions', b.idSite, { idBanner: b.idBanner, id });

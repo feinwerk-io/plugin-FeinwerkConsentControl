@@ -170,6 +170,22 @@
   }
 }
 
+// with a form for reports both are buttons: nothing of a button is to be seen
+button.fwcc-feedback__support,
+button.fwcc-feedback__write,
+.fwcc-feedback button.fwcc-feedback__support:focus,
+.fwcc-feedback button.fwcc-feedback__write:focus {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.fwcc-feedback__write {
+  padding-right: 0;
+  padding-left: 0;
+}
+
 // after a thumb down: the thanks ends with the link to the support, never cut, so its focus ring is not either
 .fwcc-feedback.has-write-link .fwcc-feedback__thanks {
   overflow: visible;

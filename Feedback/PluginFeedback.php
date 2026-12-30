@@ -136,9 +136,14 @@ class PluginFeedback
 
     public static function enabled(): bool
     {
+        return !(defined('PIWIK_TEST_MODE') && PIWIK_TEST_MODE) && self::isSwitchedOn();
+    }
+
+    /** What the administrators of this Matomo want: feedback = 0 and [General] enable_internet_features = 0 switch it off. */
+    public static function isSwitchedOn(): bool
+    {
         $section = Config::getInstance()->{self::PLUGIN};
-        $testMode = defined('PIWIK_TEST_MODE') && PIWIK_TEST_MODE;
-        return self::enabledBy(is_array($section) ? $section : [], SettingsPiwik::isInternetEnabled(), $testMode);
+        return self::enabledBy(is_array($section) ? $section : [], SettingsPiwik::isInternetEnabled());
     }
 
     /**
@@ -161,8 +166,13 @@ class PluginFeedback
             && !in_array(strtolower(trim((string) $value)), ['0', '', 'off', 'no', 'false'], true);
     }
 
-    /** The store the connector talks to (a test store too), else Feinwerk's store. */
     public static function endpoint(): string
+    {
+        return self::storeUrl() . '/api/v1/feedback';
+    }
+
+    /** The store the connector talks to (a test store too), else Feinwerk's store. */
+    public static function storeUrl(): string
     {
         $factory = '\Piwik\Plugins\FeinwerkMarketplaceConnector\MarketplaceClientFactory';
         $base = '';
@@ -173,7 +183,7 @@ class PluginFeedback
         } catch (\Throwable $e) {
             $base = '';
         }
-        return rtrim($base !== '' ? $base : self::DEFAULT_STORE, '/') . '/api/v1/feedback';
+        return rtrim($base !== '' ? $base : self::DEFAULT_STORE, '/');
     }
 
     /**
@@ -194,8 +204,16 @@ class PluginFeedback
     /** Sends the vote; failures (store unreachable, endpoint missing) are logged and never shown to the user. */
     public function send(array $payload): bool
     {
+        $status = $this->post(self::endpoint(), $payload, self::TIMEOUT);
+
+        return $status >= 200 && $status < 300;
+    }
+
+    /** @return int the HTTP status of the store's answer, 0 without one; what went wrong is in Matomo's log, without the content */
+    public function post(string $url, array $payload, int $timeout): int
+    {
         if (!$this->isEnabled()) {
-            return false;
+            return 0;
         }
         // Matomo's client also copies an incoming proxy chain (HTTP_VIA) into its Via header: leave it out.
         $via = $_SERVER['HTTP_VIA'] ?? null;
@@ -203,8 +221,8 @@ class PluginFeedback
         try {
             $response = ($this->transport)(
                 $this->transportMethod(),
-                self::endpoint(),
-                self::TIMEOUT,
+                $url,
+                $timeout,
                 self::USER_AGENT,
                 null,
                 null,
@@ -222,7 +240,7 @@ class PluginFeedback
         } catch (\Throwable $e) {
             // \Throwable: an \Error in Matomo's HTTP client (a TypeError when curl cannot start) would reach the user
             self::log(self::PLUGIN . ': feedback not sent: {message}', ['message' => $e->getMessage()]);
-            return false;
+            return 0;
         } finally {
             if ($via !== null) {
                 $_SERVER['HTTP_VIA'] = $via;
@@ -231,9 +249,8 @@ class PluginFeedback
         $status = (int) ($response['status'] ?? 0);
         if ($status < 200 || $status >= 300) {
             self::log(self::PLUGIN . ': feedback not accepted (HTTP {status})', ['status' => $status]);
-            return false;
         }
-        return true;
+        return $status;
     }
 
     /** A vote that fails is only logged: a failing logger (no container yet) must not turn it into an error either. */

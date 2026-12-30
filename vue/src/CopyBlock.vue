@@ -33,6 +33,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { copyText } from './clipboard';
 import { tr } from './text';
 
 export default defineComponent({
@@ -49,19 +50,7 @@ export default defineComponent({
   methods: {
     tr,
     async copy() {
-      let copied = true;
-      try {
-        await navigator.clipboard.writeText(this.code);
-      } catch (e) {
-        // no clipboard on http pages or without the permission: the old way
-        const field = document.createElement('textarea');
-        field.value = this.code;
-        field.style.position = 'fixed';
-        document.body.appendChild(field);
-        field.select();
-        copied = document.execCommand('copy');
-        field.remove();
-      }
+      const copied = await copyText(this.code);
       this.done = copied;
       this.failed = !copied;
       window.setTimeout(() => { this.done = false; }, 2500);

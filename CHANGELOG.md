@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.5.0
+
+- New: tell us right in the editor when something is wrong or missing. The form opens where you notice it: a wrong wording (tab "Texts"), a missing country or a new rule (tab "Legal regions"), a service
+  that is not in the list ("Add service"), or anything else through "Support" below the editor and after a thumb down.
+- Your Matomo server sends the report to Feinwerk, and only when you press "Send". The form lists everything that goes along: the versions of the plugin, of Consent Control Pro if you use it, of Matomo and, for super users, of PHP, your
+  browser, the interface language and where you opened it. The address of your Matomo, your websites, the settings of your banner and your user name do not go along.
+- An e-mail address is voluntary. If a report does not arrive, your text stays in the form, and you can copy it for the contact page.
+- `feedback = 0` in the section `[FeinwerkConsentControl]` of `config/config.ini.php` switches off the reports as well. "Support" then leads to the contact page as before.
+- Fixed: if your Matomo session had ended and you stayed on the page to save your work, the editor kept waiting with its buttons locked. It now says that saving did not work.
+- The banner on your website and its code stay the same: visitors see nothing of this.
+- API: `sendReport`.
+
 ## 5.4.0
 
 - New: you decide when the banner opens (tab "Settings", "The banner opens"). At once on the first visit as before, later, or not by itself. Existing banners keep opening at once.

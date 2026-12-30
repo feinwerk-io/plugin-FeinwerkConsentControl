@@ -22,7 +22,10 @@
       :placeholder="tr('UiSearchService')"
       :aria-label="tr('UiSearchService')"
     />
-    <ul class="fwcc-list fwcc-list--pick">
+    <ul
+      v-if="found.length"
+      class="fwcc-list fwcc-list--pick"
+    >
       <li
         v-for="template in found"
         :key="template.id"
@@ -39,7 +42,15 @@
         </button>
       </li>
     </ul>
-    <p v-if="!found.length">{{ tr('UiNothingFound') }}</p>
+    <p
+      v-else
+      class="fwcc-nothing"
+    >{{ tr('UiNothingFound') }}</p>
+    <ReportLink
+      place="services"
+      topic="service"
+      :detail="search"
+    />
     <template #footer>
       <button
         type="button"
@@ -52,13 +63,14 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
+import ReportLink from './ReportLink.vue';
 import SidePanel from './SidePanel.vue';
 import { categoryName, serviceName } from './model';
 import { tr } from './text';
 import { Category, Service } from './types';
 
 export default defineComponent({
-  components: { SidePanel },
+  components: { ReportLink, SidePanel },
   props: {
     open: { type: Boolean, required: true },
     templates: { type: Array as PropType<Service[]>, required: true },

@@ -293,6 +293,16 @@ export interface Look {
   view: string;
 }
 
+export interface FeedbackConfig {
+  enabled: boolean;
+  supportUrl: string;
+  version: string;
+  /** what goes along with a report by itself, by the name of the field */
+  along: Record<string, string | null>;
+  /** where the privacy policy speaks of reports */
+  privacyUrl: string;
+}
+
 export interface AppConfig {
   idSite: number;
   siteName: string;
@@ -305,8 +315,24 @@ export interface AppConfig {
   pages: Record<string, MatomoPage>;
   /** Matomo cannot tell where visitors are: no exception ever applies */
   lacksPlace: boolean;
-  feedback: { enabled: boolean; supportUrl: string; version: string };
+  feedback: FeedbackConfig;
 }
+
+export type ReportTopic = 'text' | 'region' | 'service' | 'fault' | 'other';
+export type ReportPlace = 'texts' | 'regions' | 'services' | 'vote' | 'support';
+
+/** a report while somebody writes it */
+export interface Report {
+  topic: ReportTopic;
+  place: ReportPlace;
+  /** language, country or service, by topic: a choice of another topic leaves the others alone */
+  details: Partial<Record<ReportTopic, string>>;
+  message: string;
+  email: string;
+}
+
+/** opens the form; provided by the page as fwccReport, null while reports are switched off */
+export type OpenReport = (place: ReportPlace, topic: ReportTopic, detail?: string) => void;
 
 /** what a field shows below itself */
 export interface Issue {

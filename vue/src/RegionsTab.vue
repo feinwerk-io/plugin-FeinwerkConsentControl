@@ -147,6 +147,10 @@
         />
       </div>
     </RegionCard>
+    <ReportLink
+      place="regions"
+      topic="region"
+    />
     <p class="fwcc-duty">{{ tr('UiRegionsDuty') }}</p>
   </div>
 </template>
@@ -157,6 +161,7 @@ import CheckBox from './CheckBox.vue';
 import FormRow from './FormRow.vue';
 import PageLink from './PageLink.vue';
 import RegionCard from './RegionCard.vue';
+import ReportLink from './ReportLink.vue';
 import StayNote from './StayNote.vue';
 import { api } from './api';
 import {
@@ -172,7 +177,7 @@ const FRANCE = 'fr-cnil';
 
 export default defineComponent({
   components: {
-    CheckBox, FormRow, PageLink, RegionCard, StayNote,
+    CheckBox, FormRow, PageLink, RegionCard, ReportLink, StayNote,
   },
   props: {
     config: { type: Object as PropType<Config>, required: true },

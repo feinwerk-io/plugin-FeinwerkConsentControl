@@ -6,8 +6,8 @@
 
   Feinwerk feedback kit: a question with thumbs up and down, sent through the plugin's API method
   sendFeedback (the Matomo server talks to Feinwerk, never the browser), and a support link in a new
-  tab. To reuse it in another plugin, change PLUGIN and the "fwcc-" class prefix; nothing else is
-  plugin specific.
+  tab; with "reports" it opens the plugin's own form for a report instead. To reuse it in another
+  plugin, change PLUGIN and the "fwcc-" class prefix; nothing else is plugin specific.
 -->
 <template>
   <!-- one row, never wrapped, the question cut with an ellipsis, borderless thumbs, a quiet Support
@@ -18,7 +18,7 @@
        beside it and stays alone where both have no room. Its title is for what the row cuts: a
        tooltip that opens by itself under a pointer that has just voted is in the way -->
   <div
-    v-if="feedback.enabled || feedback.supportUrl"
+    v-if="feedback.enabled || leads"
     ref="bar"
     class="fwcc-feedback"
     :class="{ 'is-voted': vote !== '', 'is-narrow': narrow, 'has-write-link': writes }"
@@ -64,26 +64,24 @@
         role="status"
         :title="(narrow && thanks) || undefined"
       ><template v-if="writes"><span class="fwcc-feedback__lead">{{
-        tr('FeedbackThanksDown') }}{{ ' ' }}</span><a
+        tr('FeedbackThanksDown') }}{{ ' ' }}</span><component
+          :is="reports ? 'button' : 'a'"
           ref="write"
           class="fwcc-feedback__write"
-          :href="feedback.supportUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="ignoreDoubleClick"
-        >{{ tr('FeedbackThanksDownLink') }}</a></template><template
+          v-bind="way"
+          @click="go($event, 'vote')"
+        >{{ tr('FeedbackThanksDownLink') }}</component></template><template
           v-else
         >{{ thanks }}</template></span>
     </template>
-    <a
-      v-if="feedback.supportUrl && !writes"
+    <component
+      :is="reports ? 'button' : 'a'"
+      v-if="leads && !writes"
       ref="support"
       class="fwcc-feedback__support"
-      :href="feedback.supportUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      :title="tr('SupportTitle')"
-      @click="ignoreDoubleClick"
+      v-bind="way"
+      :title="tr(reports ? 'ReportTitle' : 'SupportTitle')"
+      @click="go($event, 'support')"
     ><svg
       viewBox="0 0 24 24"
       width="14"
@@ -92,7 +90,7 @@
       focusable="false"
     ><circle cx="12" cy="12" r="9" /><path :d="helpPath" /></svg><span
       class="fwcc-feedback__word"
-    >{{ tr('Support') }}</span></a>
+    >{{ tr('Support') }}</span></component>
   </div>
 </template>
 
@@ -145,7 +143,10 @@ export default defineComponent({
       type: Object as PropType<FeedbackSettings>,
       default: () => ({ enabled: false, supportUrl: '', version: '' }),
     },
+    /** the page has a form for a report: support and "write to us" open it (event "report") */
+    reports: { type: Boolean, default: false },
   },
+  emits: ['report'],
   data() {
     return {
       vote: storedVote(this.topic, this.feedback.version) as '' | Vote,
@@ -177,7 +178,15 @@ export default defineComponent({
      * the question switched off since then there is no thanks, and the support link stays.
      */
     writes(): boolean {
-      return this.feedback.enabled && this.vote === 'down' && !!this.feedback.supportUrl;
+      return this.feedback.enabled && this.vote === 'down' && this.leads;
+    },
+    /** there is somewhere to write to: the form or the support page */
+    leads(): boolean {
+      return this.reports || !!this.feedback.supportUrl;
+    },
+    way(): Record<string, string> {
+      return this.reports ? { type: 'button' }
+        : { href: this.feedback.supportUrl, target: '_blank', rel: 'noopener noreferrer' };
     },
   },
   watch: {
@@ -232,9 +241,11 @@ export default defineComponent({
         thumb.dispatchEvent(new FocusEvent('focusout', left));
       });
     },
-    ignoreDoubleClick(event: MouseEvent): void {
+    go(event: MouseEvent, place: 'vote' | 'support'): void {
       if (Date.now() - this.votedAt < DOUBLE_CLICK) {
         event.preventDefault();
+      } else if (this.reports) {
+        this.$emit('report', place);
       }
     },
     send(vote: Vote, event: MouseEvent) {

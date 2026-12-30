@@ -97,8 +97,8 @@ export default defineComponent({
     /** classes for the panel and the backdrop, e.g. the page's scope for its own styles */
     scopeClass: { type: String, default: '' },
     /**
-     * where the focus goes when it opens: its first control ("first"), or the dialog itself
-     * ("panel") when that control acts on change
+     * where the focus goes when it opens: the control with the attribute data-start, else its first
+     * one ("first"), or the dialog itself ("panel") when that control acts on change
      */
     initialFocus: { type: String as PropType<'first'|'panel'>, default: 'first' },
     /** 'default' (about two thirds of the page) or 'narrow' (at most 560 px, short forms) */
@@ -145,7 +145,9 @@ export default defineComponent({
       document.addEventListener('keydown', this.onDocumentKeydown, true);
       this.$nextTick(() => {
         const panel = this.$refs.panel as HTMLElement | undefined;
-        const first = this.initialFocus === 'panel' ? undefined : this.focusables(true)[0];
+        const all = this.focusables(true);
+        const first = this.initialFocus === 'panel' ? undefined
+          : all.find((el) => el.hasAttribute('data-start')) || all[0];
         if (first) {
           first.focus();
         } else if (panel) {
@@ -209,7 +211,9 @@ export default defineComponent({
      */
     onDocumentKeydown(event: KeyboardEvent) {
       const panel = this.$refs.panel as HTMLElement | undefined;
-      if (!panel || panel.contains(event.target as Node)) {
+      // of several open panels the one on top answers
+      const isOnTop = opened[opened.length - 1] === this.requestClose;
+      if (!panel || !isOnTop || panel.contains(event.target as Node)) {
         return;
       }
       if (event.key === 'Escape') {

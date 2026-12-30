@@ -725,6 +725,7 @@ export default defineComponent({
         } catch (e) {
           if (isUnanswered(e)) {
             this.unheardDraft = sent;
+            throw e; // a check would not be answered either
           }
           // the list names the fields, in the language of the user
           if (errorText(e) !== tr('ErrorConflict') && await this.check() === 'done' && this.invalid) {

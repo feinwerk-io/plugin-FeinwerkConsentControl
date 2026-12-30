@@ -24,6 +24,11 @@
         class="fwcc-link"
         @click="$emit('reset')"
       >{{ tr('UiResetTexts') }}</button>
+      <ReportLink
+        place="texts"
+        topic="text"
+        :detail="`${names[language] || language} (${language})`"
+      />
     </LanguageTabs>
     <FormRow
       v-slot="{ id }"
@@ -94,6 +99,7 @@
 import { defineComponent, PropType } from 'vue';
 import FormRow from './FormRow.vue';
 import LanguageTabs from './LanguageTabs.vue';
+import ReportLink from './ReportLink.vue';
 import RichField from './RichField.vue';
 import { tr } from './text';
 import { Config, Issue, Look } from './types';
@@ -198,7 +204,9 @@ const GROUPS: TextGroup[] = [
 ];
 
 export default defineComponent({
-  components: { FormRow, LanguageTabs, RichField },
+  components: {
+    FormRow, LanguageTabs, ReportLink, RichField,
+  },
   props: {
     config: { type: Object as PropType<Config>, required: true },
     language: { type: String, required: true },

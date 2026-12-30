@@ -155,6 +155,8 @@
       topic="editor"
       :question="tr('FeedbackQuestion_editor')"
       :feedback="config.feedback"
+      :reports="config.feedback.enabled && !!site.id"
+      @report="fromRow"
     />
     <CreatePanel
       :open="creating"
@@ -173,6 +175,17 @@
       @yes="confirmed"
       @close="asking = ''"
     />
+    <!-- a new one each time: the panel opened last lies above the others -->
+    <ReportPanel
+      v-if="report"
+      :key="`report-${reports}`"
+      :id-site="site.id"
+      :report="report"
+      :feedback="config.feedback"
+      :names="config.languages"
+      @sent="isSent = true"
+      @closed="isReporting = false"
+    />
   </div>
 </template>
 
@@ -184,13 +197,16 @@ import ConfirmDialog, { closeQuestion } from './ConfirmDialog.vue';
 import CreatePanel from './CreatePanel.vue';
 import FeedbackBar from './FeedbackBar.vue';
 import PageLink from './PageLink.vue';
+import ReportPanel from './ReportPanel.vue';
 import { closeTopPanel } from './SidePanel.vue';
 import StatusBadge from './StatusBadge.vue';
 import { api } from './api';
 import {
   besideRetry, codeNote, dateTime, errorText, plain, tr,
 } from './text';
-import { AppConfig, Banner, BannerSummary } from './types';
+import {
+  AppConfig, Banner, BannerSummary, Report, ReportPlace, ReportTopic,
+} from './types';
 
 export default defineComponent({
   components: {
@@ -200,11 +216,15 @@ export default defineComponent({
     CreatePanel,
     FeedbackBar,
     PageLink,
+    ReportPanel,
     SiteSelector,
     StatusBadge,
   },
   props: {
     config: { type: Object as PropType<AppConfig>, required: true },
+  },
+  provide() {
+    return { fwccReport: this.config.feedback.enabled ? this.openReport : null };
   },
   data() {
     return {
@@ -224,6 +244,13 @@ export default defineComponent({
       about: null as BannerSummary | null,
       /** number of the newest request for a list; an older answer is dropped */
       asked: 0,
+      /** what somebody writes to Feinwerk; it stays until it is sent */
+      report: null as Report | null,
+      isSent: false,
+      /** the form is open */
+      isReporting: false,
+      /** how often the form was opened */
+      reports: 0,
     };
   },
   computed: {
@@ -266,7 +293,9 @@ export default defineComponent({
       return tr('UiChangedBy', dateTime(b.updatedAt, this.config.language), b.updatedBy);
     },
     warn(event: BeforeUnloadEvent) {
-      if (this.banner && this.dirty) {
+      // Matomo itself reloads the page when the session has ended
+      const isWriting = this.isReporting && !this.isSent && !!this.report?.message.trim();
+      if ((this.banner && this.dirty) || isWriting) {
         event.preventDefault();
         event.returnValue = '';
       }
@@ -394,6 +423,23 @@ export default defineComponent({
           this.correct();
         }
       }
+    },
+    openReport(place: ReportPlace, topic: ReportTopic, detail = '') {
+      const kept = this.isSent ? null : this.report;
+      const known = Array.from(detail).slice(0, 60).join(''); // the server takes no more
+      this.report = {
+        topic,
+        place,
+        details: { ...(kept ? kept.details : {}), ...(known ? { [topic]: known } : {}) },
+        message: kept ? kept.message : '',
+        email: kept ? kept.email : '',
+      };
+      this.isSent = false;
+      this.isReporting = true;
+      this.reports += 1;
+    },
+    fromRow(place: ReportPlace) {
+      this.openReport(place, place === 'vote' ? 'other' : 'fault');
     },
     /** The list shows what a click made whose answer got lost. */
     notCreated(isUnsure: boolean) {

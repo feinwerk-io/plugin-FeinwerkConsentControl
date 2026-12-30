@@ -17,6 +17,7 @@ use Piwik\Piwik;
 use Piwik\Plugin\Manager as PluginManager;
 use Piwik\Plugins\FeinwerkConsentControl\ConnectorInstaller\ConnectorInstaller;
 use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginFeedback;
+use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginReport;
 use Piwik\Plugins\FeinwerkConsentControl\Input\BadRequest;
 use Piwik\Plugins\FeinwerkConsentControl\Store\DecisionStore;
 use Piwik\Plugins\FeinwerkConsentControl\Presets\Templates;
@@ -473,6 +474,37 @@ class API extends \Piwik\Plugin\API
             Option::set(PluginFeedback::SERVER_OPTION, $server);
 
             return ['sent' => (new PluginFeedback())->send($payload)];
+        });
+    }
+
+    /**
+     * Sends a report a person has written in the editor to Feinwerk: a wrong wording, a country or a new rule that is missing, a missing or wrong service template,
+     * something that does not work, an idea. An AI client calls it only when a person has asked for it and has seen the text. The Matomo server sends it, never the browser.
+     * Besides these parameters go along: versions of Consent Control, Consent Control Pro and Matomo, the PHP version when a super user sends, browser family with major
+     * version and interface language. Not sent: address of this Matomo, website, settings of the banner, user name, visitor data. feedback = 0 in the section
+     * [FeinwerkConsentControl] of config.ini.php switches it off.
+     *
+     * @param int $idSite ID of the website the page shows; it is not sent
+     * @param string $topic "text" (wording or translation), "region" (country or new rule), "service" (missing or wrong service template), "fault" (something does not work) or "other"
+     * @param string $message the report, 10 to 2000 characters, plain text; no passwords and no data of visitors
+     * @param string $email address for questions back; empty: none
+     * @param string $place where the form was opened: "texts", "regions", "services", "vote", "support" or empty
+     * @param string $detail what it is about: the language of the wording ("Deutsch (de)"), the country or state, or the name of the service, at most 60 characters; empty: none
+     * @return array{sent: bool, reason: string} reason, when not sent: "off" (switched off), "wait" (less than a minute after the last report of this user), "full" (5 reports
+     *                                           of this Matomo in this hour, or the store takes no more for now), "email" (the store refuses the address), "failed" (not
+     *                                           delivered); else empty
+     */
+    public function sendReport(int $idSite, string $topic, string $message, string $email = '', string $place = '', string $detail = ''): array
+    {
+        return $this->run($idSite, static function () use ($topic, $message, $email, $place, $detail): array {
+            try {
+                $payload = PluginReport::payload(PluginReport::here(), $topic, $message, $email, $place, $detail);
+            } catch (\InvalidArgumentException $e) {
+                throw new BadRequest($e->getMessage());
+            }
+            $reason = (new PluginReport())->deliver(Piwik::getCurrentUserLogin(), $payload, time());
+
+            return ['sent' => $reason === '', 'reason' => $reason];
         });
     }
 

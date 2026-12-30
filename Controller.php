@@ -19,6 +19,7 @@ use Piwik\Plugin\ControllerAdmin;
 use Piwik\Plugin\Manager as PluginManager;
 use Piwik\Plugins\FeinwerkConsentControl\ConnectorInstaller\ConnectorInstaller;
 use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginFeedback;
+use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginReport;
 use Piwik\Plugins\FeinwerkConsentControl\Region\Place;
 use Piwik\Plugins\FeinwerkConsentControl\Ui\PreviewPage;
 use Piwik\Plugins\UserCountry\UserCountry;
@@ -110,10 +111,10 @@ class Controller extends ControllerAdmin
     }
 
     /**
-     * The feedback row below the editor: switch, address of the support, version of the plugin. The question never breaks the page: on any
-     * error the row stays away.
+     * The feedback row below the editor and the form for a report: switch, address of the support, version of the plugin, what goes along with a report
+     * and where the privacy policy speaks of it. The question never breaks the page: on any error the row stays away.
      *
-     * @return array{enabled: bool, supportUrl: string, version: string}
+     * @return array{enabled: bool, supportUrl: string, version: string, along: array<string, ?string>, privacyUrl: string}
      */
     private static function feedback(): array
     {
@@ -122,9 +123,11 @@ class Controller extends ControllerAdmin
                 'enabled' => PluginFeedback::enabled(),
                 'supportUrl' => PluginFeedback::supportUrl(ConnectorInstaller::pageLanguage()),
                 'version' => (string) PluginManager::getInstance()->getLoadedPlugin(PluginFeedback::PLUGIN)->getVersion(),
+                'along' => PluginReport::here(),
+                'privacyUrl' => PluginReport::privacyUrl(ConnectorInstaller::pageLanguage()),
             ];
         } catch (\Throwable $e) {
-            return ['enabled' => false, 'supportUrl' => '', 'version' => ''];
+            return ['enabled' => false, 'supportUrl' => '', 'version' => '', 'along' => [], 'privacyUrl' => ''];
         }
     }
 

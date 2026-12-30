@@ -102,6 +102,7 @@
 /* on the background of a note the link colour is hard to read: the colour of the text, with a line */
 .fwcc-note .fwcc-link,
 #content .fwcc-note a,
+.fwcc-sidepanel .fwcc-note a,
 .fwcc-issues.has-stops .fwcc-issues__toggle {
     color: inherit;
     text-decoration: underline;
@@ -243,6 +244,63 @@ button.fwcc-badge:focus-visible,
     color: var(--fwcc-muted);
     font-size: 13px;
     line-height: 1.5;
+}
+
+/* below a list or cards; beside other links it is one of them */
+.fwcc-tab > .fwcc-reportlink,
+.fwcc-sidepanel__body > .fwcc-reportlink {
+    display: block;
+    margin: 24px 0 0;
+}
+
+.fwcc-reportlink + .fwcc-duty,
+#content .fwcc-admin .fwcc-reportlink + p.fwcc-duty {
+    margin-top: 12px;
+}
+
+/* the thanks for a report; no room is kept for it before */
+.fwcc-said:empty {
+    margin: 0;
+}
+
+.fwcc-note .fwcc-buttons {
+    gap: 4px 20px;
+    margin-top: 8px;
+}
+
+/* a line of its own above the buttons of the panel */
+.fwcc-notsent {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.fwcc-sidepanel .btn[aria-disabled="true"] {
+    opacity: .65;
+    cursor: default;
+}
+
+/* what goes along with a report, line by line */
+.fwcc-along {
+    margin: 0 0 12px;
+}
+
+.fwcc-along div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 4px 0;
+}
+
+.fwcc-along dt {
+    flex: 0 0 210px;
+    color: var(--fwcc-muted);
+}
+
+.fwcc-along dd {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .fwcc-buttons {
@@ -752,6 +810,10 @@ button.fwcc-list__main {
 
 .fwcc-list--pick {
     margin-top: 12px;
+}
+
+.fwcc-sidepanel__body > .fwcc-nothing {
+    margin: 12px 0 0;
 }
 
 .fwcc-empty,

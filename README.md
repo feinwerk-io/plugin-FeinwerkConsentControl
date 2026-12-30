@@ -236,18 +236,31 @@ also has `filter_limit=-1`. The examples start after the address of your Matomo.
 | `getRegions` | `?module=API&method=FeinwerkConsentControl.getRegions&idSite=1&format=json` |
 | `getDecisions` | `?module=API&method=FeinwerkConsentControl.getDecisions&idSite=1&idBanner=1&from=2026-12-01&to=2026-12-31&limit=1000&filter_limit=-1&format=json` |
 | `getDecisionCounts` | `?module=API&method=FeinwerkConsentControl.getDecisionCounts&idSite=1&idBanner=1&from=2026-12-01&filter_limit=-1&format=json` |
+| `sendReport` | `?module=API&method=FeinwerkConsentControl.sendReport&idSite=1&topic=region&message=YOUR_REPORT&format=json` (goes to Feinwerk, see "Feedback and support") |
 | `deleteDecisions` | `?module=API&method=FeinwerkConsentControl.deleteDecisions&idSite=1&idBanner=1&id=ID_THE_VISITOR_NAMES&format=json` (cannot be undone) |
 
 To change a banner, read it with `getBanner`, change its `config`, check it with `checkDraft` and send it with `updateDraft` and the
 `draftRevision` you read. If somebody else has saved in the meantime, nothing is overwritten and the answer says so. Send methods that
-change something by POST, with your `token_auth` in the body or the Authorization header. `confirmed=1` of `publishBanner` is the same
+change something, and `sendReport`, by POST, with the parameters and your `token_auth` in the body (or the token in the Authorization header):
+what stands in an address ends up in log files. `confirmed=1` of `publishBanner` is the same
 confirmation as in the dialog: a person has checked the content.
 
 ## Feedback and support
 
-Below the editor you can tell us with one click whether the page helps you with your consent banner. Your vote goes from your Matomo server to
-Feinwerk together with the plugin and Matomo version, your browser family and the interface language, nothing else. To switch the question
-off, add to `config/config.ini.php`:
+**Something is wrong or missing?** Tell us right in the editor, for example a wrong wording (tab "Texts"), a missing country or a new rule (tab
+"Legal regions"), a service that is not in the list ("Add service") or a fault ("Support" below the editor). An e-mail address is voluntary. For
+help with your banner, the form also leads to our contact page.
+
+Your Matomo server sends the report to Feinwerk when you press "Send", never before. Besides what you write, these go along: the versions of the
+plugin, of Consent Control Pro if you use it, of Matomo and, for super users, of PHP, your browser with its major version, the interface language and where you
+opened the form. The form shows them before you send. The address of your Matomo, your websites, the settings of the banner, your user name and data of your
+visitors do not go along. Our store sees the IP address of your server, as with every request, and uses it in hashed form
+to limit the number of reports. How we handle reports: [privacy policy](https://plugins.feinwerk.io/en/privacy#reports).
+
+Below the editor you can also tell us with one click whether the page helps you with your consent banner. Your vote goes from your Matomo server to
+Feinwerk together with the plugin and Matomo version, your browser family and the interface language, nothing else.
+
+To switch off reports and the question, add to `config/config.ini.php`:
 
 ```ini
 [FeinwerkConsentControl]
