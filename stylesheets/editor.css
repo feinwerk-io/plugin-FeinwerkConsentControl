@@ -513,6 +513,11 @@ button.fwcc-badge:focus-visible,
     margin: 0 0 12px;
 }
 
+#content .fwcc-admin p.fwcc-row__help.fwcc-textgroup__help {
+    margin: -8px 0 14px;
+    padding: 0;
+}
+
 #content .fwcc-tab h3,
 .fwcc-sidepanel h3 {
     margin: 0 0 12px;
@@ -1258,6 +1263,16 @@ pre.fwcc-copy__code code {
 }
 
 /* ---- preview ---- */
+/* Matomo gives every section of its administration a margin */
+.fwcc-admin .fwcc-preview {
+    margin-top: 0;
+}
+
+#content .fwcc-admin p.fwcc-row__help.fwcc-preview__height {
+    margin: 0 0 8px;
+    padding: 0;
+}
+
 .fwcc-preview__tools {
     --fwcc-segmented-height: 28px;
     --fwcc-segmented-font: 13px;

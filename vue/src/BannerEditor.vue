@@ -214,6 +214,7 @@
           :config="preview"
           :color-mode="config.design.colorMode"
           :language="language"
+          :ui-language="app.language"
           :open="previewOpen"
           :look="tab === 'texts' ? look : null"
           @close="closePreview"
@@ -329,8 +330,8 @@ import TextsTab from './TextsTab.vue';
 import { api } from './api';
 import {
   addCategory, addLanguage, addService, categoriesOf, categoryName, clone, covers, emptyCategory,
-  emptyService, fillTexts, fitLanguages, languageFor, languagesOf, moveReferences, placeOf,
-  removeCategory, removeLanguage, removeService, serviceName,
+  emptyService, fillTexts, fitLanguages, isCovered, languageFor, languagesOf, moveReferences,
+  placeOf, removeCategory, removeLanguage, removeService, serviceName,
 } from './model';
 import {
   besideRetry, codeNote, errorIssue, errorLine, errorText, hintIssue, isUnanswered, summary, tr,
@@ -365,7 +366,7 @@ export default defineComponent({
     TextsTab,
   },
   provide() {
-    return { fwccIssues: () => (this as unknown as { issues: Issue[] }).issues };
+    return { fwccIssues: () => (this as unknown as { fieldIssues: Issue[] }).fieldIssues };
   },
   props: {
     app: { type: Object as PropType<AppConfig>, required: true },
@@ -436,6 +437,10 @@ export default defineComponent({
     };
   },
   computed: {
+    /** what the fields say; the list above the tabs waits for the server's next answer */
+    fieldIssues(): Issue[] {
+      return this.issues.filter((i) => i.level !== 'warn' || !isCovered(this.config, i.path));
+    },
     invalid(): boolean {
       return this.issues.some((i) => i.level === 'error');
     },
@@ -918,6 +923,7 @@ export default defineComponent({
         const templates = await api.textTemplates(this.banner.idSite, [language]);
         const { privacyUrl, imprintUrl } = this.config.texts[language];
         this.config.texts[language] = { ...templates[language].texts, privacyUrl, imprintUrl };
+        this.config.introCovers[language] = [];
       });
     },
     manageLanguages() {

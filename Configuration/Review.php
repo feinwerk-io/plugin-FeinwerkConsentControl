@@ -78,7 +78,7 @@ final class Review
             $missing += $profiles ? ['profilesNoteMissing' => 'profilesNote'] : [];
             $missing += $config['design']['closeButton'] ? ['closeNoteMissing' => 'closeNote'] : [];
             foreach ($missing as $code => $name) {
-                if (trim($texts[$name]) === '') {
+                if (trim($texts[$name]) === '' && !in_array($name, $config['introCovers'][$language], true)) {
                     $this->add($code, "texts.$language.$name", [$language]);
                 }
             }

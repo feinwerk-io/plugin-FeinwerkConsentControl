@@ -401,6 +401,7 @@ export function addLanguage(
   const links = ['privacyUrl', 'imprintUrl'];
   config.texts[language] = { ...template.texts };
   links.forEach((name) => { config.texts[language][name] = config.texts[from][name]; });
+  config.introCovers[language] = [];
   config.categories.forEach((c) => {
     c.texts[language] = clone(template.categories[c.id] || c.texts[from]);
   });
@@ -416,6 +417,7 @@ export function removeLanguage(config: Config, language: string): void {
     return;
   }
   delete config.texts[language];
+  delete config.introCovers[language];
   config.categories.forEach((c) => { delete c.texts[language]; });
   config.services.forEach((s) => { delete s.texts[language]; });
 }
@@ -423,6 +425,15 @@ export function removeLanguage(config: Config, language: string): void {
 /** Whether a field with this path is the place of a problem, itself or something inside it. */
 export function covers(field: string, path: string): boolean {
   return field !== '' && (path === field || path.indexOf(`${field}.`) === 0);
+}
+
+/**
+ * Whether the owner says that the introduction already has the note with this path: then its hint
+ * goes at once, not only with the server's next answer.
+ */
+export function isCovered(config: Config, path: string): boolean {
+  const [root, language, name] = path.split('.');
+  return root === 'texts' && (config.introCovers[language] || []).indexOf(name) >= 0;
 }
 
 /** An address the banner may link to; the same rule as on the server, which has the last word. */

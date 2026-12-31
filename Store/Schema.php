@@ -32,6 +32,12 @@ final class Schema
         return Common::prefixTable($name);
     }
 
+    /** @return string[] of all banners of this Matomo, also of those that are offline or deleted */
+    public static function publicIds(): array
+    {
+        return array_column(Db::fetchAll('SELECT public_id FROM ' . self::table(self::BANNER)), 'public_id');
+    }
+
     public static function create(): void
     {
         // live_version 0: not published. matomo_url: where the last publisher had opened Matomo. code_version: since this version the code for the website is as it is now. A deleted banner keeps its row until the last record of a decision is gone.

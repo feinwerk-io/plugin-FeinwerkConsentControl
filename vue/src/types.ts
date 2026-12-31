@@ -88,6 +88,8 @@ export interface Config {
   regions: string[];
   proof: { mode: string; retentionMonths: number };
   texts: Record<string, Record<string, string>>;
+  /** by language: the notes the own introduction already has, so nobody has to be told of them */
+  introCovers: Record<string, string[]>;
   categories: Category[];
   services: Service[];
   code: Code;

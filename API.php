@@ -43,7 +43,8 @@ use Piwik\Version;
  * google {enabled, waitForUpdate: ms, adsDataRedaction, urlPassthrough, map: {ad_storage: id of a category or service, ...}}, matomo {mode:
  * off|cookieless|consent, service: id of the service whose consent counts for Matomo (empty with cookieless: Matomo measures without cookies for
  * good and nobody is asked about it)}, proof {mode: off|anonymous|id, retentionMonths}, texts {language: {title, intro, accept, reject, ...}},
- * categories [{id, required, texts: {language: {title, description}}, code}], services [{id, category, provider, address, countries: ["IE"],
+ * introCovers {language: [transferNote|profilesNote|closeNote]} (the notes your own intro already contains, so that their texts may stay empty: it only ends the hint that they
+ * are missing), categories [{id, required, texts: {language: {title, description}}, code}], services [{id, category, provider, address, countries: ["IE"],
  * privacyUrl, profiles, priority: lower starts first, dependsOn: [ids], reloadOnRevoke, texts: {language: {name, purpose, retention, recipients,
  * transfer, intro}}, storage: [{type: cookie|local|session|indexeddb, match: exact|wildcard|regex, name, domain, path, duration: "13mo"}],
  * scripts: [https addresses], code}], code. "code" is JavaScript per event: active, beforeGrant, afterGrant, beforeRevoke, afterRevoke. The easiest way: read

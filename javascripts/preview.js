@@ -18,6 +18,8 @@
     var pushState = window.history.pushState;
     var replaceState = window.history.replaceState;
     var focus = HTMLElement.prototype.focus;
+    var drawn = null; // what sees the banner draw itself anew
+    var measuring = 0;
     var showModal = window.HTMLDialogElement && window.HTMLDialogElement.prototype.showModal;
 
     // While somebody types in the editor, a new banner in the frame must not take the focus.
@@ -66,6 +68,35 @@
         document.documentElement.lang = data.language;
         showSample(data.config);
         window.fwConsentRuntime.start(data.config);
+        watch();
+    }
+
+    // The editor says how much of the page a bar covers, so it has to hear how high the banner is. Where the text does not fit and scrolls, the height it would need counts:
+    // otherwise a shorter text would seem to change nothing.
+    function watch() {
+        var host = document.querySelector('[data-fw-consent-banner]');
+        if (drawn) {
+            drawn.disconnect();
+        }
+        drawn = new Observer(measureSoon);
+        if (host && host.shadowRoot) {
+            drawn.observe(host.shadowRoot, { childList: true, subtree: true });
+        }
+        measureSoon();
+    }
+
+    function measureSoon() {
+        cancelAnimationFrame(measuring);
+        measuring = requestAnimationFrame(measure);
+    }
+
+    function measure() {
+        var host = document.querySelector('[data-fw-consent-banner]');
+        var box = host && host.shadowRoot && host.shadowRoot.querySelector('.w:not(.settings) .d'); // somebody can open the settings in the picture
+        var text = box && box.querySelector('.c');
+        var hidden = text ? text.scrollHeight - text.clientHeight : 0;
+        // one pixel comes from rounding
+        window.parent.postMessage('fwConsentPreviewHeight:' + (box ? box.offsetHeight + (hidden > 1 ? hidden : 0) : 0), '*');
     }
 
     // Where the banner does not open by itself, visitors meet only the placeholder of something blocked: so the page has a blocked frame.
@@ -103,6 +134,7 @@
     }
 
     window.addEventListener('message', onMessage);
+    window.addEventListener('resize', measureSoon);
 
     [window, document].forEach(function (target) {
         var add = target.addEventListener;

@@ -46,6 +46,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   const isCookieless = matomo.mode === 'cookieless';
   const [lock, allow] = isCookieless ? CALLS.cookieless : CALLS.consent;
   let level = ''; // '', 'exempt' or 'granted'
+  let since = 0; // the time of the choice that has given the consent to the trackers
   let queued = null; // our entry in _paq that gives the consent
   let isExemption = mayExempt ? null : false; // null: Matomo has not answered yet
   let isStarted = false;
@@ -233,8 +234,9 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   function grant(tracker) {
     if (remove(opened, tracker)) {
       tellQuietly(tracker, report); // it already measures
-      if (!isCookieless && !tracker.hasConsent()) {
-        allowIt(tracker);
+      // what an opt-out in Matomo has taken from it does not come back when the visitor takes the opt-out back
+      if (!tracker.areCookiesEnabled() || (!isCookieless && !tracker.hasConsent())) {
+        tellQuietly(tracker, allowIt);
       }
       return;
     }
@@ -408,11 +410,13 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     hasObjected,
     reach,
 
-    // whether what this tracker of the website builds now also leaves now: not while it waits for the consent, and not after an opt-out
-    isSending: (tracker) => isOwn(tracker) && tracker.hasConsent(),
+    // Whether what this tracker of the website builds now also leaves now: not while it waits for the consent, and not after an opt-out. The tracker notices one
+    // from another tab only when it sends. Until then what it builds would wait, and go out later although the visitor has refused meanwhile.
+    isSending: (tracker) => isOwn(tracker) && tracker.hasConsent() && !optOuts().length,
 
     // Whether Matomo may hear what the visitor has allowed: nothing about whoever is measured without consent in France, or may be. That is for counting alone.
-    mayTell: () => level === 'granted' || isExemption === false,
+    // Whoever has agreed is not one of them, also while an opt-out holds the consent back. Matomo sends nothing then.
+    mayTell: () => level === 'granted' || isHeld || isExemption === false,
 
     // What Matomo has answered: whether this visitor may be measured without consent. It counts from the next update() on.
     exempt(isOn, hybrid) {
@@ -450,11 +454,19 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
         const next = isAllowed && !optedOut ? 'granted' : isExemption && !hasObjected() ? 'exempt' : '';
         const before = level;
         isHeld = false;
-        // a tracker that has lost it: the visitor had opted out in Matomo and has now chosen again
-        if (next === 'granted' && (before !== next || (!isCookieless && trackers().some((tracker) => !tracker.hasConsent())))) {
-          level = give() ? next : before;
+        // A tracker can have lost it: the visitor had opted out in Matomo and has now chosen again. The opt-out also takes the cookies from Matomo. To take it
+        // back does not bring them again, and the page may have switched them off itself, so only a new choice does.
+        const lost = next === 'granted' && before === next
+          ? trackers().filter((tracker) => (time !== since && !tracker.areCookiesEnabled()) || (!isCookieless && !tracker.hasConsent())) : [];
+        if (next === 'granted' && (before !== next || lost.length)) {
+          lost.forEach((tracker) => remove(reported, tracker));
+          if (give()) {
+            level = next;
+            since = time;
+          }
           return;
         }
+        since = time;
         level = next;
         if (before === 'granted' && next !== before) {
           takeBack(optedOut || !time, next === 'exempt');

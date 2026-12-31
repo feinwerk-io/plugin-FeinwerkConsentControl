@@ -13,6 +13,7 @@ use Piwik\Container\StaticContainer;
 use Piwik\Option;
 use Piwik\Piwik;
 use Piwik\Plugins\FeinwerkConsentControl\Feedback\PluginFeedback;
+use Piwik\Plugins\FeinwerkConsentControl\Publish\Files;
 use Piwik\Plugins\FeinwerkConsentControl\Publish\Publisher;
 use Piwik\Plugins\FeinwerkConsentControl\Region\Measuring;
 use Piwik\Plugins\FeinwerkConsentControl\Store\BannerStore;
@@ -63,14 +64,24 @@ class FeinwerkConsentControl extends \Piwik\Plugin
     public function uninstall()
     {
         try {
-            foreach (StaticContainer::get(BannerStore::class)->published() as $banner) {
-                StaticContainer::get(Publisher::class)->remove($banner['publicId']);
+            foreach (Schema::publicIds() as $publicId) {
+                $this->deleteFile(Files::name($publicId));
+                $this->deleteFile(Files::name($publicId, true));
             }
         } catch (\Throwable $e) {
             // the tables go in any case
         }
         Schema::drop();
         Option::deleteLike(PluginFeedback::THROTTLE_OPTION_PREFIX . '%');
+    }
+
+    private function deleteFile(string $name): void
+    {
+        try {
+            (new Files())->delete($name);
+        } catch (\Throwable $e) {
+            // it is gone, only somebody who wanted to hear of it has failed: the next one
+        }
     }
 
     public function getJavaScriptFiles(&$files): void

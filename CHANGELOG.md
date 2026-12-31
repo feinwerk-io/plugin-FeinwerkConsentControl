@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.8.0
+
+- New: does your own text in the first view already say that data leaves the European Economic Area, that services build profiles, or what the X means? Then tick "My text in the first view already says this" below the
+  empty field (tab "Texts", "Notes that appear only when they apply"), and the hint about it goes away. You decide this for each language.
+- New: above the preview you can read how many pixels high a bar is and how much of the screen it covers, on a computer and on a phone. If the bar needs more than the screen has, that stands there as well.
+  So you see at once what a shorter text or the compact bar changes.
+- API: `introCovers` in the configuration of a banner names, for each language, the notes your own introduction contains.
+- Fixed: a visitor who had agreed, objected in Matomo's own opt-out form, took that back and then agreed once more on the same page got Matomo's cookies only from the next page on. Now they come at once.
+  Published banners get the correction with the update.
+- Fixed: with the exemption for France, the choice of a visitor could be missing at the visit in Consent Control Pro when an objection for the whole domain had stood against it and the visitor took that back in Matomo.
+- Fixed: a visit in Consent Control Pro could show a consent although the visitor had refused in the end. That took an objection in Matomo from another tab, then "Accept all", then "Reject all" on the same page.
+- Fixed: whoever uninstalled the plugin with a PHP version older than 8.1 kept the files of the published banners in Matomo's folder `js/`. Now they go as well.
+
 ## 5.7.0
 
 - New: the compact bar covers less of your page, so that the first buttons of the page stay free (tab "Appearance", form "Bar"). The heading is then only there for screen readers, and the way to the settings

@@ -46,6 +46,10 @@
         :options="places"
       />
     </div>
+    <p
+      v-if="heightText"
+      class="fwcc-row__help fwcc-preview__height"
+    >{{ heightText }}</p>
     <div
       ref="stage"
       class="fwcc-preview__stage"
@@ -76,7 +80,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import SegmentedSwitch, { SegmentedOption } from './SegmentedSwitch.vue';
-import { tr } from './text';
+import { percent, tr } from './text';
 import { Look } from './types';
 
 /** the exception for the signal of the browser, also the visitor who sends it */
@@ -94,6 +98,8 @@ export default defineComponent({
     config: { type: Object as PropType<Record<string, unknown> | null>, default: null },
     colorMode: { type: String, required: true },
     language: { type: String, required: true },
+    /** of the user, not of the banner */
+    uiLanguage: { type: String, default: '' },
     /** on a narrow window the preview covers the form while it is open */
     open: { type: Boolean, default: false },
     /** what to show for the text somebody writes, null: what was there before */
@@ -110,6 +116,8 @@ export default defineComponent({
       /** the choice before the look of a text took its place */
       before: null as Look | null,
       ready: false,
+      /** what the banner in the frame needs, in its own pixels; 0: it shows none */
+      height: 0,
       width: 500,
       observer: null as ResizeObserver | null,
     };
@@ -144,6 +152,18 @@ export default defineComponent({
     },
     regions(): string[] {
       return ((this.config || {}).regions || []) as string[];
+    },
+    /** A bar covers the page over its whole width, so its height says how much stays free. */
+    heightText(): string {
+      const design = ((this.config || {}).design || {}) as Record<string, unknown>;
+      if (design.layout !== 'bar' || this.view !== 'first' || !this.height) {
+        return '';
+      }
+      const { width, height } = this.size;
+      if (this.height > height) {
+        return tr('UiPreviewHeightFull', this.height, height);
+      }
+      return tr('UiPreviewHeight', this.height, percent(this.height / height, this.uiLanguage), width, height);
     },
     /** what the picture alone does not say */
     remark(): string {
@@ -256,7 +276,13 @@ export default defineComponent({
     },
     onMessage(event: MessageEvent) {
       const frame = this.$refs.frame as HTMLIFrameElement | undefined;
-      if (frame && event.source === frame.contentWindow && event.data === 'fwConsentPreviewReady') {
+      if (!frame || event.source !== frame.contentWindow) {
+        return;
+      }
+      const [, height] = /^fwConsentPreviewHeight:(\d{1,5})$/.exec(String(event.data)) || [];
+      if (height) {
+        this.height = Number(height);
+      } else if (event.data === 'fwConsentPreviewReady') {
         this.ready = true;
         this.send();
       }

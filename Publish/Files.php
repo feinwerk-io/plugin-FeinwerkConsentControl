@@ -16,7 +16,8 @@ use Piwik\SettingsPiwik;
 
 /**
  * Where the files of the banners are and how they get there. While the plugin is switched off or being removed, Matomo does not know its
- * configuration: then the entries it would fall back to count, so the files are still found.
+ * configuration: then the entries it would fall back to count, so the files are still found. An uninstall uses this class, also with a version of PHP that is too old for the plugin, so PHP 7.2
+ * can read it.
  */
 class Files
 {
@@ -26,9 +27,13 @@ class Files
     public const WEB_DIR = 'FeinwerkConsentControl.webDir';
     public const PREFIX = 'fwcc_';
 
+    /** @var object|null */
+    private $container;
+
     /** @param object|null $container with has() and get(); null: Matomo's */
-    public function __construct(private readonly ?object $container = null)
+    public function __construct($container = null)
     {
+        $this->container = $container;
     }
 
     private function folder(string ...$entries): string

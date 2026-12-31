@@ -55,40 +55,54 @@
       @toggle="open[group.key] = $event.target.open"
     >
       <component :is="group.fold ? 'summary' : 'h3'">{{ tr(`UiTexts_${group.key}`) }}</component>
+      <p
+        v-if="group.key === 'notes'"
+        class="fwcc-row__help fwcc-textgroup__help"
+      >{{ tr('UiTextsNotesHelp') }}</p>
       <div class="fwcc-grid">
         <FormRow
           v-for="field in group.fields"
           :key="field.name"
-          v-slot="{ id }"
           :label="tr(`UiText_${field.name}`)"
           :help="helpOf(field.name)"
           :path="`texts.${language}.${field.name}`"
           :wide="!!field.rows"
           @focusin="$emit('look', field.look || null)"
         >
-          <RichField
-            v-if="field.rich"
-            :id="id"
-            v-model="draft.texts[language][field.name]"
-            :rows="field.rows"
-            :placeholders="field.placeholders"
-            :settings-link="field.name === 'intro'"
-          />
-          <textarea
-            v-else-if="field.rows"
-            :id="id"
-            v-model="draft.texts[language][field.name]"
-            :rows="field.rows"
-            class="browser-default fwcc-input"
-          />
-          <input
-            v-else
-            :id="id"
-            v-model="draft.texts[language][field.name]"
-            :type="field.url ? 'url' : 'text'"
-            :placeholder="field.url ? 'https://' : undefined"
-            class="browser-default fwcc-input"
-          />
+          <template #default="{ id }">
+            <RichField
+              v-if="field.rich"
+              :id="id"
+              v-model="draft.texts[language][field.name]"
+              :rows="field.rows"
+              :placeholders="field.placeholders"
+              :settings-link="field.name === 'intro'"
+            />
+            <textarea
+              v-else-if="field.rows"
+              :id="id"
+              v-model="draft.texts[language][field.name]"
+              :rows="field.rows"
+              class="browser-default fwcc-input"
+            />
+            <input
+              v-else
+              :id="id"
+              v-model="draft.texts[language][field.name]"
+              :type="field.url ? 'url' : 'text'"
+              :placeholder="field.url ? 'https://' : undefined"
+              class="browser-default fwcc-input"
+            />
+          </template>
+          <template #more>
+            <CheckBox
+              v-if="field.note && mayCover(field.name)"
+              :model-value="isCovered(field.name)"
+              :label="tr('UiIntroCovers')"
+              :name="`${tr(`UiText_${field.name}`)}: ${tr('UiIntroCovers')}`"
+              @update:model-value="cover(field.name, $event)"
+            />
+          </template>
         </FormRow>
       </div>
     </component>
@@ -97,6 +111,7 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
+import CheckBox from './CheckBox.vue';
 import FormRow from './FormRow.vue';
 import LanguageTabs from './LanguageTabs.vue';
 import ReportLink from './ReportLink.vue';
@@ -109,6 +124,8 @@ interface TextField {
   rows?: number;
   rich?: boolean;
   url?: boolean;
+  /** what it says can also stand in the introduction: then it is no problem that it is empty */
+  note?: boolean;
   placeholders?: string[];
   /** where the preview shows it, when not in the first view for everybody */
   look?: Look;
@@ -145,9 +162,15 @@ const GROUPS: TextGroup[] = [
   {
     key: 'notes',
     fields: [
-      { name: 'transferNote', rows: 3, rich: true },
-      { name: 'profilesNote', rows: 2, rich: true },
-      { name: 'closeNote', rows: 2, rich: true },
+      {
+        name: 'transferNote', rows: 3, rich: true, note: true,
+      },
+      {
+        name: 'profilesNote', rows: 2, rich: true, note: true,
+      },
+      {
+        name: 'closeNote', rows: 2, rich: true, note: true,
+      },
       { name: 'gpcNote', rows: 3, look: { place: 'us-gpc', view: 'settings' } },
       { name: 'gpcDone', rows: 1, look: { place: 'us-gpc', view: 'first' } },
     ],
@@ -205,7 +228,7 @@ const GROUPS: TextGroup[] = [
 
 export default defineComponent({
   components: {
-    FormRow, LanguageTabs, ReportLink, RichField,
+    CheckBox, FormRow, LanguageTabs, ReportLink, RichField,
   },
   props: {
     config: { type: Object as PropType<Config>, required: true },
@@ -217,7 +240,11 @@ export default defineComponent({
   /** look: what the preview has to show for the field somebody writes in */
   emits: ['language', 'languages', 'reset', 'look'],
   data() {
-    return { open: {} as Record<string, boolean> };
+    return {
+      open: {} as Record<string, boolean>,
+      /** the notes whose tick was taken back: it stays until the hint is there again */
+      offered: [] as string[],
+    };
   },
   computed: {
     groups(): TextGroup[] {
@@ -246,6 +273,23 @@ export default defineComponent({
   },
   methods: {
     tr,
+    isCovered(name: string): boolean {
+      return this.config.introCovers[this.language].indexOf(name) >= 0;
+    },
+    /** Only where the empty field was a problem: with the hint, and afterwards to take it back. */
+    mayCover(name: string): boolean {
+      const { language } = this;
+      const path = `texts.${language}.${name}`;
+      return !(this.config.texts[language][name] || '').trim()
+        && (this.isCovered(name) || this.offered.indexOf(path) >= 0
+          || this.issues.some((issue) => issue.path === path));
+    },
+    cover(name: string, isCovered: boolean) {
+      const { introCovers } = this.draft;
+      const others = introCovers[this.language].filter((other) => other !== name);
+      introCovers[this.language] = isCovered ? others.concat(name) : others;
+      this.offered.push(`texts.${this.language}.${name}`);
+    },
     helpOf(name: string): string {
       const { layout, compact } = this.config.design;
       if (name === 'title' && layout === 'bar' && compact) {

@@ -37,6 +37,8 @@ final class ConfigValidator
     private const MAX_LANGUAGES = 40;
     private const MAX_CATEGORIES = 12;
     private const MAX_SERVICES = 80;
+    /** the texts for the first view that the own introduction can make needless, see introCovers */
+    public const NOTES = ['transferNote', 'profilesNote', 'closeNote'];
     private const MAX_STORAGE = 80;
     private const MAX_SCRIPTS = 10;
     private const MAX_CODE = 20000;
@@ -63,7 +65,7 @@ final class ConfigValidator
 
     private function config($raw): array
     {
-        $in = $this->object('', $raw, ['schema', 'defaultLanguage', 'operator', 'behaviour', 'regions', 'design', 'google', 'matomo', 'proof', 'texts', 'categories', 'services', 'code']);
+        $in = $this->object('', $raw, ['schema', 'defaultLanguage', 'operator', 'behaviour', 'regions', 'design', 'google', 'matomo', 'proof', 'texts', 'introCovers', 'categories', 'services', 'code']);
         if (!is_array($raw)) {
             return [];
         }
@@ -79,6 +81,7 @@ final class ConfigValidator
             'google' => [], 'matomo' => [], // need the services
             'proof' => $this->proof($in['proof'] ?? []),
             'texts' => [],
+            'introCovers' => $this->introCovers($in['introCovers'] ?? [], $languages),
             'categories' => [],
             'services' => [],
             'code' => $this->code('code', $in['code'] ?? []),
@@ -121,6 +124,25 @@ final class ConfigValidator
         }
 
         return $languages;
+    }
+
+    /** @return array<string, string[]> by language: the notes that the introduction itself has, so nobody has to be told that they are missing */
+    private function introCovers($raw, array $languages): array
+    {
+        $in = $this->object('introCovers', $raw, null);
+        foreach (array_diff(array_map('strval', array_keys($in)), $languages) as $unknown) {
+            $this->fail("introCovers.$unknown", 'language', 'is not a language of this banner (' . implode(', ', $languages) . ')');
+        }
+        $out = [];
+        foreach ($languages as $language) {
+            $notes = [];
+            foreach ($this->items("introCovers.$language", $in[$language] ?? [], count(self::NOTES)) as $i => $note) {
+                $notes[] = $this->oneOf("introCovers.$language.$i", $note, self::NOTES, '');
+            }
+            $out[$language] = array_values(array_intersect(self::NOTES, $notes)); // always in the same order, each of them once
+        }
+
+        return $out;
     }
 
     private function behaviour($raw): array

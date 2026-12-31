@@ -205,6 +205,11 @@ export function number(value: number, language: string): string {
   return new Intl.NumberFormat(language || undefined).format(value);
 }
 
+/** 0.106 is "11 %" in German and "11%" in English. */
+export function percent(share: number, language: string): string {
+  return new Intl.NumberFormat(language || undefined, { style: 'percent' }).format(share);
+}
+
 /** What was typed or chosen in the field an event comes from. */
 export function valueOf(event: Event): string {
   return (event.target as HTMLInputElement).value;
