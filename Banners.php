@@ -371,6 +371,7 @@ class Banners
             'gpcOnly' => Piwik::translate('FeinwerkConsentControl_UiWordingGpc'),
             'exemptOnly' => Piwik::translate('FeinwerkConsentControl_UiWordingExempt'),
             'fill' => Piwik::translate('FeinwerkConsentControl_UiWordingFill'),
+            'spoken' => Piwik::translate('FeinwerkConsentControl_UiWordingSpoken'),
         ], [self::class, 'nameIn']);
 
         return [

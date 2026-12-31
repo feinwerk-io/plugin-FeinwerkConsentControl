@@ -46,6 +46,7 @@ export type Colors = Record<string, string>;
 export interface Design {
   layout: string;
   position: string;
+  compact: boolean;
   colorMode: string;
   closeButton: boolean;
   reopen: string;

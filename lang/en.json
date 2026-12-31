@@ -275,6 +275,8 @@
         "UiColor_text": "Text",
         "UiColors_dark": "Colours, dark",
         "UiColors_light": "Colours, light",
+        "UiCompact": "Compact bar",
+        "UiCompactHelp": "Covers less of the page. How low the bar gets depends on your text: the shorter, the lower. The heading is only there for screen readers, and the way to the settings becomes a link beside the privacy policy and the legal notice.",
         "UiContainersFailed": "These containers of the Tag Manager could not be written again: %s. Matomo tries it again every hour. Publishing the container in the Tag Manager does it at once.",
         "UiCookieDomain": "Valid for this domain and its subdomains",
         "UiCookieDomainHelp": "Empty: only for the address the visitor is on, for example www.example.org.",
@@ -691,6 +693,7 @@
         "UiWordingFill": "In the placeholder, {service} and {provider} are replaced by the name of the blocked service and its provider.",
         "UiWordingGpc": "Only for visitors whose browser sends Global Privacy Control",
         "UiWordingHelp": "Downloads a text file with the texts this version shows to your visitors, to go with the record.",
-        "UiWordingMade": "This file was created on %1$s UTC with Feinwerk Consent Control %2$s from the stored settings of this version. The version was published with Feinwerk Consent Control %3$s. If the two numbers differ, details may differ from what was shown at that time."
+        "UiWordingMade": "This file was created on %1$s UTC with Feinwerk Consent Control %2$s from the stored settings of this version. The version was published with Feinwerk Consent Control %3$s. If the two numbers differ, details may differ from what was shown at that time.",
+        "UiWordingSpoken": "Not visible, only for screen readers"
     }
 }

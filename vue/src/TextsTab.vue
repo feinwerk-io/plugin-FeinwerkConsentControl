@@ -61,7 +61,7 @@
           :key="field.name"
           v-slot="{ id }"
           :label="tr(`UiText_${field.name}`)"
-          :help="field.name === 'intro' ? tr('UiParagraphHelp') : ''"
+          :help="helpOf(field.name)"
           :path="`texts.${language}.${field.name}`"
           :wide="!!field.rows"
           @focusin="$emit('look', field.look || null)"
@@ -244,6 +244,15 @@ export default defineComponent({
       },
     },
   },
-  methods: { tr },
+  methods: {
+    tr,
+    helpOf(name: string): string {
+      const { layout, compact } = this.config.design;
+      if (name === 'title' && layout === 'bar' && compact) {
+        return tr('UiWordingSpoken');
+      }
+      return name === 'intro' ? tr('UiParagraphHelp') : '';
+    },
+  },
 });
 </script>

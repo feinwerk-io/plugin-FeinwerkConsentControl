@@ -35,6 +35,12 @@
         :options="options('UiPosition', positions)"
       />
     </FormRow>
+    <CheckBox
+      v-if="design.layout === 'bar'"
+      v-model="design.compact"
+      :label="tr('UiCompact')"
+      :help="tr('UiCompactHelp')"
+    />
     <FormRow
       :label="tr('UiColorMode')"
       :help="tr('UiColorModeHelp')"

@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.7.0
+
+- New: the compact bar covers less of your page, so that the first buttons of the page stay free (tab "Appearance", form "Bar"). The heading is then only there for screen readers, and the way to the settings
+  is a link in one row with the privacy policy and the legal notice. "Reject" and "Accept" still look the same. The shorter your text, the lower the bar.
+- Banners you have already published look as before.
+- API: `design.compact` in the configuration of a banner. The downloaded texts of a version say when the heading was only there for screen readers.
+- Fixed: a tracker or a Tag Manager container that sends its data to `js/` instead of `matomo.php` now counts as part of the same Matomo. Until now the choice was missing at its visits in Consent Control Pro, and the exemption for France did not apply to it: there, Matomo waited for the consent or measured without cookies, depending on your setting. Published banners get the correction with the update.
+- Fixed: on phones and other sharp screens, the banner could show a line above its buttons as if the text went on, although all of it was there. Published banners get the correction with the update.
+- Fixed: with Matomo 5, a server or cron job that runs a PHP version older than 7.4 no longer stops the whole Matomo, `core:archive` included. Matomo then leaves only this plugin out. The plugin still needs PHP 8.1 or later.
+- Fixed: where Matomo measures without cookies until the consent, a visitor could object to being measured in Matomo's own opt-out form and then choose "Accept all" in the banner on the same page. Matomo then still sent nothing, but it wrote its cookies. Now it no longer does. Published banners get the correction with the update.
+
 ## 5.6.0
 
 - For Feinwerk Consent Control Pro 5.1.0: the form with which you tell us that something is wrong also opens below its reports. There you can say that a number is wrong, and which report it is about

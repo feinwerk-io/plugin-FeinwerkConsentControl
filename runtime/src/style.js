@@ -44,7 +44,7 @@ h2,h3,p,ul,dl,dd{margin:0}
 .w.dialog .d{width:min(36em,100%)}
 .w.settings .d{width:min(44em,100%)}
 .h{display:flex;align-items:flex-start;gap:.75em;padding:1.25em 1.25em .5em}
-.c{padding:0 1.25em .5em;background:linear-gradient(var(--background),var(--background)) bottom/100% 1px no-repeat local,linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat;overflow:auto;overscroll-behavior:contain;min-height:0;flex:0 1 auto}
+.c{padding:0 1.25em .5em;background:linear-gradient(var(--background),var(--background)) bottom/100% 3px no-repeat local,linear-gradient(var(--line),var(--line)) 0 calc(100% - 1px)/100% 1px no-repeat;overflow:auto;overscroll-behavior:contain;min-height:0;flex:0 1 auto}
 .f{padding:.75em 1.25em 1.25em;display:grid;gap:.625em;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,34%)),1fr))}
 .w.settings .f{border-top:1px solid var(--line);grid-template-columns:1fr 1fr 1fr;padding-top:1em}
 .w.settings .c{background:none}
@@ -105,11 +105,23 @@ input:indeterminate+.k::after{inset-inline-start:.75em;border-radius:2px;height:
 .low .f{position:sticky;bottom:-.625em;grid-template-columns:1fr 1fr;gap:.375em;padding:.25em 0;margin:-.25em 0;background:var(--background)}
 .low .b{min-height:2.5em;padding:.25em .5em}
 .p .l{margin-top:0;justify-content:center;text-align:center}
+.compact .h{position:absolute;inset-block-start:0;inset-inline-end:0;padding:0}
+.compact h2{position:absolute;inset-block-start:0;inset-inline-end:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.compact .c{padding:.625em 1.25em .125em;line-height:1.4}
+.closes .h{padding:1em .875em}
+.closes .c{min-height:3em;padding-inline-end:3.5em}
+.w.compact .f{padding:.375em 1.25em 0;gap:.5em}
+.compact .b{min-height:2.5em;padding:.375em .75em}
+.w.compact .l{gap:.25em .875em;padding:.5em 1.25em .375em;font-size:1em}
+.compact .l>*{font-size:max(.875em,12px)}
 @media (max-width:560px){.w{padding:8px}.w.bar{padding:0}.w.settings .f{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,34%)),1fr))}.w.settings .save{grid-column:1/-1}dl{grid-template-columns:1fr}dt{margin-top:.375em}}
 @media (min-width:900px){.w.bar .d{display:grid;grid-template:auto minmax(0,1fr) auto/1fr 25em;column-gap:1em;padding:0 max(0px,calc((100% - 76em)/2))}.w.bar .d>.l{padding-bottom:.75em}.w.bar .f{grid-area:1/2/4/3;align-self:center;padding-top:1.25em}}
+@media (min-width:900px){.w.compact .d{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/minmax(0,1fr) fit-content(min(30em,50%))}.w.compact .c{grid-area:1/1/5/2;align-self:center;max-height:100%;padding-block:.625em;padding-inline:1.25em .5em}.w.compact .f{grid-area:2/2;grid-template-columns:repeat(2,minmax(8.5em,1fr));padding-block:.5em 0;padding-inline:0 1.25em}.w.closes .d{padding-inline-end:max(2.5em,calc((100% - 76em)/2))}.w.compact .d>.l{grid-area:3/2;justify-content:center;padding-block:.5em .375em;padding-inline:0 1.25em}}
 @media (max-height:480px){.w{padding:8px}.d{overflow:auto;overscroll-behavior:contain}.c{overflow:visible;flex:none}.h{padding-block:.75em .25em}.w.box .d{width:min(36em,100%)}.w.bar .d{grid-template-rows:auto auto auto}}
 @media (max-height:480px) and (min-height:320px){.d{scroll-padding-bottom:5em}.f,.w.settings .f{position:sticky;bottom:0;padding-block:.5em;border-top:1px solid var(--line);background:var(--background)}}
 @media (max-height:480px) and (min-width:900px){.w.bar .f{align-self:end;border-top:0}}
+@media (max-height:480px) and (min-width:900px){.w.compact .d{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)}.w.compact .f{align-self:auto}}
+@media (max-height:480px) and (min-height:320px){.w.compact .d{overflow:visible}.w.compact .c{overflow:auto;flex:0 1 auto}.w.compact .f{position:static;border-top:0}}
 @media (max-height:480px) and (min-width:480px){.f,.w.settings .f{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr))}.f .s,.w.settings .save{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 @media (forced-colors:active){.k,.b,.s,.o{border-color:ButtonText}.k::after{forced-color-adjust:none;background:ButtonText}input:checked+.k{background:Highlight}input:checked+.k::after{background:HighlightText}}

@@ -349,10 +349,12 @@ export function createBanner({ config, win, nonce, engine, act }) {
     const next = intro.findIndex((node, i) => i > 0 && node[0] === 'p' && typeof node !== 'string');
     const at = next < 0 ? intro.length : next;
     const text = act.exempt() ? [...intro.slice(0, at), ...(texts.exemptIntro || []), ...intro.slice(at)] : intro;
-    return frame(layout + ' ' + design.position, layout === 'dialog', texts.title,
+    const compact = layout === 'bar' && design.compact === true;
+    const settings = button(compact ? 'q' : 's', texts.settings, () => open('settings'));
+    return frame(layout + ' ' + design.position + (compact ? ' compact' + (design.closeButton ? ' closes' : '') : ''), layout === 'dialog', texts.title,
       [h('div', { class: 't' }, ...rich(text))],
-      [button('b', texts.reject, () => decide([], 'banner')), button('b', texts.accept, () => decide(all, 'banner')), button('s', texts.settings, () => open('settings'))],
-      design.closeButton ? [texts.closeReject, () => decide([], 'banner')] : null, legalLinks());
+      [button('b', texts.reject, () => decide([], 'banner')), button('b', texts.accept, () => decide(all, 'banner')), ...(compact ? [] : [settings])],
+      design.closeButton ? [texts.closeReject, () => decide([], 'banner')] : null, [...(compact ? [settings] : []), ...legalLinks()], compact);
   }
 
   function settingsLayer() {
@@ -370,13 +372,14 @@ export function createBanner({ config, win, nonce, engine, act }) {
     [texts.close, leaveSettings]);
   }
 
-  // links: outside of the part that scrolls, so they can always be seen
-  function frame(kind, modal, title, content, buttons, closing, links = []) {
+  // links: outside of the part that scrolls, so they can always be seen; linksLast: they stand below the buttons, and the Tab key takes the same way
+  function frame(kind, modal, title, content, buttons, closing, links = [], linksLast = false) {
     const names = { role: 'dialog', 'aria-modal': modal && 'true', 'aria-labelledby': 'fwcc-title' };
+    const below = links.length > 0 && h('div', { class: 'l' }, ...links);
     const dialog = h('div', { class: 'd', ...(modal ? {} : { tabindex: '-1', ...names }) },
       h('div', { class: 'h' }, h('h2', { id: 'fwcc-title' }, title),
         closing && h('button', { type: 'button', class: 'x', 'aria-label': closing[0], title: closing[0], click: closing[1] }, icon(CROSS))),
-      h('div', { class: 'c' }, ...content), links.length > 0 && h('div', { class: 'l' }, ...links), h('div', { class: 'f' }, ...buttons));
+      h('div', { class: 'c' }, ...content), !linksLast && below, h('div', { class: 'f' }, ...buttons), linksLast && below);
     // the browser closes a dialog with Escape or the way back of a phone: the first layer stays, the settings close as with their button
     const cancel = (e) => {
       e.preventDefault();

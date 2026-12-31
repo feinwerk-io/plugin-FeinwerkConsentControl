@@ -26,6 +26,11 @@ class FeinwerkConsentControl extends \Piwik\Plugin
 {
     public function registerEvents()
     {
+        // Matomo leaves the plugin out with an older PHP, but one of its daily tasks loads it all the same. Then a later task would call what is listed here, and this PHP cannot read it.
+        if (version_compare(PHP_VERSION, '8.1.0', '<')) {
+            return [];
+        }
+
         return [
             'AssetManager.getJavaScriptFiles' => 'getJavaScriptFiles',
             'AssetManager.getStylesheetFiles' => 'getStylesheetFiles',

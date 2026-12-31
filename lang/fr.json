@@ -275,6 +275,8 @@
         "UiColor_text": "Texte",
         "UiColors_dark": "Couleurs, sombre",
         "UiColors_light": "Couleurs, clair",
+        "UiCompact": "Barre compacte",
+        "UiCompactHelp": "Cache une plus petite partie de la page. Sa hauteur dépend de votre texte : plus il est court, plus elle est basse. Le titre n'est présent que pour les lecteurs d'écran, et l'accès aux paramètres devient un lien à côté de la politique de confidentialité et des mentions légales.",
         "UiContainersFailed": "Ces conteneurs du Tag Manager n'ont pas pu être réécrits : %s. Matomo réessaie toutes les heures. Pour le faire immédiatement, publiez le conteneur dans le Tag Manager.",
         "UiCookieDomain": "Valable pour ce domaine et ses sous-domaines",
         "UiCookieDomainHelp": "Vide : uniquement pour l'adresse où se trouve le visiteur, par exemple www.example.org.",
@@ -691,6 +693,7 @@
         "UiWordingFill": "Dans l'encadré, {service} et {provider} sont remplacés par le nom du service bloqué et son fournisseur.",
         "UiWordingGpc": "Uniquement pour les visiteurs dont le navigateur envoie Global Privacy Control",
         "UiWordingHelp": "Télécharge un fichier texte avec les textes que cette version affiche à vos visiteurs, en complément du registre.",
-        "UiWordingMade": "Ce fichier a été créé le %1$s UTC avec Feinwerk Consent Control %2$s à partir des paramètres enregistrés de cette version. La version a été publiée avec Feinwerk Consent Control %3$s. Si les deux numéros diffèrent, des détails peuvent différer de l'affichage de l'époque."
+        "UiWordingMade": "Ce fichier a été créé le %1$s UTC avec Feinwerk Consent Control %2$s à partir des paramètres enregistrés de cette version. La version a été publiée avec Feinwerk Consent Control %3$s. Si les deux numéros diffèrent, des détails peuvent différer de l'affichage de l'époque.",
+        "UiWordingSpoken": "Non visible, uniquement pour les lecteurs d'écran"
     }
 }

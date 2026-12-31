@@ -275,6 +275,8 @@
         "UiColor_text": "Text",
         "UiColors_dark": "Farben, dunkel",
         "UiColors_light": "Farben, hell",
+        "UiCompact": "Flache Leiste",
+        "UiCompactHelp": "Verdeckt weniger von der Seite. Wie flach die Leiste wird, bestimmt Ihr Text: je kürzer, desto flacher. Die Überschrift ist nur noch für Screenreader da, und der Weg zu den Einstellungen wird ein Link neben Datenschutzerklärung und Impressum.",
         "UiContainersFailed": "Diese Container des Tag Managers ließen sich nicht neu schreiben: %s. Matomo versucht es stündlich wieder. Sofort geht es, wenn Sie den Container im Tag Manager veröffentlichen.",
         "UiCookieDomain": "Gültig für diese Domain und ihre Subdomains",
         "UiCookieDomainHelp": "Leer: nur für die Adresse, auf der der Besucher ist, zum Beispiel www.example.org.",
@@ -691,6 +693,7 @@
         "UiWordingFill": "Statt {service} und {provider} stehen im Platzhalter der Name des blockierten Dienstes und sein Anbieter.",
         "UiWordingGpc": "Nur bei Besuchern, deren Browser Global Privacy Control meldet",
         "UiWordingHelp": "Lädt eine Textdatei mit den Texten, die diese Version Ihren Besuchern zeigt, passend zum Nachweis.",
-        "UiWordingMade": "Diese Datei wurde am %1$s UTC mit Feinwerk Consent Control %2$s aus den gespeicherten Einstellungen dieser Version erstellt. Veröffentlicht wurde die Version mit Feinwerk Consent Control %3$s. Sind die beiden Nummern verschieden, können Einzelheiten von der damaligen Anzeige abweichen."
+        "UiWordingMade": "Diese Datei wurde am %1$s UTC mit Feinwerk Consent Control %2$s aus den gespeicherten Einstellungen dieser Version erstellt. Veröffentlicht wurde die Version mit Feinwerk Consent Control %3$s. Sind die beiden Nummern verschieden, können Einzelheiten von der damaligen Anzeige abweichen.",
+        "UiWordingSpoken": "Nicht sichtbar, nur für Screenreader"
     }
 }

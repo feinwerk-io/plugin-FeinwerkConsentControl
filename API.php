@@ -38,8 +38,8 @@ use Piwik\Version;
  * at the placeholder of a blocked video or map, or in the settings)}, regions [exceptions for visitors from certain
  * places, see getRegions: "us-gpc" (where a US state makes Global Privacy Control binding, it counts as a refusal although behaviour.gpc is "ask"),
  * "fr-cnil" (France: Matomo measures without consent while it enforces the settings of the CNIL)], design {layout: box|bar|dialog,
- * position: left|right|top|bottom, colorMode: auto|light|dark,
- * closeButton, reopen: icon|link, reopenSide: left|right, radius, fontSize, light and dark: {background, text, button, buttonText, link} as #rrggbb},
+ * position: left|right|top|bottom, compact: true makes the bar as low as possible (only with layout bar: the title is there for screen readers alone, the settings are a
+ * link beside the privacy policy), colorMode: auto|light|dark, closeButton, reopen: icon|link, reopenSide: left|right, radius, fontSize, light and dark: {background, text, button, buttonText, link} as #rrggbb},
  * google {enabled, waitForUpdate: ms, adsDataRedaction, urlPassthrough, map: {ad_storage: id of a category or service, ...}}, matomo {mode:
  * off|cookieless|consent, service: id of the service whose consent counts for Matomo (empty with cookieless: Matomo measures without cookies for
  * good and nobody is asked about it)}, proof {mode: off|anonymous|id, retentionMonths}, texts {language: {title, intro, accept, reject, ...}},

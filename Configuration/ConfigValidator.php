@@ -155,10 +155,11 @@ final class ConfigValidator
 
     private function design($raw): array
     {
-        $in = $this->object('design', $raw, ['layout', 'position', 'colorMode', 'closeButton', 'reopen', 'reopenSide', 'radius', 'fontSize', 'light', 'dark']);
+        $in = $this->object('design', $raw, ['layout', 'position', 'compact', 'colorMode', 'closeButton', 'reopen', 'reopenSide', 'radius', 'fontSize', 'light', 'dark']);
         $out = [
             'layout' => $this->oneOf('design.layout', $in['layout'] ?? 'box', ['box', 'bar', 'dialog'], 'box'),
             'position' => $this->oneOf('design.position', $in['position'] ?? 'right', ['left', 'right', 'top', 'bottom'], 'right'),
+            'compact' => $this->flag('design.compact', $in['compact'] ?? false),
             'colorMode' => $this->oneOf('design.colorMode', $in['colorMode'] ?? 'auto', ['auto', 'light', 'dark'], 'auto'),
             'closeButton' => $this->flag('design.closeButton', $in['closeButton'] ?? false),
             'reopen' => $this->oneOf('design.reopen', $in['reopen'] ?? 'icon', ['icon', 'link'], 'icon'),

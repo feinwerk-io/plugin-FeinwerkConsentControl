@@ -18,7 +18,7 @@ final class Wording
 
     /**
      * @param array $config from ConfigValidator::normalize()
-     * @param array{first: string, settings: string, placeholder: string, reopen: string, gpcOnly: string, exemptOnly: string, fill: string} $labels names of the views, and the
+     * @param array{first: string, settings: string, placeholder: string, reopen: string, gpcOnly: string, exemptOnly: string, fill: string, spoken: string} $labels names of the views, and the
      *        remarks on what only some visitors see and what stands for {service} and {provider}
      * @param callable(string, string): string $name a country ("US") or a duration ("13mo") in a language
      * @return array<string, string> by language
@@ -27,18 +27,21 @@ final class Wording
     {
         $banner = Compiler::compile($config, self::META, true);
         $result = [];
+        $isCompact = $banner['design']['layout'] === 'bar' && $banner['design']['compact'];
         foreach ($banner['texts'] as $language => $t) {
             $links = self::lines([[$t['privacyLabel'], $t['privacyUrl']], [$t['imprintLabel'], $t['imprintUrl']]]);
             $isExempt = in_array(Rules::FR_CNIL, $banner['regions'], true);
             $next = $isExempt ? self::secondParagraph($t['intro']) : count($t['intro']);
             $parts = [
                 $labels['first'],
-                $t['title'],
+                ($isCompact ? "($labels[spoken])\n" : '') . $t['title'],
                 self::text(array_slice($t['intro'], 0, $next)),
                 $isExempt ? "($labels[exemptOnly]:\n" . self::text($t['exemptIntro']) . ')' : '', // here in the banner as well
                 self::text(array_slice($t['intro'], $next)),
-                $links,
-                ($banner['design']['closeButton'] ? "[X: {$t['closeReject']}] " : '') . "[{$t['reject']}] [{$t['accept']}] [{$t['settings']}]",
+                $isCompact ? '' : $links,
+                ($banner['design']['closeButton'] ? "[X: {$t['closeReject']}] " : '') . "[{$t['reject']}] [{$t['accept']}]" . ($isCompact ? '' : " [{$t['settings']}]"),
+                $isCompact ? "[{$t['settings']}]" : '',
+                $isCompact ? $links : '',
                 $labels['settings'],
                 $t['settingsTitle'],
                 self::text($t['settingsIntro']),

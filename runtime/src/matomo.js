@@ -51,7 +51,7 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   let isStarted = false;
   let isUnstored = false; // the visitor has objected, and the browser has not stored it
   let isHybrid = matomo.hybrid === true;
-  let isHeld = false; // an opt-out for a larger domain stands against the consent
+  let isHeld = false; // an opt-out stands against the consent: one for a larger domain, or any while Matomo measures without cookies
   let hooked = false;
   const reported = []; // the trackers that tell Matomo of the consent
   const opened = []; // the trackers that measure under the exemption
@@ -65,9 +65,10 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
     return at >= 0 && list.splice(at, 1).length > 0;
   };
 
+  // the folder of a Matomo: it also takes requests at js/, and its Tag Manager offers that address
   const folder = (url) => {
     const { host, pathname } = new URL(url, win.document.baseURI);
-    return host + pathname.replace(/[^/]*$/, '');
+    return host + pathname.replace(/\/(js\/((index|tracker)\.php)?|[^/]*)$/, '/');
   };
   // the tracker of the website the banner belongs to
   function isOwn(tracker) {
@@ -259,7 +260,8 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
   // without it, in France
   function exempt(tracker) {
     // The visitor can have objected meanwhile, in Matomo itself or in another tab. To allow the tracker would delete that.
-    if (level === 'exempt' && opened.indexOf(tracker) < 0 && isOwn(tracker) && !hasObjected()) {
+    // Nor does it write cookies where it sends nothing: without cookies, the mark of a refusal in another banner stays too.
+    if (level === 'exempt' && opened.indexOf(tracker) < 0 && isOwn(tracker) && !hasObjected() && !(isCookieless && optOuts().length)) {
       const isLimited = isCookieless && isHybrid && typeof tracker.requireConsentForRestrictedData === 'function';
       if (isLimited) {
         forgetMeasurement(); // first: the page may have switched hybrid tracking on itself, and allowing the tracker already sends a request
@@ -304,7 +306,8 @@ export function createMatomo({ matomo, rejectDays, idSite, endpoints, domain, ma
 
   // false: it cannot be done here, Matomo stays locked
   function give() {
-    isHeld = !isCookieless && !isOptOutLifted();
+    // Without cookies, this consent is not about being measured, so an opt-out stays. Matomo sends nothing then, but it would write its cookies all the same.
+    isHeld = isCookieless ? optOuts().length > 0 : !isOptOutLifted();
     if (isHeld) {
       hook();
       return false;
