@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.6.0
+
+- For Feinwerk Consent Control Pro 5.1.0: the form with which you tell us that something is wrong also opens below its reports. There you can say that a number is wrong, and which report it is about
+  goes along. The numbers of your reports never do.
+- Below reports, everybody who may see the website can use the form, except the anonymous user, in the editor only administrators as before. One user can send three reports an hour.
+  `feedback = 0` switches the form off everywhere.
+- A field with a wrong entry now has a red border, like the words below it.
+- The banner on your website and its code stay the same: visitors see nothing of this.
+- API: `sendReport` accepts the topic `numbers` and, as the place, `report_` with the name of a report.
+
 ## 5.5.0
 
 - New: tell us right in the editor when something is wrong or missing. The form opens where you notice it: a wrong wording (tab "Texts"), a missing country or a new rule (tab "Legal regions"), a service

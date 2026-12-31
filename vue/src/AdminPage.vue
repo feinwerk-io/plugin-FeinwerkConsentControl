@@ -201,6 +201,7 @@ import ReportPanel from './ReportPanel.vue';
 import { closeTopPanel } from './SidePanel.vue';
 import StatusBadge from './StatusBadge.vue';
 import { api } from './api';
+import { hasText, nextReport } from './report';
 import {
   besideRetry, codeNote, dateTime, errorText, plain, tr,
 } from './text';
@@ -294,7 +295,7 @@ export default defineComponent({
     },
     warn(event: BeforeUnloadEvent) {
       // Matomo itself reloads the page when the session has ended
-      const isWriting = this.isReporting && !this.isSent && !!this.report?.message.trim();
+      const isWriting = this.isReporting && !this.isSent && hasText(this.report);
       if ((this.banner && this.dirty) || isWriting) {
         event.preventDefault();
         event.returnValue = '';
@@ -425,15 +426,7 @@ export default defineComponent({
       }
     },
     openReport(place: ReportPlace, topic: ReportTopic, detail = '') {
-      const kept = this.isSent ? null : this.report;
-      const known = Array.from(detail).slice(0, 60).join(''); // the server takes no more
-      this.report = {
-        topic,
-        place,
-        details: { ...(kept ? kept.details : {}), ...(known ? { [topic]: known } : {}) },
-        message: kept ? kept.message : '',
-        email: kept ? kept.email : '',
-      };
+      this.report = nextReport(this.isSent ? null : this.report, place, topic, detail);
       this.isSent = false;
       this.isReporting = true;
       this.reports += 1;

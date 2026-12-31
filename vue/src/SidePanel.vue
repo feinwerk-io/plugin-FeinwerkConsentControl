@@ -3,13 +3,14 @@
   @link    https://matomo.org
   @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
 
-  A side panel that slides in from the right: a modal dialog with a title,
-  a close button, a scrolling body and a footer that stays at the bottom; about two thirds of the
-  page wide, the full width on a phone. Focus stays inside (Tab and Shift+Tab wrap), Escape, the
-  dimmed page and the close button ask to close, the focus goes back to where it was, the page
-  behind does not scroll. Self-contained: no plugin imports, texts come in as props, styles in
-  stylesheets/fwcc-ui.css. Rendered at the end of <body>, so a page's own styles reach it only
-  through scopeClass.
+  A side panel that slides in from the right: a modal dialog with a title, a close button, a
+  scrolling body and a footer that stays at the bottom; about two thirds of the page wide, the
+  full width on a phone. Focus stays inside (Tab and Shift+Tab wrap), Escape, the dimmed page
+  and the close button ask to close, the focus goes back to where it was, the page behind does
+  not scroll. The page does not hear that the focus moves in here: a modal dialog of jQuery UI
+  below it, such as a maximised dashboard widget, would take it back. Self-contained: no plugin
+  imports, texts come in as props, styles in stylesheets/fwcc-ui.css. Rendered at the end of
+  <body>, so a page's own styles reach it only through scopeClass.
 -->
 <template>
   <Teleport to="body">
@@ -32,6 +33,7 @@
         tabindex="-1"
         :aria-labelledby="titleId"
         @keydown="onKeydown"
+        @focusin.stop
       >
         <header class="fwcc-sidepanel__header">
           <h2

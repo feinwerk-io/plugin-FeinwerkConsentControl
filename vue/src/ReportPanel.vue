@@ -4,7 +4,8 @@
   @link    https://matomo.org
   @license https://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
 
-  Writes a report to Feinwerk: a wrong wording, a missing country, something that does not work. The
+  Writes a report to Feinwerk: a wrong wording, a missing country, something that does not work.
+  Opened from the editor or, through openReport.ts, below a report of another plugin. The
   Matomo server sends it. The form names everything that goes along, and nobody loses a text: what
   is written stays with the page until it has arrived.
 -->
@@ -175,11 +176,15 @@ import SidePanel from './SidePanel.vue';
 import { api } from './api';
 import { copyText } from './clipboard';
 import { errorText, isUnanswered, tr } from './text';
-import { FeedbackConfig, Report, ReportTopic } from './types';
+import { Report, ReportAbout, ReportTopic } from './types';
 
 const TOPICS: ReportTopic[] = ['text', 'region', 'service', 'fault', 'other'];
+/** the same below a report */
+const REPORT_TOPICS: ReportTopic[] = ['numbers', 'fault', 'text', 'other'];
 /** these name what they are about: a language, a country, a service */
 const WITH_DETAIL: ReportTopic[] = ['text', 'region', 'service'];
+/** these have a hint what to write */
+const WITH_HELP: ReportTopic[] = ['region', 'service', 'numbers'];
 /** the server's limits for the length of a message */
 const LEAST = 10;
 const MOST = 2000;
@@ -212,26 +217,33 @@ const PLACES: Record<string, string> = {
   support: 'Support',
 };
 
+function isReport(place: string): boolean {
+  return place.startsWith('report_');
+}
+
 export default defineComponent({
   components: { FormRow, SidePanel },
   props: {
     idSite: { type: Number, required: true },
     /** belongs to the page, which keeps it while the form is closed */
     report: { type: Object as PropType<Report>, required: true },
-    feedback: { type: Object as PropType<FeedbackConfig>, required: true },
+    feedback: { type: Object as PropType<ReportAbout>, required: true },
     /** names of the languages by code */
     names: { type: Object as PropType<Record<string, string>>, required: true },
+    /** name of the report below which the form was opened, as on the page */
+    placeName: { type: String, default: '' },
   },
   emits: ['sent', 'closed'],
   data() {
     const { topic, place, details } = this.report;
     const isEmpty = WITH_DETAIL.includes(topic) && !details[topic];
+    const isGuess = place === 'support' || isReport(place);
     return {
-      /** the first thing to fill in; from the support link the topic is only a guess */
-      start: place === 'support' ? 'topic' : (isEmpty && 'detail') || 'message',
+      /** the first thing to fill in: the topic where the page can only guess it */
+      start: (isGuess && 'topic') || (isEmpty && 'detail') || 'message',
       /** an address the server has refused */
       refused: '',
-      topics: TOPICS,
+      topics: isReport(place) ? REPORT_TOPICS : TOPICS,
       shown: false,
       /** the button was pressed: from now on the fields say what is wrong */
       tried: false,
@@ -255,8 +267,8 @@ export default defineComponent({
     },
     messageHelp(): string {
       const { topic } = this.report;
-      const hasLink = topic === 'region' || topic === 'service';
-      return [hasLink && tr(`ReportHelp_${topic}`), tr('ReportNoSecrets')].filter(Boolean).join(' ');
+      const hasHelp = WITH_HELP.includes(topic);
+      return [hasHelp && tr(`ReportHelp_${topic}`), tr('ReportNoSecrets')].filter(Boolean).join(' ');
     },
     wrongLength(): string {
       const { length } = Array.from(this.report.message.trim());
@@ -277,7 +289,7 @@ export default defineComponent({
           const language = key === 'language' && this.names[value];
           return [name || tr(names[key]), language ? `${language} (${value})` : value];
         });
-      return rows.concat([[tr('ReportPlace'), tr(PLACES[this.report.place])]]);
+      return rows.concat([[tr('ReportPlace'), this.placeName || tr(PLACES[this.report.place])]]);
     },
   },
   mounted() {

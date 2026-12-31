@@ -17,15 +17,17 @@ use Piwik\Version;
 
 
 /**
- * A report somebody writes in the editor (a wrong wording, a missing legal region, a fault). The Matomo server sends it to Feinwerk's store, and
+ * A report somebody writes in the editor or below a report of Consent Control Pro (a wrong wording, a missing legal region, a wrong number, a fault). The Matomo server sends it to Feinwerk's store, and
  * only when the person presses "Send". Besides what the person has written it carries nothing but along(), which the form shows before: no address of
  * this Matomo, no website, no settings, no user name. Off with the thumbs: config.ini [FeinwerkConsentControl] feedback = 0.
  */
 final class PluginReport
 {
-    public const TOPICS = ['text', 'region', 'service', 'fault', 'other'];
+    public const TOPICS = ['text', 'region', 'service', 'numbers', 'fault', 'other'];
     /** where the form was opened: tabs "Texts" and "Legal regions", "Add service", after a thumb down, the link "Support" */
     public const PLACES = ['texts', 'regions', 'services', 'vote', 'support'];
+    /** the same on pages of another plugin: below which of its reports */
+    private const REPORT_PLACE = '/^report_[a-z_]{1,23}$/D';
     /** characters of the message */
     public const LEAST = 10;
     public const MOST = 2000;
@@ -33,6 +35,8 @@ final class PluginReport
     public const PAUSE = 60;
     /** reports this Matomo sends in an hour at most, all users together */
     public const HOURLY = 5;
+    /** and per user, so that one cannot use up the reports of all others */
+    public const HOURLY_PER_USER = 3;
     /** the last part of the options with the times, see PluginFeedback::throttleOption() */
     public const TIMES = 'report';
     public const SERVER_OPTION = PluginFeedback::THROTTLE_OPTION_PREFIX . 'reports';
@@ -100,7 +104,7 @@ final class PluginReport
         $message = self::clean($message);
         $detail = (string) preg_replace('/\s+/u', ' ', self::clean($detail));
         if (!in_array($topic, self::TOPICS, true)) {
-            throw new \InvalidArgumentException('topic: must be text, region, service, fault or other');
+            throw new \InvalidArgumentException('topic: must be text, region, service, numbers, fault or other');
         }
         if (mb_strlen($message) < self::LEAST || mb_strlen($message) > self::MOST) {
             throw new \InvalidArgumentException('message: must have ' . self::LEAST . ' to ' . self::MOST . ' characters');
@@ -108,8 +112,8 @@ final class PluginReport
         if ($email !== '' && !self::isAddress($email)) {
             throw new \InvalidArgumentException('email: must be an e-mail address or empty');
         }
-        if ($place !== '' && !in_array($place, self::PLACES, true)) {
-            throw new \InvalidArgumentException('place: must be ' . implode(', ', self::PLACES) . ' or empty');
+        if ($place !== '' && !in_array($place, self::PLACES, true) && !preg_match(self::REPORT_PLACE, $place)) {
+            throw new \InvalidArgumentException('place: must be ' . implode(', ', self::PLACES) . ', report_ with the name of a report, or empty');
         }
         if (mb_strlen($detail) > self::DETAIL) {
             throw new \InvalidArgumentException('detail: must have at most ' . self::DETAIL . ' characters');
@@ -155,7 +159,8 @@ final class PluginReport
     }
 
     /**
-     * Sends a report within the limits. Only a report that has arrived counts against them, so after a failure the person may try again at once.
+     * Sends a report within the limits. Only a report that has arrived counts against them, so after a failure the person may try again at once. The option of a user keeps the time of the last
+     * report and how many there were in its hour ("time:count").
      *
      * @param array<string, ?string> $payload see payload()
      * @return string empty when it has arrived, else why not: "off", "wait" (less than PAUSE after the last one of this user), "full", "email" (the store refuses the address) or "failed"
@@ -166,17 +171,22 @@ final class PluginReport
             return 'off';
         }
         $key = PluginFeedback::throttleOption($login, self::TIMES);
-        if ($now - (int) Option::get($key) < self::PAUSE) {
+        $before = (string) Option::get($key);
+        [$last, $own] = array_map('intval', explode(':', $before) + [0, 0]);
+        if ($now - $last < self::PAUSE) {
             return 'wait';
         }
+        $own = intdiv($last, 3600) === intdiv($now, 3600) ? $own : 0;
         $count = self::count((string) Option::get(self::SERVER_OPTION), $now);
-        if ($count === null) {
+        if ($count === null || $own >= self::HOURLY_PER_USER) {
             return 'full';
         }
-        Option::set($key, (string) $now); // before it goes out: a second click at the same time waits
+        Option::set($key, $now . ':' . ($own + 1)); // before it goes out: a second click at the same time waits
         $reason = $this->send($payload);
         if ($reason === '') {
             Option::set(self::SERVER_OPTION, $count);
+        } elseif ($before !== '') {
+            Option::set($key, $before);
         } else {
             Option::delete($key);
         }

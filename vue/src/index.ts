@@ -6,3 +6,4 @@
  */
 
 export { default as AdminPage } from './AdminPage.vue';
+export { default as openReport } from './openReport';

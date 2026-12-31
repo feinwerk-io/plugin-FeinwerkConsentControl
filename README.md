@@ -212,7 +212,8 @@ the code once more.
 
 ## API
 
-Every function of the screens is an API method, all need admin access to the website. Wrong input is answered with HTTP 400 and a message
+Every function of the screens is an API method. All need admin access to the website, only `sendReport` needs no more than view access (but
+not as the anonymous user). Wrong input is answered with HTTP 400 and a message
 that names the parameter and the allowed values. Times are UTC. Matomo cuts every list at 100 rows without saying so, unless the request
 also has `filter_limit=-1`. The examples start after the address of your Matomo.
 
@@ -248,12 +249,13 @@ confirmation as in the dialog: a person has checked the content.
 ## Feedback and support
 
 **Something is wrong or missing?** Tell us right in the editor, for example a wrong wording (tab "Texts"), a missing country or a new rule (tab
-"Legal regions"), a service that is not in the list ("Add service") or a fault ("Support" below the editor). An e-mail address is voluntary. For
+"Legal regions"), a service that is not in the list ("Add service") or a fault ("Support" below the editor). With Consent Control Pro 5.1.0 or later the form also
+opens below its reports, there for everybody who may see the website, except the anonymous user. An e-mail address is voluntary. For
 help with your banner, the form also leads to our contact page.
 
 Your Matomo server sends the report to Feinwerk when you press "Send", never before. Besides what you write, these go along: the versions of the
 plugin, of Consent Control Pro if you use it, of Matomo and, for super users, of PHP, your browser with its major version, the interface language and where you
-opened the form. The form shows them before you send. The address of your Matomo, your websites, the settings of the banner, your user name and data of your
+opened the form. The form shows them before you send. The address of your Matomo, your websites, the settings of the banner, the numbers of your reports, your user name and data of your
 visitors do not go along. Our store sees the IP address of your server, as with every request, and uses it in hashed form
 to limit the number of reports. How we handle reports: [privacy policy](https://plugins.feinwerk.io/en/privacy#reports).
 

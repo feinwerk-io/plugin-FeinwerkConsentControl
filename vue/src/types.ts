@@ -293,14 +293,18 @@ export interface Look {
   view: string;
 }
 
-export interface FeedbackConfig {
-  enabled: boolean;
+/** what the form for a report has to know */
+export interface ReportAbout {
   supportUrl: string;
-  version: string;
   /** what goes along with a report by itself, by the name of the field */
   along: Record<string, string | null>;
   /** where the privacy policy speaks of reports */
   privacyUrl: string;
+}
+
+export interface FeedbackConfig extends ReportAbout {
+  enabled: boolean;
+  version: string;
 }
 
 export interface AppConfig {
@@ -318,14 +322,16 @@ export interface AppConfig {
   feedback: FeedbackConfig;
 }
 
-export type ReportTopic = 'text' | 'region' | 'service' | 'fault' | 'other';
+export type ReportTopic = 'text' | 'region' | 'service' | 'numbers' | 'fault' | 'other';
+/** where the editor opens the form */
 export type ReportPlace = 'texts' | 'regions' | 'services' | 'vote' | 'support';
 
 /** a report while somebody writes it */
 export interface Report {
   topic: ReportTopic;
-  place: ReportPlace;
-  /** language, country or service, by topic: a choice of another topic leaves the others alone */
+  /** a ReportPlace, or report_ with the name of a report of another plugin */
+  place: string;
+  /** language, country or service, by topic: another topic leaves the others alone */
   details: Partial<Record<ReportTopic, string>>;
   message: string;
   email: string;

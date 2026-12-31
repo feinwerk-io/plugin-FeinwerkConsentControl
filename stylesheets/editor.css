@@ -930,6 +930,13 @@ input[type="number"].fwcc-input.browser-default {
     border-color: var(--fwcc-warn);
 }
 
+/* wrong, not only worth a look: the colour of the words below it */
+.has-problem > .fwcc-row__control input.fwcc-input.browser-default[aria-invalid="true"],
+.has-problem > .fwcc-row__control textarea.fwcc-input.browser-default[aria-invalid="true"],
+.has-problem > .fwcc-row__control select.fwcc-input.browser-default[aria-invalid="true"] {
+    border-color: var(--fwcc-error);
+}
+
 .fwcc-check {
     margin: 0 0 14px;
 }
