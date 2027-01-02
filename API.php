@@ -288,6 +288,23 @@ class API extends \Piwik\Plugin\API
     }
 
     /**
+     * Prepares a check of the website in a browser: whether its pages have this banner, which services load or store something before the consent, and which services and banners of other
+     * providers the website has that are not in this banner. Open one of the urls in a browser, with "#" and the mark behind the address. The banner there recognises the mark, and a panel on the page
+     * shows the findings. The choice in that browser is forgotten first, so the page is like new. Without a browser there is no result: Matomo does not open the website itself and stores nothing of a check.
+     *
+     * @param int $idSite ID of the website
+     * @param int $idBanner ID of the banner, it has to be published
+     * @param string $openedFrom only for a page of this Matomo that opens the website with window.open and wants to be told the findings: its origin, such as https://matomo.example.org. The host has to be
+     *        one of trusted_hosts in the configuration of Matomo, or the one the banner is published under. Empty (default): the findings stand only in the panel on the website
+     * @return array{mark: string, validSeconds: int, urls: string[]} mark: a sign for this banner, in the language of the user. validSeconds: how long it counts. urls: the addresses of the website in Matomo,
+     *         the main one first; any other page with this banner works as well, also one of a test system
+     */
+    public function createWebsiteCheck(int $idSite, int $idBanner, string $openedFrom = ''): array
+    {
+        return $this->run($idSite, fn(): array => $this->banners->websiteCheck($idSite, $idBanner, Common::unsanitizeInputValue($openedFrom)));
+    }
+
+    /**
      * Writes a sample for the privacy policy of the website: what the banner stores in the browser and on the server, for how long and on which legal basis. It
      * follows the settings of the draft, and for legal regions also what Matomo is set up for (see getRegions), so read it again when they change. It is a suggestion, no legal advice, and covers only the banner, not Matomo or the
      * services in it: pass the notes on with the text, somebody has to check it and to fill in what stands in square brackets.

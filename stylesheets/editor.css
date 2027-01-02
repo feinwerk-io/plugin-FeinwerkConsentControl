@@ -550,6 +550,12 @@ button.fwcc-badge:focus-visible,
     font-size: 13px;
 }
 
+/* the check of the website leads here: the focus is for the keyboard, not for the eye */
+.fwcc-tab h3[tabindex="-1"] {
+    outline: 0;
+    scroll-margin-top: 16px;
+}
+
 #content .fwcc-tab h4,
 .fwcc-sidepanel h4 {
     margin: 20px 0 8px;
@@ -1096,6 +1102,77 @@ input[type="number"].fwcc-input.browser-default {
 
 .fwcc-color input.fwcc-input.browser-default {
     width: 92px;
+}
+
+.fwcc-website__start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+}
+
+.fwcc-website__start .fwcc-input {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.fwcc-website__state {
+    margin-top: 16px;
+    font-weight: 500;
+}
+
+/* stays in the page, so that a screen reader hears its first words */
+#content .fwcc-admin .fwcc-website__state:empty {
+    margin: 0;
+    padding: 0;
+}
+
+.fwcc-findings__added {
+    color: var(--fwcc-ok);
+}
+
+#content .fwcc-findings {
+    margin: 12px 0 16px;
+    padding: 0;
+    border: 1px solid var(--fwcc-border);
+    border-radius: 4px;
+}
+
+#content .fwcc-findings > li {
+    margin: 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--fwcc-warn);
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+#content .fwcc-findings > li.is-bad {
+    border-left-color: var(--fwcc-error);
+}
+
+#content .fwcc-findings > li.is-quiet {
+    border-left-color: var(--fwcc-border);
+}
+
+#content .fwcc-findings > li + li {
+    border-top: 1px solid var(--fwcc-border);
+}
+
+#content .fwcc-admin .fwcc-findings p {
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.fwcc-findings__ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.fwcc-findings__ways:empty {
+    display: none;
 }
 
 /* a fold: Matomo hides the triangle of a summary, so it is drawn here */

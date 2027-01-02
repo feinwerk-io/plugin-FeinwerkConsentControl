@@ -20,10 +20,26 @@ final class FileContent
      */
     public static function banner(string $runtime, array $config): string
     {
-        $end = strpos($runtime, "*/\n");
+        return self::start($runtime, 'fwConsentRuntime', $config);
+    }
+
+    /**
+     * The script that checks a website.
+     *
+     * @param string $script javascripts/dist/check.js
+     * @param array $data what it compares the page with
+     */
+    public static function check(string $script, array $data): string
+    {
+        return self::start($script, 'fwConsentCheck', $data);
+    }
+
+    private static function start(string $script, string $name, array $data): string
+    {
+        $end = strpos($script, "*/\n");
         $start = $end === false ? 0 : $end + 3;
 
-        return substr($runtime, 0, $start) . '(function(){' . rtrim(substr($runtime, $start)) . "\nfwConsentRuntime.start(" . json_encode($config, self::JSON) . ");})();\n";
+        return substr($script, 0, $start) . '(function(){' . rtrim(substr($script, $start)) . "\n$name.start(" . json_encode($data, self::JSON) . ");})();\n";
     }
 
     /**

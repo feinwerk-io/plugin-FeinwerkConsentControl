@@ -19,6 +19,7 @@ data to anybody else.
 - **No question at all, if you need none:** with Matomo without cookies and only a few videos or maps, the banner stays closed and visitors decide at the placeholder.
 - **Legal regions:** a rule for everybody, and exceptions for the USA (Global Privacy Control) and France (audience measurement without consent).
 - **Google Consent Mode v2** is built in: everything starts as "denied". Microsoft Advertising and Microsoft Clarity get their consent signals too.
+- **Check of your website:** click through your pages, and the plugin shows which services load before the consent, which are missing in the banner and where the banner itself is missing.
 - **Live preview** of the real banner for desktop and phone, light and dark, before your visitors see it.
 - **Drafts, versions and a record of consents** without IP addresses, with search, export and a deletion period you set.
 - **Works on websites built as an app,** for example with React, Vue or Angular.
@@ -77,10 +78,29 @@ by hand, copy the folder to `plugins/FeinwerkConsentControl` and activate it und
 3. Adjust texts and design. The preview shows desktop and phone, light and dark.
 4. Publish the banner and add it to your website: copy the code into the head of your pages, before every other script, or use the
    banner tag in Matomo Tag Manager.
+5. Check your website: see the next section.
 
 If your website has a Content Security Policy, allow the address of your Matomo in `script-src` and `connect-src`: the banner loads from there, sends
 the consents there and asks there about the legal regions. If the policy allows no code in the page, use the one line without inline code from the
 tab "Installation".
+
+### Check your website
+
+In the tab **Installation**, **Check the website** opens your website in a new tab. First refuse everything in the banner and open your most important pages, then accept everything and open them once more: a box on the page leads you
+through both steps. It shows what the check finds, and the same list stands in Matomo, with what to do about each finding. If no box appears, the code is probably missing on that page.
+
+The check finds:
+
+- a page on which no banner answers, or the banner of another provider,
+- a service that loads or stores something before the consent,
+- a service on the website that is not in the banner; if there is a template for it, one click puts it into your draft,
+- code of the banner that is old, doubled or in the wrong place, and elements that are marked wrongly.
+
+The check runs in your browser. It works on test systems and behind a login, your visitors see nothing of it, and nothing goes to Feinwerk. It reads addresses and the names of cookies, never what is in them, and Matomo does
+not store the findings. What you choose in the banner while checking counts like the choice of a visitor. In your browser the check deletes your own choice in the banner and the cookies of the services it knows, because traces of earlier visits would look like mistakes.
+
+It sees only the pages you open. Cookies marked HttpOnly and cookies of other domains stay hidden from it, and an ad blocker in your browser hides findings: switch it off for your website first. **No finding is no proof that
+everything is right.** If your website has a Content Security Policy that allows only single files of your Matomo, allow `matomo.php` in `script-src` for the check.
 
 ### Matomo and the banner
 
@@ -231,6 +251,7 @@ also has `filter_limit=-1`. The examples start after the address of your Matomo.
 | `getVersion` | `?module=API&method=FeinwerkConsentControl.getVersion&idSite=1&idBanner=1&version=2&format=json` |
 | `restoreVersion` | `?module=API&method=FeinwerkConsentControl.restoreVersion&idSite=1&idBanner=1&version=2&draftRevision=5&format=json` |
 | `getEmbedCode` | `?module=API&method=FeinwerkConsentControl.getEmbedCode&idSite=1&idBanner=1&format=json` |
+| `createWebsiteCheck` | `?module=API&method=FeinwerkConsentControl.createWebsiteCheck&idSite=1&idBanner=1&format=json` (a sign for a check in a browser, it counts for one hour; with `openedFrom`, a page of this Matomo that opens the website is told the findings) |
 | `getPrivacyText` | `?module=API&method=FeinwerkConsentControl.getPrivacyText&idSite=1&idBanner=1&textLanguage=en&format=json` (a suggestion, to be checked by a person) |
 | `getServiceTemplates` | `?module=API&method=FeinwerkConsentControl.getServiceTemplates&idSite=1&languages=en,de&filter_limit=-1&format=json` |
 | `getTextTemplates` | `?module=API&method=FeinwerkConsentControl.getTextTemplates&idSite=1&languages=en,de&format=json` |

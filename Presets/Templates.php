@@ -35,6 +35,17 @@ final class Templates
         return self::read('services.json');
     }
 
+    /**
+     * By which addresses a page shows that it has a service, and banners of other providers. An address is a host (with all below it) and, where that is not enough, the beginning of a path
+     * ("*": any one part of it) and the beginning of a parameter: "www.example.com/a/*\/b.js?id=G-".
+     *
+     * @return array{services: array<string, string[]>, consentTools: list<array{name: string, addresses: string[]}>} services: by the id of the template
+     */
+    public static function addresses(): array
+    {
+        return self::read('addresses.json');
+    }
+
     /** The category a service from this template ("youtube:1") belongs to, empty for an own service. */
     public static function categoryOf(string $template): string
     {

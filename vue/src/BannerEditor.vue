@@ -197,6 +197,10 @@
             :told="published ? codeChanged : !!codeNote"
             :language="language"
             :tag-manager="app.tagManager"
+            :check="websiteCheck"
+            :templates="templates.map((t) => t.id)"
+            @add="addTemplate"
+            @go="go"
           />
           <HistoryTab
             v-else
@@ -310,7 +314,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue';
+import { defineComponent, markRaw, PropType } from 'vue';
 import AddServicePanel from './AddServicePanel.vue';
 import CategoryPanel from './CategoryPanel.vue';
 import ConfirmDialog from './ConfirmDialog.vue';
@@ -339,6 +343,7 @@ import {
 import {
   AppConfig, Banner, Category, Change, Check, Config, Issue, Look, Parted, Service, TextTemplate,
 } from './types';
+import { WebsiteCheck } from './websiteCheck';
 
 /** what a hint can lead to: a field, or a note that stands for a whole tab */
 const FIELDS = '.fwcc-row[data-path], .fwcc-place[data-path]';
@@ -432,6 +437,8 @@ export default defineComponent({
       languagesOpen: false,
       publishOpen: false,
       publishError: '',
+      /** goes on while another tab of the editor is open */
+      websiteCheck: markRaw(new WebsiteCheck()),
       /** what the dialog asks: leave, reset, remove:<index>, restore:<version> */
       confirming: '',
     };
@@ -552,6 +559,7 @@ export default defineComponent({
   beforeUnmount() {
     window.clearTimeout(this.timer);
     this.checkNumber = -1;
+    this.websiteCheck.end();
   },
   methods: {
     besideRetry,
@@ -837,6 +845,13 @@ export default defineComponent({
       if (category) {
         this.serviceIndex = -1;
         this.service = emptyService(category.id, this.languages);
+      }
+    },
+    /** The check of the website has found a service that is not in the banner. */
+    addTemplate(id: string) {
+      const template = this.templates.find((t) => t.id === id);
+      if (template && !this.config.services.some((s) => s.id === id)) {
+        this.pick(template);
       }
     },
     /** Adds a service, and its category when the banner does not have it yet. */

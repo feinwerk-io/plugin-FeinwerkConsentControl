@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.9.1
+
+- Check of your website: as soon as you have chosen in the banner, the box of the check stands at the bottom of the page. At the top it could cover the menu you need to go on to the next page.
+
+## 5.9.0
+
+- New: check your website (tab "Installation", "Check the website"). Matomo opens your website in a new tab, and you click through your most important pages, first without consent, then with it. A box there and the list in Matomo say what is wrong:
+  pages without the banner, services that load or store something before the consent, services and consent banners of other providers that your banner does not know, an old or doubled code, code in the wrong place,
+  marks that hold nothing back. Each finding says what to do. A missing service with a template gets into your draft with one click, and you can copy the result for those who look after your website.
+- The check runs in your browser only, so it also works on test systems and behind a login. Your visitors see nothing of it, nothing goes to Feinwerk or anybody else, and Matomo does not store the findings.
+  What you choose in the banner while checking counts like the choice of a visitor.
+- API: `createWebsiteCheck` prepares a check in a browser. With `openedFrom`, a page of your own Matomo is told the findings.
+
 ## 5.8.0
 
 - New: does your own text in the first view already say that data leaves the European Economic Area, that services build profiles, or what the X means? Then tick "My text in the first view already says this" below the

@@ -1,0 +1,276 @@
+{
+  "services": {
+    "google-analytics-4": [
+      "googletagmanager.com/gtag/js?id=G-",
+      "googletagmanager.com/gtag/destination?id=G-",
+      "google-analytics.com",
+      "google.com/g/collect",
+      "stats.g.doubleclick.net/g/collect",
+      "google.de/ads/ga-audiences",
+      "google.at/ads/ga-audiences",
+      "google.ch/ads/ga-audiences",
+      "google.fr/ads/ga-audiences",
+      "google.be/ads/ga-audiences",
+      "google.es/ads/ga-audiences",
+      "google.it/ads/ga-audiences",
+      "google.co.uk/ads/ga-audiences"
+    ],
+    "google-ads": [
+      "googletagmanager.com/gtag/js?id=AW-",
+      "googletagmanager.com/gtag/destination?id=AW-",
+      "googleadservices.com/pagead/conversion",
+      "googleadservices.com/pagead/conversion.js",
+      "googleadservices.com/pagead/conversion_async.js",
+      "googleads.g.doubleclick.net/pagead/viewthroughconversion",
+      "google.com/pagead/1p-conversion",
+      "google.com/rmkt/collect"
+    ],
+    "meta-pixel": [
+      "connect.facebook.net/*/fbevents.js",
+      "connect.facebook.net/signals",
+      "connect.facebook.net/log/fbevents_telemetry",
+      "facebook.com/tr"
+    ],
+    "linkedin-insight-tag": [
+      "snap.licdn.com",
+      "px.ads.linkedin.com/collect",
+      "px.ads.linkedin.com/wa",
+      "px.ads.linkedin.com/insight_tag_errors.gif",
+      "px4.ads.linkedin.com",
+      "dc.ads.linkedin.com"
+    ],
+    "microsoft-ads-uet": [
+      "bat.bing.com",
+      "bat.bing.net"
+    ],
+    "tiktok-pixel": [
+      "analytics.tiktok.com",
+      "analytics-ipv6.tiktokw.us"
+    ],
+    "pinterest-tag": [
+      "s.pinimg.com/ct",
+      "ct.pinterest.com"
+    ],
+    "hubspot": [
+      "hs-scripts.com",
+      "hs-analytics.net",
+      "hs-banner.com",
+      "hsadspixel.net",
+      "hscollectedforms.net",
+      "hsleadflows.net",
+      "hsforms.net",
+      "hsforms.com",
+      "usemessages.com",
+      "hubspotfeedback.com",
+      "hscta.net",
+      "hscta.com",
+      "hubspot.com"
+    ],
+    "microsoft-clarity": [
+      "clarity.ms",
+      "clarity.microsoft.com/js"
+    ],
+    "hotjar": [
+      "hotjar.com",
+      "hotjar.io",
+      "contentsquare.net",
+      "contentsquare.com"
+    ],
+    "youtube": [
+      "youtube.com",
+      "youtube-nocookie.com",
+      "ytimg.com"
+    ],
+    "vimeo": [
+      "vimeo.com",
+      "vimeocdn.com"
+    ],
+    "google-maps": [
+      "google.com/maps",
+      "google.de/maps",
+      "google.at/maps",
+      "google.ch/maps",
+      "google.fr/maps",
+      "google.be/maps",
+      "google.es/maps",
+      "google.it/maps",
+      "google.co.uk/maps",
+      "maps.googleapis.com",
+      "maps.gstatic.com",
+      "mapsresources-pa.googleapis.com",
+      "streetviewpixels-pa.googleapis.com",
+      "places.googleapis.com",
+      "tile.googleapis.com",
+      "googleapis.com/kh",
+      "google.com/kh"
+    ],
+    "openstreetmap": [
+      "openstreetmap.org"
+    ],
+    "spotify-embed": [
+      "open.spotify.com/embed",
+      "open.spotify.com/embed-podcast",
+      "embed.spotify.com",
+      "embed-cdn.spotifycdn.com"
+    ],
+    "google-recaptcha": [
+      "google.com/recaptcha",
+      "www.gstatic.com/recaptcha",
+      "recaptcha.net"
+    ]
+  },
+  "consentTools": [
+    {
+      "name": "Cookiebot",
+      "addresses": [
+        "consent.cookiebot.com/uc.js",
+        "consent.cookiebot.eu/uc.js"
+      ]
+    },
+    {
+      "name": "Usercentrics",
+      "addresses": [
+        "cmp.usercentrics.eu",
+        "app.usercentrics.eu",
+        "app.eu.usercentrics.eu",
+        "privacy-proxy.usercentrics.eu",
+        "sdp.eu.usercentrics.eu"
+      ]
+    },
+    {
+      "name": "OneTrust",
+      "addresses": [
+        "cdn.cookielaw.org",
+        "cookie-cdn.cookiepro.com",
+        "geolocation.onetrust.com",
+        "onetrust.com/scripttemplates"
+      ]
+    },
+    {
+      "name": "CookieYes",
+      "addresses": [
+        "cdn-cookieyes.com",
+        "*/wp-content/plugins/cookie-law-info",
+        "*/*/wp-content/plugins/cookie-law-info"
+      ]
+    },
+    {
+      "name": "Borlabs Cookie",
+      "addresses": [
+        "*/wp-content/plugins/borlabs-cookie",
+        "*/*/wp-content/plugins/borlabs-cookie",
+        "*/wp-content/cache/borlabs-cookie",
+        "*/*/wp-content/cache/borlabs-cookie"
+      ]
+    },
+    {
+      "name": "Complianz",
+      "addresses": [
+        "*/wp-content/plugins/complianz-gdpr",
+        "*/*/wp-content/plugins/complianz-gdpr",
+        "*/wp-content/plugins/complianz-gdpr-premium",
+        "*/*/wp-content/plugins/complianz-gdpr-premium",
+        "*/wp-content/uploads/complianz",
+        "*/*/wp-content/uploads/complianz"
+      ]
+    },
+    {
+      "name": "Real Cookie Banner",
+      "addresses": [
+        "*/wp-content/plugins/real-cookie-banner",
+        "*/*/wp-content/plugins/real-cookie-banner",
+        "*/wp-content/plugins/real-cookie-banner-pro",
+        "*/*/wp-content/plugins/real-cookie-banner-pro"
+      ]
+    },
+    {
+      "name": "consentmanager",
+      "addresses": [
+        "consentmanager.net/delivery"
+      ]
+    },
+    {
+      "name": "iubenda",
+      "addresses": [
+        "cdn.iubenda.com/cs",
+        "cdn.iubenda.com/cookie_solution",
+        "cs.iubenda.com",
+        "embeds.iubenda.com/widgets"
+      ]
+    },
+    {
+      "name": "Didomi",
+      "addresses": [
+        "sdk.privacy-center.org",
+        "api.privacy-center.org"
+      ]
+    },
+    {
+      "name": "Klaro",
+      "addresses": [
+        "cdn.kiprotect.com/klaro",
+        "api.kiprotect.com/v1/privacy-managers"
+      ]
+    },
+    {
+      "name": "Axeptio",
+      "addresses": [
+        "axept.io",
+        "static.axeptio.eu"
+      ]
+    },
+    {
+      "name": "Osano",
+      "addresses": [
+        "cmp.osano.com",
+        "api.osano.com"
+      ]
+    },
+    {
+      "name": "Termly",
+      "addresses": [
+        "app.termly.io/resource-blocker",
+        "app.termly.io/embed.min.js",
+        "consent.api.termly.io"
+      ]
+    },
+    {
+      "name": "CCM19",
+      "addresses": [
+        "ccm19.de/app.js",
+        "ccm19.de/widget"
+      ]
+    },
+    {
+      "name": "CookieFirst",
+      "addresses": [
+        "consent.cookiefirst.com"
+      ]
+    },
+    {
+      "name": "CookieScript",
+      "addresses": [
+        "cdn.cookie-script.com/s"
+      ]
+    },
+    {
+      "name": "Cookie Information",
+      "addresses": [
+        "policy.app.cookieinformation.com",
+        "consent.app.cookieinformation.com"
+      ]
+    },
+    {
+      "name": "TrustArc",
+      "addresses": [
+        "consent.trustarc.com"
+      ]
+    },
+    {
+      "name": "Sourcepoint",
+      "addresses": [
+        "cdn.privacy-mgmt.com"
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ final class ClientTexts
 {
     public const MODULE = 'FeinwerkConsentControl';
 
-    private const FAMILIES = '/^(Change_|ConfirmationText$|ErrorCodeNotAllowed$|ErrorConflict$|Feedback|Hint_|MenuTitle$|Report|Rule_|Support|Ui)/';
+    private const FAMILIES = '/^(Change_|Check_|ConfirmationText$|ErrorCodeNotAllowed$|ErrorConflict$|Feedback|Hint_|MenuTitle$|Report|Rule_|Support|Ui)/';
     private const REPORT_FORM = '/^(Report(?!Link_|Place_|[A-Za-z]+_(region|service)$)|Rule_length$|Ui(Cancel|Close|Copied|CopyFailed|Failed)$)/';
 
     /** @return string[] translation keys with the plugin prefix */

@@ -18,14 +18,13 @@ use Piwik\Plugins\FeinwerkConsentControl\Region\Place;
 use Piwik\Plugins\FeinwerkConsentControl\Region\Rules;
 use Piwik\Tracker;
 use Piwik\Tracker\Cache;
-use Piwik\Tracker\Handler;
 use Piwik\Tracker\RequestSet;
 
 /**
  * Tells a banner which of its exceptions count for the visitor who asks, from the place of the IP address. The address is neither stored nor sent anywhere, and no
  * visit is recorded. The answer names rules, never the place. Whatever goes wrong: no exception counts.
  */
-class RegionHandler extends Handler
+class RegionHandler extends AnswerHandler
 {
     /** the rules the banner wants to know about, comma-separated */
     public const PARAMETER = 'fwcc_region';
@@ -35,23 +34,7 @@ class RegionHandler extends Handler
 
     public static function isAsked(): bool
     {
-        return isset($_GET[self::PARAMETER]) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET';
-    }
-
-    public function init(Tracker $tracker, RequestSet $requestSet)
-    {
-    }
-
-    public function process(Tracker $tracker, RequestSet $requestSet)
-    {
-    }
-
-    public function onAllRequestsTracked(Tracker $tracker, RequestSet $requestSet)
-    {
-    }
-
-    public function onException(Tracker $tracker, RequestSet $requestSet, \Exception $e)
-    {
+        return self::isGet(self::PARAMETER);
     }
 
     public function finish(Tracker $tracker, RequestSet $requestSet)

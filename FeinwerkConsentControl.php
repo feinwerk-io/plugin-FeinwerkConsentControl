@@ -18,6 +18,7 @@ use Piwik\Plugins\FeinwerkConsentControl\Publish\Publisher;
 use Piwik\Plugins\FeinwerkConsentControl\Region\Measuring;
 use Piwik\Plugins\FeinwerkConsentControl\Store\BannerStore;
 use Piwik\Plugins\FeinwerkConsentControl\Store\Schema;
+use Piwik\Plugins\FeinwerkConsentControl\Tracker\CheckHandler;
 use Piwik\Plugins\FeinwerkConsentControl\Tracker\DecisionProcessor;
 use Piwik\Plugins\FeinwerkConsentControl\Tracker\RegionHandler;
 use Piwik\Plugins\FeinwerkConsentControl\Ui\ClientTexts;
@@ -166,11 +167,13 @@ class FeinwerkConsentControl extends \Piwik\Plugin
         $content[RegionHandler::CACHE_KEY] = $content[DecisionProcessor::CACHE_KEY] !== [] && StaticContainer::get(Measuring::class)->isExempt((int) $idSite);
     }
 
-    /** A banner asks which of its exceptions count for this visitor. */
+    /** A banner asks which of its exceptions count for this visitor, or for the script that checks the website. */
     public function answerBanner(&$handler): void
     {
         if (RegionHandler::isAsked()) {
             $handler = new RegionHandler();
+        } elseif (CheckHandler::isAsked()) {
+            $handler = new CheckHandler();
         }
     }
 

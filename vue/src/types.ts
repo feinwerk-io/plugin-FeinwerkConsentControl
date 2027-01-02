@@ -228,6 +228,13 @@ export interface EmbedCode {
   sinceVersion: number;
 }
 
+/** mark: behind # in the address of the website; urls: of the website, the main one first */
+export interface CheckStart {
+  mark: string;
+  validSeconds: number;
+  urls: string[];
+}
+
 /** a sample for the privacy policy; notes: what to know before using it */
 export interface PrivacySample {
   language: string;

@@ -66,8 +66,21 @@
           />
         </details>
       </section>
+      <WebsiteCheck
+        :banner="banner"
+        :config="config"
+        :check="check"
+        :templates="templates"
+        :targets="waiting"
+        @add="$emit('add', $event)"
+        @go="$emit('go', $event)"
+        @mark="showMarking"
+      />
       <section>
-        <h3>{{ tr('UiBlockTitle') }}</h3>
+        <h3
+          ref="marking"
+          tabindex="-1"
+        >{{ tr('UiBlockTitle') }}</h3>
         <p>{{ tr(targets.length ? 'UiBlockIntro' : 'UiBlockNothing') }}
           <template v-if="config.matomo.mode !== 'off'">{{ tr('UiBlockMatomo') }}</template></p>
         <FormRow
@@ -145,9 +158,11 @@ import CopyBlock from './CopyBlock.vue';
 import FormRow from './FormRow.vue';
 import PrivacyText from './PrivacyText.vue';
 import SegmentedSwitch, { SegmentedOption } from './SegmentedSwitch.vue';
+import WebsiteCheck from './WebsiteCheck.vue';
 import { api } from './api';
 import { categoryName, isMatomo, serviceName } from './model';
 import { besideRetry, errorText, tr } from './text';
+import { WebsiteCheck as RunningCheck } from './websiteCheck';
 import {
   Banner, Config, EmbedCode, Service,
 } from './types';
@@ -157,7 +172,7 @@ const END = '</' + 'script>'; // eslint-disable-line no-useless-concat
 
 export default defineComponent({
   components: {
-    CopyBlock, FormRow, PrivacyText, SegmentedSwitch,
+    CopyBlock, FormRow, PrivacyText, SegmentedSwitch, WebsiteCheck,
   },
   props: {
     banner: { type: Object as PropType<Banner>, required: true },
@@ -166,7 +181,11 @@ export default defineComponent({
     told: { type: Boolean, default: false },
     language: { type: String, required: true },
     tagManager: { type: Boolean, required: true },
+    check: { type: Object as PropType<RunningCheck>, required: true },
+    /** the templates a service can be made of */
+    templates: { type: Array as PropType<string[]>, required: true },
   },
+  emits: ['add', 'go'],
   data() {
     return {
       code: null as EmbedCode | null,
@@ -182,6 +201,11 @@ export default defineComponent({
       const optional = categories.filter((c) => !c.required).map((c) => c.id);
       return services.filter((s) => optional.indexOf(s.category) >= 0
         && (matomo.mode === 'off' || (s.id !== matomo.service && !isMatomo(s))));
+    },
+    /** the same, and the categories */
+    waiting(): string[] {
+      const services = this.targets.map((s) => s.id);
+      return services.length ? services.concat(this.config.categories.map((c) => c.id)) : [];
     },
     ways(): SegmentedOption[] {
       return [
@@ -233,6 +257,13 @@ export default defineComponent({
     tr,
     categoryName,
     serviceName,
+    /** The check of the website has found code that has to wait for this service or category. */
+    showMarking(target: string) {
+      this.target = target;
+      const title = this.$refs.marking as HTMLElement;
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: 'start' });
+    },
     async load() {
       this.error = '';
       try {

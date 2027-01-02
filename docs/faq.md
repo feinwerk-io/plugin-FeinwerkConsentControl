@@ -14,6 +14,10 @@ __Does the banner slow down my website?__
 
 Hardly. Its script loads alongside the page and only from your Matomo, nothing in the page moves, and the banner closes at once after a click, before the services start. The values in PageSpeed Insights (Core Web Vitals) stay nearly the same. Services that start after the consent need their own time.
 
+__How do I know that everything waits for the consent?__
+
+Check your website: in the tab "Installation", Matomo opens it in a new tab, and you click through your most important pages. You see which services load or store something before the consent, which are missing in the banner and on which pages the banner itself is missing. The check runs only in your browser. It sees only the pages you open, and not every cookie can be read by a script, so no finding is no proof.
+
 __Do I need a location database?__
 
 Only for the exceptions for individual countries, for example the browser signal Global Privacy Control in the United States or audience measurement in France. Without a database your banners work all the same, but these exceptions do not apply. The overview of your banners tells you when it is missing. You set it up under Administration › System › Geolocation.

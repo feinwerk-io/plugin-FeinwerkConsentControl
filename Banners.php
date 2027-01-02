@@ -10,11 +10,13 @@
 namespace Piwik\Plugins\FeinwerkConsentControl;
 
 use Piwik\Common;
+use Piwik\Container\StaticContainer;
 use Piwik\Date;
 use Piwik\Exception\UnexpectedWebsiteFoundException;
 use Piwik\Piwik;
 use Piwik\Plugin\Manager;
 use Piwik\Plugins\FeinwerkConsentControl\Access\CodeAccess;
+use Piwik\Plugins\FeinwerkConsentControl\Check\Mark;
 use Piwik\Plugins\FeinwerkConsentControl\Configuration\Changes;
 use Piwik\Plugins\FeinwerkConsentControl\Configuration\Compiler;
 use Piwik\Plugins\FeinwerkConsentControl\Configuration\ConfigValidator;
@@ -34,8 +36,10 @@ use Piwik\Plugins\FeinwerkConsentControl\TagManager\Containers;
 use Piwik\Plugins\FeinwerkConsentControl\Presets\PrivacyText;
 use Piwik\Plugins\FeinwerkConsentControl\Presets\Templates;
 use Piwik\Plugins\LanguagesManager\API as Languages;
+use Piwik\Plugins\SitesManager\API as SitesManager;
 use Piwik\Site;
 use Piwik\Tracker\Cache;
+use Piwik\Translation\Translator;
 use Piwik\Url;
 
 /** What can be done with banners. The callers check the access to the website. */
@@ -421,6 +425,47 @@ class Banners
         $url = $this->fileUrl($banner);
 
         return ['published' => $banner['liveVersion'] > 0, 'inline' => EmbedCode::inline($url, self::liveAddress($banner), ConfigValidator::normalize($config)), 'script' => EmbedCode::script($url), 'fileUrl' => $url, 'publicId' => $banner['publicId'], 'sinceVersion' => $banner['codeVersion']];
+    }
+
+    /** What the page needs to open the website for a check. */
+    public function websiteCheck(int $idSite, int $idBanner, string $openedFrom = ''): array
+    {
+        $banner = $this->find($idSite, $idBanner);
+        if ($banner['liveVersion'] === 0) {
+            throw new BadRequest('idBanner: this banner is not published, so the website does not have it yet. Publish it first');
+        }
+        if ($openedFrom !== '' && !self::isOwnOrigin($openedFrom, $banner['matomoUrl'])) {
+            throw new BadRequest('openedFrom: must be the origin of a page of this Matomo, such as https://matomo.example.org, with a host from trusted_hosts in its configuration; or empty');
+        }
+        $urls = array_map([Common::class, 'unsanitizeInputValue'], SitesManager::getInstance()->getSiteUrlsFromId($idSite));
+
+        return ['mark' => Mark::issue($idSite, $idBanner, StaticContainer::get(Translator::class)->getCurrentLanguage(), $openedFrom, time()), 'validSeconds' => Mark::SECONDS,
+            'urls' => array_values(preg_grep('~^https?://[^/]~i', $urls))];
+    }
+
+    /**
+     * What a check finds goes only to Matomo itself. Compared with what is stored, never with the host of the request: who sends it chooses that one. Url::isValidHost() is no help here either, it agrees to every host
+     * when the check of hosts is off, and without trusted hosts it writes the one it is asked about into the configuration.
+     */
+    private static function isOwnOrigin(string $origin, string $matomoUrl): bool
+    {
+        if (strlen($origin) > 255 || !preg_match('~^https?://(([a-z0-9._-]+|\[[0-9a-f:.]+\])(?::\d{1,5})?)$~Di', $origin, $m)) {
+            return false;
+        }
+        $published = (string) parse_url($matomoUrl, PHP_URL_HOST);
+        $trusted = array_filter(Url::getTrustedHosts(), static fn($host): bool => is_string($host) && $host !== '');
+        foreach ([strtolower($m[1]), strtolower($m[2])] as $host) { // behind a proxy the configuration often does not have the port the browser sees
+            if ($host === strtolower($published) || in_array($host, Url::getLocalHostnames(), true)) {
+                return true;
+            }
+            foreach ($trusted as $own) { // with its subdomains, as Matomo does
+                if (str_ends_with(".$host", '.' . strtolower($own))) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /** From the draft: text and banner can go live together. $language: empty for the default one of the banner. */

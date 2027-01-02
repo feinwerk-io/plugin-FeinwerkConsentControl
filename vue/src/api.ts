@@ -9,8 +9,8 @@ import { AjaxHelper } from 'CoreHome';
 import { fromServer } from './model';
 import { plain } from './text';
 import {
-  Banner, BannerSummary, Check, Config, Decision, DecisionCount, EmbedCode, PrivacySample,
-  Regions, Service, TextTemplate, Version, VersionWording,
+  Banner, BannerSummary, Check, CheckStart, Config, Decision, DecisionCount, EmbedCode,
+  PrivacySample, Regions, Service, TextTemplate, Version, VersionWording,
 } from './types';
 
 type Params = Record<string, string | number | boolean>;
@@ -125,6 +125,15 @@ export const api = {
   },
   embedCode(b: BannerSummary): Promise<EmbedCode> {
     return read('getEmbedCode', { idSite: b.idSite, idBanner: b.idBanner });
+  },
+  /**
+   * a sign for a check in the browser, which tells its findings to this page; POST: it stays out of
+   * the addresses in the server's log
+   */
+  websiteCheck(b: BannerSummary): Promise<CheckStart> {
+    return write('createWebsiteCheck', b.idSite, {
+      idBanner: b.idBanner, openedFrom: window.location.origin,
+    });
   },
   /** textLanguage: one of the five with a template */
   privacyText(b: BannerSummary, textLanguage: string): Promise<PrivacySample> {

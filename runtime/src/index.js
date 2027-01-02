@@ -386,6 +386,14 @@ export function start(config) {
   if (matomo && !engine.isAllowed(matomo.service) && !asking) {
     signals.started(); // no consent from an earlier page, so nothing of it comes back
   }
+  // The owner has opened the website from Matomo to check it, see runtime/check. Without a valid sign Matomo answers with nothing.
+  const sign = preview ? null : /^#fw-check-(\w+)/.exec(win.location.hash) || /^fw-check-(\w+)/.exec(win.name);
+  if (sign) {
+    loadScript(endpoint + '?fwcc_check=' + sign[1], { win, document: doc, nonce, own: true }, SCRIPT_TIMEOUT).catch((e) => {
+      warn('the check could not load', e);
+      attempt(() => win.opener.postMessage({ fwCheck: 'fw-check-', type: 'blocked' }, '*')); // it says nothing about the page
+    });
+  }
   api.push(...queue);
   Promise.all([started, asking]).then(signals.started);
   const ready = () => tell('ready', api.getChoice());
